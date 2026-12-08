@@ -11,7 +11,7 @@
   </p>
 
   <p>
-    <a href="https://raw.gitcode.com/user-images/assets/9293520/3ba26b9a-2369-48a8-bf48-d89f6fb1575b/7月23日_填满横幅.gif"><img src="https://raw.gitcode.com/user-images/assets/9293520/3ba26b9a-2369-48a8-bf48-d89f6fb1575b/7月23日_填满横幅.gif" width="100%" alt="小思分布式人工智能平台" /></a>
+    <a href="assets/xs-boot-banner.gif"><img src="assets/xs-boot-banner.gif" width="100%" alt="小思分布式人工智能平台" /></a>
   </p>
 
   <h1>小思分布式人工智能平台</h1>
