@@ -321,7 +321,7 @@ python 内网通服.py && python 外网通服.py       # 服务管理
 | 10 | **C#** | NAS 2 | `csharp/`，.NET |
 | 11 | **F#** | NAS 2 | `fsharp/`，.NET |
 | 12 | **C++** | NAS 2 | `cpp/`，原生实现 |
-| 13 | **Rust** | NAS 2 | `rust/` |
+| 13 | **Rust** | NAS 2 · 平台重写 | `rust/`；平台 Rust 版 `Rust架构/` |
 | 14 | **Swift** | NAS 2 | `swift/` |
 | 15 | **Dart** | NAS 2 | `dart/` |
 | 16 | **Ruby** | NAS 2 | `ruby/`，Sinatra |
@@ -333,6 +333,8 @@ python 内网通服.py && python 外网通服.py       # 服务管理
 | 22 | **Elixir** | NAS 2 | `elixir/` |
 
 `小思超级服务/小思超级多版本NAS 2/` 提供 20 种语言的同构实现——上表第 5～22 项，加上 Python 与 Go；仓库内 `SecureCRT汉化版/` 等第三方目录附带的 VBScript / Python 示例脚本不计入统计，版权归原作者所有。
+
+`Rust架构/xiaosi_platform/` 是平台的 Rust 重写版：基于 eframe / egui，把硬件检测、进程、网络服务、NAS 与 Agent 收进同一个原生窗口，构建与功能说明见 [Rust 架构说明](Rust架构/README.md)。
 
 <a id="architecture" name="architecture"></a>
 
