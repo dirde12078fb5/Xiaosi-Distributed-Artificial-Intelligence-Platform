@@ -26,7 +26,7 @@
   </p>
 
   <p>
-    <a href="assets/screenshots/core.png"><img src="assets/screenshots/core.png" width="900" alt="小思分布式人工智能多功能平台 12 Ultra X3D RTX Spark 核心功能界面" /></a>
+    <a href="assets/screenshots/core.gif"><img src="assets/screenshots/core.gif" width="900" alt="小思分布式人工智能多功能平台 12 Ultra X3D RTX Spark 核心功能界面" /></a>
   </p>
   <p>小思分布式人工智能多功能平台 12 Ultra X3D RTX Spark（第十二代），首发搭载第五代 GEN 架构。</p>
 </div>
@@ -38,57 +38,57 @@
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="assets/screenshots/hardware.png"><img src="assets/screenshots/hardware.png" width="100%" alt="硬件检测界面" /></a>
+      <a href="assets/screenshots/hardware.gif"><img src="assets/screenshots/hardware.gif" width="100%" alt="硬件检测界面" /></a>
       <p align="center">硬件检测：内存、GPU 与 CPU 实时仪表盘。</p>
     </td>
     <td width="50%" valign="top">
-      <a href="assets/screenshots/monitor.png"><img src="assets/screenshots/monitor.png" width="100%" alt="实时监控界面" /></a>
+      <a href="assets/screenshots/monitor.gif"><img src="assets/screenshots/monitor.gif" width="100%" alt="实时监控界面" /></a>
       <p align="center">实时监控：与 Windows 任务管理器同源采集，每秒刷新。</p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="assets/screenshots/agent.png"><img src="assets/screenshots/agent.png" width="100%" alt="Agent 智能体界面" /></a>
+      <a href="assets/screenshots/agent.gif"><img src="assets/screenshots/agent.gif" width="100%" alt="Agent 智能体界面" /></a>
       <p align="center">Agent 智能体：本地大模型工作台，支持 LM Studio / Ollama 与 OpenAI 兼容 API。</p>
     </td>
     <td width="50%" valign="top">
-      <a href="assets/screenshots/network-pro.png"><img src="assets/screenshots/network-pro.png" width="100%" alt="超级网络 PRO 界面" /></a>
+      <a href="assets/screenshots/network-pro.gif"><img src="assets/screenshots/network-pro.gif" width="100%" alt="超级网络 PRO 界面" /></a>
       <p align="center">超级网络 PRO：网络信息与 P2P / HTTP / HTTPS 服务管理。</p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="assets/screenshots/nas.png"><img src="assets/screenshots/nas.png" width="100%" alt="NAS 服务界面" /></a>
+      <a href="assets/screenshots/nas.gif"><img src="assets/screenshots/nas.gif" width="100%" alt="NAS 服务界面" /></a>
       <p align="center">NAS 服务：外网接口、HTTP / HTTPS / FTP 与组网管理。</p>
     </td>
     <td width="50%" valign="top">
-      <a href="assets/screenshots/files.png"><img src="assets/screenshots/files.png" width="100%" alt="文件管理界面" /></a>
+      <a href="assets/screenshots/files.gif"><img src="assets/screenshots/files.gif" width="100%" alt="文件管理界面" /></a>
       <p align="center">文件管理：本地目录浏览、复制、剪切与重命名。</p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="assets/screenshots/security.png"><img src="assets/screenshots/security.png" width="100%" alt="安全中心界面" /></a>
+      <a href="assets/screenshots/security.gif"><img src="assets/screenshots/security.gif" width="100%" alt="安全中心界面" /></a>
       <p align="center">安全中心：系统安全信息与 TCP 监听端口扫描。</p>
     </td>
     <td width="50%" valign="top">
-      <a href="assets/screenshots/dev-tools.png"><img src="assets/screenshots/dev-tools.png" width="100%" alt="开发工具界面" /></a>
+      <a href="assets/screenshots/dev-tools.gif"><img src="assets/screenshots/dev-tools.gif" width="100%" alt="开发工具界面" /></a>
       <p align="center">开发工具：JSON 格式化、Base64、Hash、正则等快捷工具。</p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="assets/screenshots/backup.png"><img src="assets/screenshots/backup.png" width="100%" alt="备份与还原界面" /></a>
+      <a href="assets/screenshots/backup.gif"><img src="assets/screenshots/backup.gif" width="100%" alt="备份与还原界面" /></a>
       <p align="center">备份与还原：目录备份、还原与操作日志。</p>
     </td>
     <td width="50%" valign="top">
-      <a href="assets/screenshots/settings.png"><img src="assets/screenshots/settings.png" width="100%" alt="系统设置界面" /></a>
+      <a href="assets/screenshots/settings.gif"><img src="assets/screenshots/settings.gif" width="100%" alt="系统设置界面" /></a>
       <p align="center">系统设置：主题配色、CUDA 渲染加速与语言。</p>
     </td>
   </tr>
 </table>
 
-<p align="center">点击任意截图可查看原图。</p>
+<p align="center">点击任意动图可查看原始尺寸。</p>
 
 ## 它解决什么问题
 
