@@ -1,123 +1,153 @@
 <a id="top" name="top"></a>
 
-<div align="center">
-  <p>
-    <a href="#download">下载</a> ·
-    <a href="#modules">功能</a> ·
-    <a href="#languages">语言</a> ·
-    <a href="#architecture">架构</a> ·
-    <a href="#versions">版本</a> ·
-    <a href="#contact">联系</a>
-  </p>
+<p align="center">
+  <a href="assets/xs-boot-banner.gif"><img src="assets/xs-boot-banner.gif" width="100%" alt="小思分布式人工智能平台" /></a>
+</p>
 
-  <p>
-    <a href="assets/xs-boot-banner.gif"><img src="assets/xs-boot-banner.gif" width="100%" alt="小思分布式人工智能平台" /></a>
-  </p>
+<h1 align="center">小思分布式人工智能平台</h1>
 
-  <h1>小思分布式人工智能平台</h1>
+<h3 align="center">一站式桌面 AI 工具箱与本地服务集合。</h3>
 
-  <p>把散落在桌面各处的开发与运维工具，收进一个不卡顿的桌面平台。</p>
+<p align="center">把散落在桌面各处的开发与运维工具，收进一个不卡顿的桌面平台。</p>
 
-  <p>
-    <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.14-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.14" /></a>
-    <img src="https://img.shields.io/badge/平台-Windows%20%7C%20Linux%20%7C%20macOS-555?style=for-the-badge" alt="Windows / Linux / macOS" />
-    <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-3da639?style=for-the-badge" alt="MIT License" /></a>
-    <a href="#languages"><img src="https://img.shields.io/badge/Languages-22-8b5cf6?style=for-the-badge" alt="22 种语言" /></a>
-  </p>
+<p align="center">
+  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.14-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.14" /></a>
+  <img src="https://img.shields.io/badge/平台-Windows%20%7C%20Linux%20%7C%20macOS-555?style=for-the-badge" alt="Windows / Linux / macOS" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-3da639?style=for-the-badge" alt="MIT License" /></a>
+  <a href="#languages"><img src="https://img.shields.io/badge/Languages-22-8b5cf6?style=for-the-badge" alt="22 种语言" /></a>
+  <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://img.shields.io/badge/发行版-Releases-2ea44f?style=for-the-badge" alt="Releases" /></a>
+</p>
 
-  <p>
-    <a href="assets/screenshots/core.gif"><img src="assets/screenshots/core.gif" width="100%" alt="小思分布式人工智能多功能平台 12 Ultra X3D RTX Spark 核心功能界面" /></a>
-  </p>
-  <p>小思分布式人工智能多功能平台 12 Ultra X3D RTX Spark（第十二代），首发搭载第五代 GEN 架构。</p>
-</div>
+<p align="center">
+  <a href="https://www.bilibili.com/video/BV1zV27B8EMH">哔哩哔哩演示</a> ·
+  <a href="https://pan.quark.cn/g/8968af6533">夸克网盘群</a> ·
+  <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases">GitCode Releases</a> ·
+  <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform">项目主页</a>
+</p>
+
+<p align="center">
+  <a href="#download">下载</a> ·
+  <a href="#features">特性</a> ·
+  <a href="#quick-start">快速开始</a> ·
+  <a href="#modules">模块</a> ·
+  <a href="#languages">语言</a> ·
+  <a href="#architecture">架构</a> ·
+  <a href="#versions">版本</a> ·
+  <a href="#contact">社区</a>
+</p>
+
+<p align="center">
+  <a href="assets/screenshots/core.gif"><img src="assets/screenshots/core.gif" width="100%" alt="小思分布式人工智能多功能平台 12 Ultra X3D RTX Spark 核心功能界面" /></a>
+</p>
+<p align="center">小思分布式人工智能多功能平台 12 Ultra X3D RTX Spark（第十二代），首发搭载第五代 GEN 架构。</p>
 
 小思分布式人工智能平台是一个用 Python `tkinter` 构建的桌面平台。桌面工具箱、多线程下载器、硬件检测、系统监控，以及网络、视觉、服务与大模型管理，共用同一个窗口；检测与下载在后台线程执行，界面不会因为扫描硬件而卡住。
 
 仓库还包含小思超级 PXE、小思超级多版本 NAS 与人工智能应用及漏洞管理。除主平台外，每个模块都有独立入口，可以单独运行，也可以组合使用。
 
-<p align="center">
-  <a href="assets/screenshots/hardware.gif"><img src="assets/screenshots/hardware.gif" width="100%" alt="硬件检测界面" /></a>
-</p>
-<p align="center">硬件检测：内存、GPU 与 CPU 实时仪表盘。</p>
+<a id="features" name="features"></a>
 
-<p align="center">
-  <a href="assets/screenshots/monitor.gif"><img src="assets/screenshots/monitor.gif" width="100%" alt="实时监控界面" /></a>
-</p>
-<p align="center">实时监控：与 Windows 任务管理器同源采集，每秒刷新。</p>
+## 核心能力
 
-<p align="center">
-  <a href="assets/screenshots/agent.gif"><img src="assets/screenshots/agent.gif" width="100%" alt="Agent 智能体界面" /></a>
-</p>
-<p align="center">Agent 智能体：本地大模型工作台，支持 LM Studio / Ollama 与 OpenAI 兼容 API。</p>
+- **桌面工具箱** — 工具按分类收纳成网格，点开即用，不必在桌面十几个图标之间来回切换。
 
-<p align="center">
-  <a href="assets/screenshots/network-pro.gif"><img src="assets/screenshots/network-pro.gif" width="100%" alt="超级网络 PRO 界面" /></a>
-</p>
-<p align="center">超级网络 PRO：网络信息与 P2P / HTTP / HTTPS 服务管理。</p>
+- **多线程下载** — 分块下载与断点续传，大文件断了可以接着下。
 
-<p align="center">
-  <a href="assets/screenshots/nas.gif"><img src="assets/screenshots/nas.gif" width="100%" alt="NAS 服务界面" /></a>
-</p>
-<p align="center">NAS 服务：外网接口、HTTP / HTTPS / FTP 与组网管理。</p>
+- **硬件检测** — 通过 NVML / PyCUDA 直读 GPU 架构、显存与温度，CPU / GPU 扫描在后台线程执行。
 
-<p align="center">
-  <a href="assets/screenshots/files.gif"><img src="assets/screenshots/files.gif" width="100%" alt="文件管理界面" /></a>
-</p>
-<p align="center">文件管理：本地目录浏览、复制、剪切与重命名。</p>
+- **实时监控** — 与 Windows 任务管理器同源采集，仪表盘每秒刷新。
 
-<p align="center">
-  <a href="assets/screenshots/security.gif"><img src="assets/screenshots/security.gif" width="100%" alt="安全中心界面" /></a>
-</p>
-<p align="center">安全中心：系统安全信息与 TCP 监听端口扫描。</p>
+- **Agent 智能体** — 本地大模型工作台，支持 LM Studio / Ollama 与 OpenAI 兼容 API。
 
-<p align="center">
-  <a href="assets/screenshots/dev-tools.gif"><img src="assets/screenshots/dev-tools.gif" width="100%" alt="开发工具界面" /></a>
-</p>
-<p align="center">开发工具：JSON 格式化、Base64、Hash、正则等快捷工具。</p>
+- **网络、视觉与服务管理** — WLAN、摄像头与服务管理各有独立入口，可单跑也可合用。
 
-<p align="center">
-  <a href="assets/screenshots/backup.gif"><img src="assets/screenshots/backup.gif" width="100%" alt="备份与还原界面" /></a>
-</p>
-<p align="center">备份与还原：目录备份、还原与操作日志。</p>
+- **PXE 与 NAS** — 纯 Python 跨平台 PXE 装机；Go 与 20 种语言的同构 NAS 服务。
 
-<p align="center">
-  <a href="assets/screenshots/settings.gif"><img src="assets/screenshots/settings.gif" width="100%" alt="系统设置界面" /></a>
-</p>
-<p align="center">系统设置：主题配色、CUDA 渲染加速与语言。</p>
+- **22 种编程语言** — 从 Python / Go 到 Rust / Elixir，仓库内都有可运行的实现。
 
-<p align="center">点击任意动图可查看原始尺寸。</p>
+→ [查看更多功能与模块](#modules)
 
-## 它解决什么问题
+📌 界面实录：[哔哩哔哩演示](https://www.bilibili.com/video/BV1zV27B8EMH)，发行包见 [Releases](https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases)。
+
+## 界面一览
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <p><strong>工具不再散落。</strong> 工具箱以分类网格收纳常用工具，点开即用，不必在桌面十几个图标之间来回切换。</p>
+      <p align="center"><a href="assets/screenshots/hardware.gif"><img src="assets/screenshots/hardware.gif" width="100%" alt="硬件检测界面" /></a></p>
+      <p align="center">硬件检测：内存、GPU 与 CPU 实时仪表盘</p>
     </td>
     <td width="50%" valign="top">
-      <p><strong>硬件信息不必装一堆软件。</strong> 通过 NVML / PyCUDA 直接读取 GPU 架构、显存与温度，配合系统监控查看整机状态。</p>
+      <p align="center"><a href="assets/screenshots/monitor.gif"><img src="assets/screenshots/monitor.gif" width="100%" alt="实时监控界面" /></a></p>
+      <p align="center">实时监控：与任务管理器同源采集，每秒刷新</p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <p><strong>下载不再怕断。</strong> 内置多线程分块下载与断点续传，大文件可以接着下。</p>
+      <p align="center"><a href="assets/screenshots/agent.gif"><img src="assets/screenshots/agent.gif" width="100%" alt="Agent 智能体界面" /></a></p>
+      <p align="center">Agent 智能体：本地大模型工作台</p>
     </td>
     <td width="50%" valign="top">
-      <p><strong>本地服务一套齐。</strong> 网络、视觉、服务、大模型、PXE、NAS 模块化组织，每个模块都能单独运行，也能合用。</p>
+      <p align="center"><a href="assets/screenshots/network-pro.gif"><img src="assets/screenshots/network-pro.gif" width="100%" alt="超级网络 PRO 界面" /></a></p>
+      <p align="center">超级网络 PRO：网络信息与 P2P / HTTP / HTTPS 服务</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <p align="center"><a href="assets/screenshots/nas.gif"><img src="assets/screenshots/nas.gif" width="100%" alt="NAS 服务界面" /></a></p>
+      <p align="center">NAS 服务：外网接口、HTTP / HTTPS / FTP 与组网</p>
+    </td>
+    <td width="50%" valign="top">
+      <p align="center"><a href="assets/screenshots/files.gif"><img src="assets/screenshots/files.gif" width="100%" alt="文件管理界面" /></a></p>
+      <p align="center">文件管理：本地目录浏览、复制、剪切与重命名</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <p align="center"><a href="assets/screenshots/security.gif"><img src="assets/screenshots/security.gif" width="100%" alt="安全中心界面" /></a></p>
+      <p align="center">安全中心：系统安全信息与 TCP 监听端口扫描</p>
+    </td>
+    <td width="50%" valign="top">
+      <p align="center"><a href="assets/screenshots/dev-tools.gif"><img src="assets/screenshots/dev-tools.gif" width="100%" alt="开发工具界面" /></a></p>
+      <p align="center">开发工具：JSON 格式化、Base64、Hash、正则</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <p align="center"><a href="assets/screenshots/backup.gif"><img src="assets/screenshots/backup.gif" width="100%" alt="备份与还原界面" /></a></p>
+      <p align="center">备份与还原：目录备份、还原与操作日志</p>
+    </td>
+    <td width="50%" valign="top">
+      <p align="center"><a href="assets/screenshots/settings.gif"><img src="assets/screenshots/settings.gif" width="100%" alt="系统设置界面" /></a></p>
+      <p align="center">系统设置：主题配色、CUDA 渲染加速与语言</p>
     </td>
   </tr>
 </table>
 
-**即下即用。** 发行版是打包好的可执行文件，双击运行，不需要配置 Python 环境。**跨平台。** Windows、Linux、macOS 均可运行；源码方式下每个模块都有独立入口。**不卡界面。** 硬件检测、WiFi 扫描与下载都在后台线程执行，主窗口保持响应。
+<p align="center">点击任意动图可查看原始尺寸。</p>
 
-**给谁用。** 开发者、运维、技术爱好者，以及想在本地搭一套「小而全」工具链的人。
+## 😎 保持更新
+
+点击[仓库首页](https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform)右上角的 Star 与 Watch，获取版本更新与功能动态。
+
+<p align="center">
+  <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform"><img src="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/star/badge.svg" alt="Stars" /></a>
+  <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform"><img src="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/star/new_badge.svg" alt="AtomGit G-Star" /></a>
+  <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/download/badge.svg" alt="AtomGit Download" /></a>
+</p>
+
+<a id="quick-start" name="quick-start"></a>
+
+## 快速开始
 
 <a id="download" name="download"></a>
 
-## 下载
+### 🚀 发行版（推荐）
+
+发行版是打包好的可执行文件，双击运行，不需要配置 Python 环境。
 
 | 平台 | 安装包 |
-| --- | --- |
+| :-- | :-- |
 | Windows 10/11 (x86/x64)、Windows Server 2019/2022 | 发行版 `.exe`，即下即用 |
 | Linux (Ubuntu/CentOS)、macOS | 源码运行，见[从源码构建](#setup) |
 
@@ -126,34 +156,54 @@
   <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://raw.gitcode.com/user-images/assets/9293520/9eba84b9-e9fe-487a-93ca-54a5f0e76064/docs_content_public_assets_download-buttons_download-buttons.linux.dark.zh-Hans.png" width="220" alt="Linux 下载" /></a>
 </p>
 
-发行版与历史版本见 [GitCode Releases](https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases)，也提供[夸克网盘群](https://pan.quark.cn/g/8968af6533)与[哔哩哔哩演示](https://www.bilibili.com/video/BV1zV27B8EMH)。
-
 <p align="center">
   <img src="def.png" width="760" alt="发行版可执行文件" />
 </p>
 <p align="center">发行版可执行文件。项目文件较大且会持续增大，建议用 7-Zip 解压：<a href="https://7-zip.org/download.html">英文站</a> / <a href="https://sparanoid.com/lab/7z/">中文站</a>。</p>
 
-<a id="quick-start" name="quick-start"></a>
+下载后：
 
-## 快速开始
+1. 使用 7-Zip 解压。
+2. 双击可执行文件启动，无需安装 Python。
+3. 在工具箱的分类网格中选择要用的模块。
 
-1. 从 [Releases](https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases) 或夸克网盘群下载发行版。
-2. 使用 7-Zip 解压。
-3. 双击可执行文件启动，无需安装 Python。
-4. 在工具箱的分类网格中选择要用的模块。
+发行版与历史版本见 [GitCode Releases](https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases)，也提供[夸克网盘群](https://pan.quark.cn/g/8968af6533)与[哔哩哔哩演示](https://www.bilibili.com/video/BV1zV27B8EMH)。
 
-从源码运行：
+### ⚡ 一键脚本
+
+需要 Python 3.14 与 pip。`快速搭建/` 里的脚本会把三份 requirements 一起装好。
+
+| 平台 | 操作 |
+| :-- | :-- |
+| Windows | 双击 `快速搭建\一键安装.bat` 安装依赖；再双击 `快速搭建\一键启动.bat`，按编号选择模块。 |
+| Linux / macOS | `bash 快速搭建/install.sh` 安装依赖；`bash 快速搭建/start.sh` 启动选单。 |
+
+### 🐍 从源码运行
 
 ```bash
 git clone https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform.git
 cd Xiaosi-Distributed-Artificial-Intelligence-Platform
 ```
 
-依赖安装与启动方式见[从源码构建](#setup)。
+<a id="setup" name="setup"></a>
+
+手动安装依赖：
+
+```bash
+pip install -r "requirements.txt"             # 基础 + 网络模块
+pip install -r "requirements 视觉模块.txt"     # 视觉模块
+pip install -r "requirements 服务管理.txt"     # 服务管理
+
+python 小思分布式人工智能网络模块.py          # 网络模块
+python 小思分布式视觉管理模块.py              # 视觉模块
+python 内网通服.py && python 外网通服.py       # 服务管理
+```
+
+**更多方式：** [模块单独运行](#modules) · [Rust 架构版](#rust) · [GEN 架构说明](GEN架构/README.md)
 
 <a id="modules" name="modules"></a>
 
-## 功能
+## 模块
 
 主桌面平台与各子模块都在同一个仓库里。除主平台外，每个模块都有独立入口，可以单独运行。
 
@@ -200,9 +250,66 @@ python 小思分布式视觉管理模块.py
 python 内网通服.py && python 外网通服.py
 ```
 
+### 小思超级 PXE
+
+纯 Python 跨平台 PXE 网络安装系统（DHCP / TFTP / HTTP），自带 GUI，仅使用标准库，无额外依赖。
+
+```bash
+cd 小思超级服务/小思超级PXE
+python gui.py          # 图形界面（推荐）
+# 或
+python cli.py server   # 命令行（需管理员 / root）
+```
+
+详见 [小思超级 PXE 文档](./小思超级服务/小思超级PXE/README.md)。
+
+### 小思超级多版本 NAS
+
+第一代以 Go 实现；第二代提供 20 种语言的同构实现，统一 API、配置互通，每个版本都可独立运行。
+
+```bash
+cd "小思超级服务/小思超级多版本NAS 1"
+go run cmd/server/main.go
+```
+
+详见 [第一代 NAS 文档](./小思超级服务/小思超级多版本NAS%201/README.md) 与 [第二代 NAS 文档](./小思超级服务/小思超级多版本NAS%202/README.md)。
+
+## 支持的平台
+
+| 平台 | 状态 | 备注 |
+| :-- | :--: | :-- |
+| Windows 10 / 11 (x86/x64) | ✅ | 基础版、Pro Max X3D、Ultra X3D、NEXT |
+| Windows Server 2019 / 2022 | ✅ | 基础版及以上 |
+| Linux (Ubuntu / CentOS) | ✅ | Pro Max X3D、Ultra X3D（源码运行） |
+| macOS | ✅ | Pro Max X3D、Ultra X3D（源码运行） |
+| iOS | ✅ | Ultra X3D 远程访问 |
+
+## 支持的大模型与集成
+
+| 集成 | 类型 | 状态 / 说明 |
+| :-- | :-- | :-- |
+| [LM Studio](https://lmstudio.ai/) | 本地 LLM | ✅ OpenAI 兼容接口 |
+| [Ollama](https://ollama.com/) | 本地 LLM | ✅ OpenAI 兼容接口 |
+| OpenAI 兼容 API | 云端 / 本地 LLM | ✅ Agent 智能体接入 |
+| OpenClaw | Agent 网关 | ✅ `ws://127.0.0.1:18789` |
+| gpt-oss / Qwen3 / Gemma3 / DeepSeek | 模型 | ✅ 通过 LM Studio 本地私密运行 |
+| NVML / PyCUDA | GPU | ✅ 硬件检测与 CUDA 渲染加速 |
+| DHCP / TFTP / HTTP | 装机协议 | ✅ 小思超级 PXE |
+| HTTP / HTTPS / FTP / P2P | 网络服务 | ✅ 超级网络 PRO 与 NAS |
+
+## 为什么选择小思分布式人工智能平台？
+
+| 使用场景 | 平台如何帮助 |
+| :-- | :-- |
+| **日常开发** | 工具箱收纳 JSON 格式化、Base64、Hash、正则等快捷工具，打开即用 |
+| **桌面运维** | 硬件检测、系统监控、安全中心端口扫描、网络与 NAS 服务集中在一个窗口 |
+| **本地 AI** | Agent 智能体接 LM Studio / Ollama / OpenAI 兼容 API，模型与数据留在本地 |
+| **装机与文件共享** | PXE 网络装机 + 多版本 NAS，一套仓库覆盖装机、共享与组网 |
+| **学习多语言** | NAS 2 提供 20 种语言同构实现，另附 Rust 平台重写版可对照阅读 |
+
 <a id="llm" name="llm"></a>
 
-### 大模型管理（OpenClaw + LM Studio）
+## 为本地大模型而生 🤖
 
 在本地私密运行 **gpt-oss、Qwen3、Gemma3、DeepSeek** 等模型，由 OpenClaw 联合 LM Studio 提供。
 
@@ -245,59 +352,6 @@ WhatsApp / Telegram / Slack / Discord / Feishu / LINE / Teams / Matrix ...
 
 若 PowerShell 提示「禁止运行脚本」，请以管理员身份执行 `Set-ExecutionPolicy RemoteSigned`（输入 `Y` 或 `A`）。
 
-### 小思超级 PXE
-
-纯 Python 跨平台 PXE 网络安装系统（DHCP / TFTP / HTTP），自带 GUI，仅使用标准库，无额外依赖。
-
-```bash
-cd 小思超级服务/小思超级PXE
-python gui.py          # 图形界面（推荐）
-# 或
-python cli.py server   # 命令行（需管理员 / root）
-```
-
-详见 [小思超级 PXE 文档](./小思超级服务/小思超级PXE/README.md)。
-
-### 小思超级多版本 NAS
-
-第一代以 Go 实现；第二代提供 20 种语言的同构实现，统一 API、配置互通，每个版本都可独立运行。
-
-```bash
-cd "小思超级服务/小思超级多版本NAS 1"
-go run cmd/server/main.go
-```
-
-详见 [第一代 NAS 文档](./小思超级服务/小思超级多版本NAS%201/README.md) 与 [第二代 NAS 文档](./小思超级服务/小思超级多版本NAS%202/README.md)。
-
-### 人工智能应用及漏洞管理
-
-AI 应用与漏洞管理模块，详见 `小思人工智能应用及漏洞管理/README.md`。
-
-<a id="setup" name="setup"></a>
-
-## 从源码构建
-
-需要 Python 3.14 与 pip。`快速搭建/` 里的脚本会把三份 requirements 一起装好。
-
-### 一键脚本
-
-| 平台 | 操作 |
-| --- | --- |
-| Windows | 双击 `快速搭建\一键安装.bat` 安装依赖；再双击 `快速搭建\一键启动.bat`，按编号选择模块。 |
-| Linux / macOS | `bash 快速搭建/install.sh` 安装依赖；`bash 快速搭建/start.sh` 启动选单。 |
-
-### 手动安装
-
-```bash
-pip install -r "requirements.txt"             # 基础 + 网络模块
-pip install -r "requirements 视觉模块.txt"     # 视觉模块
-pip install -r "requirements 服务管理.txt"     # 服务管理
-
-python 小思分布式人工智能网络模块.py          # 网络模块
-python 小思分布式视觉管理模块.py              # 视觉模块
-python 内网通服.py && python 外网通服.py       # 服务管理
-```
-
 <a id="languages" name="languages"></a>
 
 ## 技术栈与编程语言
@@ -330,6 +384,10 @@ python 内网通服.py && python 外网通服.py       # 服务管理
 | 22 | **Elixir** | NAS 2 | `elixir/` |
 
 `小思超级服务/小思超级多版本NAS 2/` 提供 20 种语言的同构实现——上表第 5～22 项，加上 Python 与 Go；仓库内 `SecureCRT汉化版/` 等第三方目录附带的 VBScript / Python 示例脚本不计入统计，版权归原作者所有。
+
+<a id="rust" name="rust"></a>
+
+### Rust 架构版
 
 `Rust架构/xiaosi_platform/` 是平台的 Rust 重写版：基于 eframe / egui，把硬件检测、进程、网络服务、NAS 与 Agent 收进同一个原生窗口，构建与功能说明见 [Rust 架构说明](Rust架构/README.md)。
 
@@ -410,13 +468,14 @@ python 内网通服.py && python 外网通服.py       # 服务管理
 
 <a id="contact" name="contact"></a>
 
-## 社区与联系
+## 社区
 
 | 渠道 | 联系方式 |
 | :-- | :-- |
 | 微信 | `szx20050719` |
 | 邮箱 | [dirde12078904@163.com](mailto:dirde12078904@163.com) |
 | 哔哩哔哩 | [BV1zV27B8EMH](https://www.bilibili.com/video/BV1zV27B8EMH) |
+| 夸克网盘群 | [点击加入](https://pan.quark.cn/g/8968af6533) |
 
 欢迎加入项目，让更多开源软件接入进来：
 
@@ -424,17 +483,9 @@ python 内网通服.py && python 外网通服.py       # 服务管理
 - 开发者邀请（有效期至 2027-06-30）：[点击加入](https://gitcode.com/invite/link/d53b72e65ce9453ab9d3)
 
 <p align="center">
-  <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform"><img src="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/star/badge.svg" alt="Stars" /></a>
-  <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform"><img src="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/star/new_badge.svg" alt="AtomGit G-Star" /></a>
-  <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/download/badge.svg" alt="AtomGit Download" /></a>
-</p>
-
-<p align="center">
   <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform"><img src="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/starcharts.svg?variant=light" width="760" alt="Star 趋势" /></a>
 </p>
 <p align="center">Star 趋势。如果这个项目对你有帮助，欢迎点一个 Star。</p>
-
-<a id="license" name="license"></a>
 
 ## 许可证
 
