@@ -149,7 +149,8 @@
 | 平台 | 安装包 |
 | :-- | :-- |
 | Windows 10/11 (x86/x64)、Windows Server 2019/2022 | 发行版 `.exe`，即下即用 |
-| Linux (Ubuntu/CentOS)、macOS | 源码运行，见[从源码构建](#setup) |
+| Linux (Fedora / RHEL / Rocky / Alma / openSUSE) | 仓库内 RPM（`noarch`），见 [Linux RPM 安装](#linux-rpm) |
+| Linux (Ubuntu / Debian)、macOS | 源码运行，见[从源码构建](#setup) |
 
 <p align="center">
   <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://raw.gitcode.com/user-images/assets/9293520/720ebf73-27c5-4720-93d8-a67094fdc239/docs_content_public_assets_download-buttons_download-buttons.windows.dark.zh-Hans.png" width="220" alt="Windows 下载" /></a>
@@ -168,6 +169,23 @@
 3. 在工具箱的分类网格中选择要用的模块。
 
 发行版与历史版本见 [GitCode Releases](https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases)，也提供[夸克网盘群](https://pan.quark.cn/g/8968af6533)与[哔哩哔哩演示](https://www.bilibili.com/video/BV1zV27B8EMH)。
+
+<a id="linux-rpm" name="linux-rpm"></a>
+
+### 🐧 Linux RPM（5.26.11.29-3）
+
+仓库内附 Linux 版 RPM，纯 Python 源码、`noarch` 通用架构，安装后自带 `xiaosi` 启动器、桌面项与 CLI 子命令。
+
+```bash
+# Fedora / RHEL / Rocky / Alma / openSUSE（先装依赖，详见手册）
+sudo dnf install -y ./软件本体/Linux/xiaosi-ai-platform-5.26.11.29-3.noarch.rpm
+
+xiaosi            # 图形界面
+xiaosi tui        # 无图形环境 / 纯 SSH 下的 ASCII 界面
+xiaosi gpu-ls     # 命令行子命令：cpu-ls / mem-ls / disk-ls / net-ls / info ...
+```
+
+Ubuntu / Debian 可用 `alien -d` 转成 deb，或直接用源码运行。依赖清单、中文字体、NVIDIA 驱动与故障排除见 [Linux 安装与使用手册](软件本体/Linux/安装与使用手册.md)，重新打包见 [RPM 构建说明](软件本体/Linux/RPM构建说明.md)。
 
 ### ⚡ 一键脚本
 
@@ -199,7 +217,7 @@ python 小思分布式视觉管理模块.py              # 视觉模块
 python 内网通服.py && python 外网通服.py       # 服务管理
 ```
 
-**更多方式：** [模块单独运行](#modules) · [Rust 架构版](#rust) · [GEN 架构说明](GEN架构/README.md)
+**更多方式：** [模块单独运行](#modules) · [Linux RPM](#linux-rpm) · [Rust 架构版](#rust) · [GEN 架构说明](GEN架构/README.md)
 
 <a id="modules" name="modules"></a>
 
@@ -280,7 +298,7 @@ go run cmd/server/main.go
 | :-- | :--: | :-- |
 | Windows 10 / 11 (x86/x64) | ✅ | 基础版、Pro Max X3D、Ultra X3D、NEXT |
 | Windows Server 2019 / 2022 | ✅ | 基础版及以上 |
-| Linux (Ubuntu / CentOS) | ✅ | Pro Max X3D、Ultra X3D（源码运行） |
+| Linux (Ubuntu / CentOS) | ✅ | Pro Max X3D、Ultra X3D；RPM 包 + 源码运行 |
 | macOS | ✅ | Pro Max X3D、Ultra X3D（源码运行） |
 | iOS | ✅ | Ultra X3D 远程访问 |
 
