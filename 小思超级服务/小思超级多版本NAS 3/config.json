@@ -1,0 +1,30 @@
+{
+  "server": {
+    "host": "0.0.0.0",
+    "http_port": 8080,
+    "https_port": 4433,
+    "ftp_port": 2121,
+    "p2p_port": 20250
+  },
+  "storage": {
+    "web_dir": "./nas_data",
+    "ftp_dir": "./nas_data"
+  },
+  "accounts": [
+    {
+      "user": "admin",
+      "pwd": "admin",
+      "perm": "rw"
+    }
+  ],
+  "tls": {
+    "cert_dir": "./tls",
+    "days": 3650
+  },
+  "features": {
+    "http": true,
+    "https": true,
+    "ftp": true,
+    "p2p": false
+  }
+}

@@ -1,0 +1,8 @@
+# 小思超级多版本NAS 3（第三代NAS）Python 版依赖说明
+# 核心 HTTP / HTTPS（openssl 兜底）/ P2P 功能仅使用 Python 标准库，无需安装任何第三方包。
+#
+# 可选依赖：
+#   cryptography  —— HTTPS 自签名证书生成（未安装时自动回退系统 openssl 命令）
+#   pyftpdlib     —— FTP 文件服务（未安装时跳过 FTP，其余服务正常运行）
+cryptography>=41.0
+pyftpdlib>=1.5.9
