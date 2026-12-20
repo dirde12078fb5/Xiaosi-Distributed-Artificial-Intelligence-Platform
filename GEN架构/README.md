@@ -1,6 +1,13 @@
-# GEN 架构
+# Generation 5 架构（第五代GEN架构）
 
-> GEN 指第五代（Generation）桌面平台架构，不是代码生成器。当前对应平台版本 **GEN 5.27.1.1 · v12 Ultra X3D RTX Spark**。
+> 本架构正式名称为 **Generation 5 架构**，简称 **第五代GEN架构**（GEN = Generation，不是代码生成器）。当前对应平台版本 **GEN 5.27.1.1 · v12 Ultra X3D RTX Spark**。
+
+| 称呼 | 说明 |
+| :-- | :-- |
+| 正式名称 | Generation 5 架构 |
+| 简称 | 第五代GEN架构 |
+| 架构代号 | GEN 5 |
+| 对应平台版本 | GEN 5.27.1.1 · v12 Ultra X3D RTX Spark |
 
 这个目录回答三个问题：
 
@@ -186,7 +193,7 @@ class MyPage:
 
     def build(self, parent, context):
         # parent 是 tk 容器；只在这里创建控件
-        label = tk.Label(parent, text="Hello GEN")
+        label = tk.Label(parent, text="Hello GEN 5")
         label.pack()
 
 runtime.register(MyPage())
@@ -237,7 +244,7 @@ class MySampler:
 
 ## 十一、与 Rust 版的关系
 
-`Rust架构/xiaosi_platform/` 是同一 GEN 架构的 Rust 重写：分层、数据口径与交互逻辑一致，实现独立（eframe / egui + sysinfo + nvidia-smi）。Python 版强调单文件分发与 tkinter 生态，Rust 版强调原生窗口与启动开销；两者共享本目录定义的架构原则。
+`Rust架构/xiaosi_platform/` 是同一 Generation 5 架构（第五代GEN架构）的 Rust 重写：分层、数据口径与交互逻辑一致，实现独立（eframe / egui + sysinfo + nvidia-smi）。Python 版强调单文件分发与 tkinter 生态，Rust 版强调原生窗口与启动开销；两者共享本目录定义的架构原则。
 
 ---
 

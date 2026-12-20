@@ -1,4 +1,4 @@
-"""可运行的底座演示：一个采样源 + 两个页面。
+"""Generation 5 架构（第五代GEN架构）可运行底座演示：一个采样源 + 两个页面。
 
 运行：
     cd GEN架构
@@ -37,7 +37,7 @@ class HomePage:
         self._frame.pack(fill="both", expand=True, padx=8, pady=8)
 
         tk.Label(
-            self._frame, text="GEN 架构底座", bg=BG, fg=TEXT, font=FONT_TITLE
+            self._frame, text="Generation 5 架构底座（第五代GEN架构）", bg=BG, fg=TEXT, font=FONT_TITLE
         ).pack(anchor="w")
         tk.Label(
             self._frame,
@@ -202,15 +202,16 @@ def run_headless(runtime: Runtime, seconds: float) -> None:
 
     last = seen[-1]
     print(
-        f"[GEN 底座] 快照 {len(seen)} 条 · seq={last.seq} · "
+        f"[GEN5 底座] 快照 {len(seen)} 条 · seq={last.seq} · "
         f"CPU {last.value('cpu'):.1f}% · 内存 {last.value('mem'):.1f}% · "
         f"网络 {last.value('net'):.1f} MB/s"
     )
-    print("[GEN 底座] 自检通过：注册表、采样线程、消息总线、生命周期均正常。")
+    print("[GEN5 底座] 自检通过：注册表、采样线程、消息总线、生命周期均正常。")
 
 
 def main(argv: list[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(description="GEN 架构底座演示")
+    parser = argparse.ArgumentParser(
+        description="Generation 5 架构（第五代GEN架构）底座演示")
     parser.add_argument("--headless", action="store_true", help="不打开窗口，跑一次自检")
     parser.add_argument("--seconds", type=float, default=3.0, help="自检最长等待秒数")
     args = parser.parse_args(argv)

@@ -39,7 +39,7 @@
 <p align="center">
   <a href="assets/screenshots/core.gif"><img src="assets/screenshots/core.gif" width="100%" alt="小思分布式人工智能多功能平台 12 Ultra X3D RTX Spark 核心功能界面" /></a>
 </p>
-<p align="center">小思分布式人工智能多功能平台 12 Ultra X3D RTX Spark（第十二代），首发搭载第五代 GEN 架构。</p>
+<p align="center">小思分布式人工智能多功能平台 12 Ultra X3D RTX Spark（第十二代），首发搭载 Generation 5 架构（第五代GEN架构）。</p>
 
 小思分布式人工智能平台是一个用 Python `tkinter` 构建的桌面平台。桌面工具箱、多线程下载器、硬件检测、系统监控，以及网络、视觉、服务与大模型管理，共用同一个窗口；检测与下载在后台线程执行，界面不会因为扫描硬件而卡住。
 
@@ -411,9 +411,9 @@ WhatsApp / Telegram / Slack / Discord / Feishu / LINE / Teams / Matrix ...
 
 <a id="architecture" name="architecture"></a>
 
-## GEN 架构
+## Generation 5 架构（第五代GEN架构）
 
-这里的 GEN 指第五代（Generation）平台架构，而不是代码生成器。平台分为五层：界面只负责呈现，耗时任务交给线程池，数据与外部接口各自独立，因此扫描硬件、下载大文件或轮询监控时，主窗口仍然可以操作。
+本架构正式名称为 Generation 5 架构，简称第五代GEN架构（GEN = Generation），而不是代码生成器。平台分为五层：界面只负责呈现，耗时任务交给线程池，数据与外部接口各自独立，因此扫描硬件、下载大文件或轮询监控时，主窗口仍然可以操作。
 
 ### 核心组成
 
@@ -447,13 +447,13 @@ WhatsApp / Telegram / Slack / Discord / Feishu / LINE / Teams / Matrix ...
 <p align="center">
   <a href="https://raw.gitcode.com/user-images/assets/9293520/2e30d969-231e-49f6-9ff6-d26ba8c37be4/架构图-120帧-功能全开.gif"><img src="https://raw.gitcode.com/user-images/assets/9293520/2e30d969-231e-49f6-9ff6-d26ba8c37be4/架构图-120帧-功能全开.gif" width="860" alt="架构图（120 帧，功能全开）" /></a>
 </p>
-<p align="center">第五代 GEN 架构</p>
+<p align="center">第五代GEN架构（Generation 5 架构）</p>
 
 <a id="versions" name="versions"></a>
 
 ## 版本
 
-第五代 GEN 架构已应用在 4.26.4.24 及后续版本；小思超级电脑管家于 2026 年 10 月发布。
+Generation 5 架构（第五代GEN架构）已应用在 4.26.4.24 及后续版本；小思超级电脑管家于 2026 年 10 月发布。
 
 | 版本 | 系列 | 定位 | 支持平台 | 核心优点 |
 | :-- | :-- | :-- | :-- | :-- |

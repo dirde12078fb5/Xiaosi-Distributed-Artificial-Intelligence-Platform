@@ -60,7 +60,7 @@ class Shell(tk.Tk):
         self.dispatcher = UiDispatcher()
         runtime.bind_ui(self.dispatcher)
 
-        self.title("GEN 架构底座 · 演示外壳")
+        self.title("Generation 5 架构（第五代GEN架构）· 演示外壳")
         self.geometry("1120x700")
         self.minsize(880, 560)
         self.configure(bg=BG)
@@ -89,7 +89,8 @@ class Shell(tk.Tk):
         header = tk.Frame(self, bg=BG)
         header.pack(fill="x", padx=20, pady=(16, 8))
 
-        tk.Label(header, text="GEN 架构底座", bg=BG, fg=TEXT, font=FONT_TITLE).pack(
+        tk.Label(header, text="Generation 5 架构（第五代GEN架构）", bg=BG, fg=TEXT,
+                 font=FONT_TITLE).pack(
             side="left"
         )
         tk.Label(

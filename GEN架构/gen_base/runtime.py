@@ -21,7 +21,7 @@ from .contracts import MessageBus, ModuleContext, ModuleInfo, Page, Sampler, Sna
 
 
 class Runtime:
-    """GEN 底座运行时：模块只通过契约与上下文交互。"""
+    """Generation 5 架构底座运行时：模块只通过契约与上下文交互。"""
 
     def __init__(
         self,
