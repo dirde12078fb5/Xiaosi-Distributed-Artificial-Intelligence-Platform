@@ -1,12 +1,13 @@
 # Generation 5 架构（第五代GEN架构）
 
-> 本架构正式名称为 **Generation 5 架构**，简称 **第五代GEN架构**（GEN = Generation，不是代码生成器）。当前对应平台版本 **GEN 5.27.1.1 · v12 Ultra X3D RTX Spark**。
+> 本架构正式名称为 **Generation 5 架构**，简称 **第五代GEN架构**（GEN = Generation，不是代码生成器），使用 **Rust 与 Python 最新一代技术打造**：Rust 负责高性能计算、显卡采集与原生扩展，Python 负责界面呈现与业务编排。当前对应平台版本 **GEN 5.27.1.1 · v12 Ultra X3D RTX Spark**。
 
 | 称呼 | 说明 |
 | :-- | :-- |
 | 正式名称 | Generation 5 架构 |
 | 简称 | 第五代GEN架构 |
 | 架构代号 | GEN 5 |
+| 技术栈 | Rust + Python 最新一代技术打造 |
 | 对应平台版本 | GEN 5.27.1.1 · v12 Ultra X3D RTX Spark |
 
 这个目录回答三个问题：
