@@ -13,6 +13,7 @@ target/
 logs/
 *.tmp
 *.cache
+/output.avi
 
 # 环境与配置
 .env
