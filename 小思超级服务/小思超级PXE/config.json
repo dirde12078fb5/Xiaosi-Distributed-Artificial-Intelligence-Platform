@@ -1,7 +1,7 @@
 {
     "dhcp": {
         "enabled": true,
-        "interface": "描述. . . . . . . . . . . . . . .",
+        "interface": "VMware Network Adapter VMnet8",
         "port": 67,
         "server_ip": "192.168.1.1",
         "start_ip": "192.168.1.100",
