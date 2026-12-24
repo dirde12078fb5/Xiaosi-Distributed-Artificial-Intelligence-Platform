@@ -88,6 +88,8 @@ impl I18n {
             (Lang::En, "theme") => "Appearance",
             (Lang::Zh, "holiday_mode") => "✦ 节日主题",
             (Lang::En, "holiday_mode") => "✦ Holiday",
+            (Lang::Zh, "anime_mode") => "✦ 二次元模式",
+            (Lang::En, "anime_mode") => "✦ Anime mode",
             (Lang::Zh, "language") => "语言",
             (Lang::En, "language") => "Language",
             (Lang::Zh, "collapse_hint") => "收起 / 展开侧边栏",

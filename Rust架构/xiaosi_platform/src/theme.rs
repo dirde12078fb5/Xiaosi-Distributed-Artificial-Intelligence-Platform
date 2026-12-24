@@ -73,6 +73,7 @@ pub const VARIANTS: &[(&str, &str, &str)] = &[
     ("dark", "深色", "Dark"),
     ("dark-amber", "深色 · 琥珀", "Dark Amber"),
     ("dark-holiday", "节日 · 橙金", "Holiday Amber"),
+    ("dark-anime", "二次元 · 星云", "Anime Nebula"),
     ("dark-green", "深色 · 翡翠", "Dark Green"),
     ("dark-purple", "深色 · 紫罗兰", "Dark Purple"),
     ("dark-neutral", "深色 · 中性", "Dark Neutral"),
@@ -102,6 +103,7 @@ pub fn build(id: &str, system_light: bool) -> Theme {
         "light" | "light-blue" | "light-orange" => light_base(),
         "white" | "white-amber" | "white-green" | "white-purple" | "white-neutral"
         | "white-rose" | "white-blue" | "white-yellow" => white_base(),
+        "dark-anime" => anime_base(),
         _ => dark_base(),
     };
 
@@ -132,6 +134,9 @@ pub fn build(id: &str, system_light: bool) -> Theme {
         ),
         "dark-holiday" => with_accent(
             theme, "#ff963f", "#211f1d", "#ffb35e", "#f2ad4b", "#4c2e1b", "#4c2e1b",
+        ),
+        "dark-anime" => with_accent(
+            theme, "#ff79c6", "#25172c", "#ff9bd4", "#8be9fd", "#3b2a50", "#3b2a50",
         ),
         "dark-green" => with_accent(
             theme, "#34d399", "#052e16", "#6ee7b7", "#10b981", "#064e3b", "#064e3b",
@@ -291,5 +296,37 @@ fn dark_base() -> Theme {
         chart_bg: c("#272727"),
     };
     t.nav_indicator = t.accent;
+    t
+}
+
+/// 暗紫底色与粉 / 青强调色，供二次元星云主题使用。
+fn anime_base() -> Theme {
+    let mut t = dark_base();
+    t.id = "dark-anime".into();
+    t.bg = c("#1e1928");
+    t.text = c("#fff3fb");
+    t.secondary = c("#cbbbd7");
+    t.hover_bg = c("#30283d");
+    t.active_bg = c("#3a2f49");
+    t.card_bg = c("#292238");
+    t.card_border = c("#453753");
+    t.panel_bg = c("#242033");
+    t.input_bg = c("#211c31");
+    t.border = c("#453753");
+    t.separator = c("#453753");
+    t.sidebar_bg = c("#1b1725");
+    t.sidebar_active_bg = c("#392844");
+    t.sidebar_separator = c("#40344f");
+    t.table_header_bg = c("#302840");
+    t.table_header_fg = c("#dcc9e8");
+    t.success = c("#8de0bd");
+    t.warning = c("#ffd979");
+    t.error = c("#ff8fa7");
+    t.chart_cpu = c("#ff79c6");
+    t.chart_mem = c("#8be9fd");
+    t.chart_disk = c("#ffd166");
+    t.chart_net = c("#8de0bd");
+    t.chart_gpu = c("#bd93f9");
+    t.chart_bg = c("#201a2d");
     t
 }
