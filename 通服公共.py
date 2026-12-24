@@ -24,6 +24,9 @@ from 小思界面公共 import THEME, I18n, enable_dpi_awareness, ui_call
 
 FONT_UI = "Microsoft YaHei UI"
 FONT_MONO = "Consolas"
+FESTIVE_HEADER = "#174536"
+FESTIVE_HEADER_DARK = "#10372a"
+FESTIVE_GOLD = "#e8c777"
 
 
 # ==============================
@@ -35,6 +38,7 @@ def build_catalog(variant: str = "lan") -> dict[str, dict[str, str]]:
     zh: dict[str, str] = {
         "app_title": "外网通服" if is_wan else "内网通服",
         "app_subtitle": "公网网络服务套件" if is_wan else "局域网网络服务套件",
+        "holiday_greeting": "节日快乐",
         "section_nic": " 选择外网接口 " if is_wan else " 选择网卡 ",
         "label_local_ip": "外网 IP：" if is_wan else "本机 IP：",
         "btn_refresh": "刷新接口" if is_wan else "刷新网卡",
@@ -110,6 +114,7 @@ def build_catalog(variant: str = "lan") -> dict[str, dict[str, str]]:
     en: dict[str, str] = {
         "app_title": "WAN Service Suite" if is_wan else "LAN Service Suite",
         "app_subtitle": "Public network service suite" if is_wan else "LAN network service suite",
+        "holiday_greeting": "Season's Greetings",
         "section_nic": " Select external interface " if is_wan else " Select NIC ",
         "label_local_ip": "External IP:" if is_wan else "Local IP:",
         "btn_refresh": "Refresh interfaces" if is_wan else "Refresh NIC",
@@ -380,20 +385,34 @@ class VPNGui:
         return label
 
     def build_ui(self):
-        # 顶部标题栏
-        header = tk.Frame(self.root, bg=THEME["primary"], height=72)
+        # 节日主题标题栏
+        header = tk.Frame(self.root, bg=FESTIVE_HEADER, height=84)
         header.pack(fill="x")
+        header.pack_propagate(False)
+
+        self.holiday_canvas = tk.Canvas(
+            header, height=14, bg=FESTIVE_HEADER, highlightthickness=0,
+        )
+        self.holiday_canvas.pack(side="top", fill="x")
+        self.holiday_canvas.bind("<Configure>", self._draw_holiday_lights)
+
         self._label(header, "app_title", font=(FONT_UI, 20, "bold"),
-                    bg=THEME["primary"], fg="white").pack(side="left", padx=24, pady=16)
+                    bg=FESTIVE_HEADER, fg="white").pack(side="left", padx=24, pady=14)
         self._label(header, "app_subtitle", font=(FONT_UI, 11),
-                    bg=THEME["primary"], fg="#cce0ff").pack(side="left", pady=20)
+                    bg=FESTIVE_HEADER, fg="#d8e7dc").pack(side="left", pady=18)
+
+        self._label(
+            header, "holiday_greeting", font=(FONT_UI, 10, "bold"),
+            bg="#f4e5bd", fg="#31513d", padx=12, pady=4,
+        ).pack(side="right", padx=(0, 10), pady=14)
 
         lang_btn = self.i18n.make_switch_button(
-            header, bg=THEME["primary_dark"], fg="white",
-            activebackground="#004494", activeforeground="white",
+            header, bg=FESTIVE_HEADER_DARK, fg="white",
+            activebackground="#285e47", activeforeground="white",
             font=(FONT_UI, 10), padx=12, pady=4,
         )
-        lang_btn.pack(side="right", padx=24, pady=18)
+        lang_btn.pack(side="right", padx=(8, 20), pady=14)
+        tk.Frame(header, bg=FESTIVE_GOLD, height=2).pack(side="bottom", fill="x")
 
         # 网卡选择
         frame_nic = self._labelframe(self.root, "section_nic")
@@ -500,6 +519,33 @@ class VPNGui:
         self.log_box.tag_config("link", foreground="#569cd6")
 
         self.refresh_nic()
+
+    def _draw_holiday_lights(self, event):
+        """在标题栏绘制轻量灯串装饰，随窗口宽度自适应。"""
+        canvas = event.widget
+        width = event.width
+        if width < 80:
+            return
+
+        count = max(6, width // 88)
+        points = []
+        bulbs = []
+        for index in range(count + 1):
+            x = index * width / count
+            y = 3 if index % 2 == 0 else 9
+            points.extend((x, y))
+            if index not in (0, count):
+                bulbs.append((x, y))
+
+        canvas.delete("all")
+        canvas.create_line(*points, fill=FESTIVE_GOLD, width=1.2, smooth=True)
+        colors = ("#f4d36c", "#e98e79", "#a8d8af", "#f4d36c")
+        for index, (x, y) in enumerate(bulbs):
+            canvas.create_line(x, y - 2, x, y, fill=FESTIVE_GOLD, width=1)
+            canvas.create_oval(
+                x - 3, y, x + 3, y + 5,
+                fill=colors[index % len(colors)], outline="",
+            )
 
     # ========== 语言切换 ==========
     def _on_lang_changed(self):
