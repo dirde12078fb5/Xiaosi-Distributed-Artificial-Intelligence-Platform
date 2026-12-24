@@ -86,6 +86,8 @@ impl I18n {
             (Lang::En, "version") => "v12 Ultra X3D RTX Spark · Rust",
             (Lang::Zh, "theme") => "外观",
             (Lang::En, "theme") => "Appearance",
+            (Lang::Zh, "holiday_mode") => "✦ 节日主题",
+            (Lang::En, "holiday_mode") => "✦ Holiday",
             (Lang::Zh, "language") => "语言",
             (Lang::En, "language") => "Language",
             (Lang::Zh, "collapse_hint") => "收起 / 展开侧边栏",

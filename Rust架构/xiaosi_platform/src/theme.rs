@@ -72,6 +72,7 @@ pub const VARIANTS: &[(&str, &str, &str)] = &[
     ("white-rose", "纯白 · 玫瑰", "White Rose"),
     ("dark", "深色", "Dark"),
     ("dark-amber", "深色 · 琥珀", "Dark Amber"),
+    ("dark-holiday", "节日 · 橙金", "Holiday Amber"),
     ("dark-green", "深色 · 翡翠", "Dark Green"),
     ("dark-purple", "深色 · 紫罗兰", "Dark Purple"),
     ("dark-neutral", "深色 · 中性", "Dark Neutral"),
@@ -128,6 +129,9 @@ pub fn build(id: &str, system_light: bool) -> Theme {
         ),
         "dark-amber" => with_accent(
             theme, "#fbbf24", "#1c1917", "#fcd34d", "#f59e0b", "#78350f", "#78350f",
+        ),
+        "dark-holiday" => with_accent(
+            theme, "#ff963f", "#211f1d", "#ffb35e", "#f2ad4b", "#4c2e1b", "#4c2e1b",
         ),
         "dark-green" => with_accent(
             theme, "#34d399", "#052e16", "#6ee7b7", "#10b981", "#064e3b", "#064e3b",

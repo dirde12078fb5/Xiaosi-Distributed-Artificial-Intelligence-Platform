@@ -456,6 +456,10 @@ impl XiaosiApp {
                     .strong()
                     .color(theme.text),
             );
+            if theme.id == "dark-holiday" {
+                ui.add_space(6.0);
+                let _ = widgets::pill_small(ui, &theme, self.i18n.t("holiday_mode"), true);
+            }
 
             let buttons_width = 4.0 * 28.0 + 12.0;
             let search_width =
