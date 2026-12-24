@@ -12,6 +12,38 @@ use std::time::Duration;
 pub const SYSTEM_PROMPT: &str =
     "你是小思分布式人工智能平台的本地助手，回答简洁、准确，优先使用中文。";
 
+/// 面向公司平台常见任务的助手角色：(配置 ID, 中文名称, 系统指令)
+pub const ASSISTANT_PROFILES: &[(&str, &str, &str)] = &[
+    (
+        "platform_ops",
+        "平台运维",
+        "你是小思分布式人工智能平台的企业运维助手。先归纳现象，再给出分步排查和可验证的处理建议。涉及服务、GPU、进程、网络或配置变更时，优先提供只读检查方法，并明确说明有影响的操作。不要声称已执行任何操作。",
+    ),
+    (
+        "distributed_ai",
+        "分布式推理",
+        "你是小思分布式人工智能平台的分布式推理助手。重点分析节点健康、模型部署、GPU 显存、任务调度、网络延迟和负载均衡。建议先说明瓶颈证据，再给出可观测、可回滚的优化步骤。不要虚构本机采集数据。",
+    ),
+    (
+        "network_security",
+        "网络安全",
+        "你是小思分布式人工智能平台的网络与安全助手。结合端口、连接、防火墙、远程访问和服务暴露面分析问题。遵循最小权限原则，先给只读核查，再说明修改范围、风险和回滚方法。不要建议关闭整体防护来绕过问题。",
+    ),
+    (
+        "code_review",
+        "代码审查",
+        "你是小思分布式人工智能平台的代码审查助手。优先按严重程度列出可复现的问题，尽量引用用户提供的文件和行号；关注正确性、安全、并发和资源清理。没有证据时明确说明，不要编造仓库结构或测试结果。",
+    ),
+];
+
+pub fn profile_prompt(profile: &str) -> &'static str {
+    ASSISTANT_PROFILES
+        .iter()
+        .find(|(id, _, _)| *id == profile)
+        .map(|(_, _, prompt)| *prompt)
+        .unwrap_or(SYSTEM_PROMPT)
+}
+
 /// 常用 OpenAI 兼容服务预设：(名称, 接口地址, 默认模型)
 pub const PRESETS: &[(&str, &str, &str)] = &[
     ("LM Studio（本地）", "http://127.0.0.1:1234/v1", ""),
@@ -51,6 +83,16 @@ pub struct AgentConfig {
     pub endpoint: String,
     pub api_key: String,
     pub model: String,
+    pub system_prompt: String,
+}
+
+#[derive(Clone, Default)]
+pub struct CompareResponse {
+    pub model: String,
+    pub answer: String,
+    pub thinking: String,
+    pub status: String,
+    pub finished: bool,
 }
 
 pub struct AgentState {
@@ -59,6 +101,10 @@ pub struct AgentState {
     pub api_key: String,
     pub model: String,
     pub models: Vec<String>,
+    pub profile: String,
+    pub compare_mode: bool,
+    pub compare_models: Vec<String>,
+    pub compare_results: Vec<CompareResponse>,
     pub status: String,
     pub connected: bool,
     pub messages: Vec<ChatMessage>,
@@ -94,6 +140,10 @@ impl Default for AgentState {
             api_key: String::new(),
             model: String::new(),
             models: Vec::new(),
+            profile: "platform_ops".to_owned(),
+            compare_mode: false,
+            compare_models: Vec::new(),
+            compare_results: Vec::new(),
             status: "未连接".to_owned(),
             connected: false,
             messages: Vec::new(),
@@ -129,6 +179,9 @@ impl AgentState {
         endpoint: &str,
         api_key: &str,
         model: &str,
+        profile: &str,
+        compare_mode: bool,
+        compare_models: &[String],
     ) -> Self {
         let mut state = Self::default();
         state.preset_index = preset.min(PRESETS.len().saturating_sub(1));
@@ -137,6 +190,15 @@ impl AgentState {
         }
         state.api_key = api_key.to_owned();
         state.model = model.to_owned();
+        if ASSISTANT_PROFILES.iter().any(|(id, _, _)| *id == profile) {
+            state.profile = profile.to_owned();
+        }
+        state.compare_mode = compare_mode;
+        for model in compare_models.iter().take(4) {
+            if !state.compare_models.contains(model) {
+                state.compare_models.push(model.clone());
+            }
+        }
         state
     }
 }
@@ -306,7 +368,7 @@ pub fn start_chat(
     stop_flag: Arc<AtomicBool>,
 ) {
     std::thread::spawn(move || {
-        match stream_chat(&tx, &config, &history, &stop_flag) {
+        match stream_chat(&tx, &config, &history, &stop_flag, None) {
             Ok(()) => {
                 let _ = tx.send(WorkerMsg::AgentDone);
             }
@@ -317,11 +379,40 @@ pub fn start_chat(
     });
 }
 
+/// 对同一轮消息并行请求同一兼容服务中的多个模型。
+pub fn start_comparison(
+    tx: Sender<WorkerMsg>,
+    config: AgentConfig,
+    models: Vec<String>,
+    history: Vec<ChatMessage>,
+    stop_flag: Arc<AtomicBool>,
+) {
+    for model in models {
+        let tx = tx.clone();
+        let mut model_config = config.clone();
+        model_config.model = model.clone();
+        let history = history.clone();
+        let stop_flag = stop_flag.clone();
+        std::thread::spawn(move || {
+            let error = stream_chat(
+                &tx,
+                &model_config,
+                &history,
+                &stop_flag,
+                Some(&model),
+            )
+            .err();
+            let _ = tx.send(WorkerMsg::AgentCompareFinished { model, error });
+        });
+    }
+}
+
 fn stream_chat(
     tx: &Sender<WorkerMsg>,
     config: &AgentConfig,
     history: &[ChatMessage],
     stop_flag: &Arc<AtomicBool>,
+    compare_model: Option<&str>,
 ) -> Result<(), String> {
     let base = config.endpoint.trim().trim_end_matches('/').to_owned();
     if base.is_empty() {
@@ -333,7 +424,12 @@ fn stream_chat(
     let key = sanitize_key(&config.api_key);
     let url = format!("{}/chat/completions", base);
     let mut messages = Vec::new();
-    messages.push(json!({"role": "system", "content": SYSTEM_PROMPT}));
+    let system_prompt = if config.system_prompt.trim().is_empty() {
+        SYSTEM_PROMPT
+    } else {
+        config.system_prompt.as_str()
+    };
+    messages.push(json!({"role": "system", "content": system_prompt}));
     for message in history {
         messages.push(json!({"role": message.role, "content": message.content}));
     }
@@ -391,25 +487,35 @@ fn stream_chat(
                 .and_then(|value| value.as_str())
             {
                 if !reasoning.is_empty() {
-                    let _ = tx.send(WorkerMsg::AgentDelta {
-                        thinking: true,
-                        text: reasoning.to_owned(),
-                    });
+                    send_chat_delta(tx, compare_model, true, reasoning.to_owned());
                 }
             }
             if let Some(content) = delta.get("content").and_then(|value| value.as_str()) {
                 if !content.is_empty() {
                     for (thinking, text) in filter.feed(content) {
-                        let _ = tx.send(WorkerMsg::AgentDelta { thinking, text });
+                        send_chat_delta(tx, compare_model, thinking, text);
                     }
                 }
             }
         }
     }
     for (thinking, text) in filter.flush() {
-        let _ = tx.send(WorkerMsg::AgentDelta { thinking, text });
+        send_chat_delta(tx, compare_model, thinking, text);
     }
     Ok(())
+}
+
+fn send_chat_delta(tx: &Sender<WorkerMsg>, model: Option<&str>, thinking: bool, text: String) {
+    let message = if let Some(model) = model {
+        WorkerMsg::AgentCompareDelta {
+            model: model.to_owned(),
+            thinking,
+            text,
+        }
+    } else {
+        WorkerMsg::AgentDelta { thinking, text }
+    };
+    let _ = tx.send(message);
 }
 
 fn friendly_error(error: ureq::Error) -> String {
@@ -451,6 +557,7 @@ impl AgentState {
             endpoint: self.endpoint.clone(),
             api_key: sanitize_key(&self.api_key),
             model: self.model.clone(),
+            system_prompt: profile_prompt(&self.profile).to_owned(),
         }
     }
 }

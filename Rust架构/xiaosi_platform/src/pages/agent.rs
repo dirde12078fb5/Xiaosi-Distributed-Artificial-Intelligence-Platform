@@ -20,7 +20,7 @@ impl XiaosiApp {
                         .color(theme.text),
                 );
                 ui.label(
-                    egui::RichText::new("本地大模型工作台 · LM Studio / Ollama / OpenAI 兼容 API")
+                    egui::RichText::new("公司级 AI 工作台 · 本地模型 / 分布式推理 / 多模型对比")
                         .size(12.0)
                         .color(theme.secondary),
                 );
@@ -88,6 +88,8 @@ impl XiaosiApp {
                                     }
                                     self.agent.model = preset.2.to_owned();
                                     self.agent.models.clear();
+                                    self.agent.compare_models.clear();
+                                    self.agent.compare_results.clear();
                                     self.agent.connected = false;
                                     self.agent.status = "未连接".to_owned();
                                     self.persist_agent();
@@ -152,6 +154,81 @@ impl XiaosiApp {
                     );
                 });
             });
+            ui.add_space(8.0);
+            ui.horizontal_wrapped(|ui| {
+                ui.label(
+                    egui::RichText::new("企业助手")
+                        .size(10.5)
+                        .color(theme.secondary),
+                );
+                for (id, label, _) in agent::ASSISTANT_PROFILES {
+                    if widgets::pill_small(
+                        ui,
+                        &theme,
+                        label,
+                        self.agent.profile.as_str() == *id,
+                    )
+                    .clicked()
+                    {
+                        self.agent.profile = (*id).to_owned();
+                        self.persist_agent();
+                    }
+                }
+            });
+            if self.agent.connected && self.agent.models.len() > 1 {
+                ui.add_space(5.0);
+                ui.horizontal_wrapped(|ui| {
+                    ui.label(
+                        egui::RichText::new("并行对比")
+                            .size(10.5)
+                            .color(theme.secondary),
+                    );
+                    if widgets::pill_small(
+                        ui,
+                        &theme,
+                        "同服务多模型",
+                        self.agent.compare_mode,
+                    )
+                    .clicked()
+                    {
+                        self.agent.compare_mode = !self.agent.compare_mode;
+                        self.persist_agent();
+                    }
+                    let mut selection_changed = false;
+                    ui.menu_button(
+                        format!("选择模型 · {} / 4", self.agent.compare_models.len()),
+                        |ui| {
+                            ui.set_min_width(260.0);
+                            ui.label(
+                                egui::RichText::new("选择同一接口下最多 4 个模型")
+                                    .size(10.0)
+                                    .color(theme.secondary),
+                            );
+                            let models = self.agent.models.clone();
+                            for model in models {
+                                let mut selected = self.agent.compare_models.contains(&model);
+                                if ui.checkbox(&mut selected, &model).changed() {
+                                    if selected && self.agent.compare_models.len() < 4 {
+                                        self.agent.compare_models.push(model);
+                                        selection_changed = true;
+                                    } else if !selected {
+                                        self.agent.compare_models.retain(|item| item != &model);
+                                        selection_changed = true;
+                                    }
+                                }
+                            }
+                        },
+                    );
+                    if selection_changed {
+                        self.persist_agent();
+                    }
+                    ui.label(
+                        egui::RichText::new("并行调用会分别消耗所选模型额度")
+                            .size(10.0)
+                            .color(theme.secondary),
+                    );
+                });
+            }
         });
 
         ui.add_space(8.0);
@@ -334,10 +411,21 @@ impl XiaosiApp {
                         .color(theme.text),
                 );
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    if widgets::pill_button(ui, &theme, "清空", false, Some(72.0)).clicked() {
-                        self.agent.messages.clear();
-                        self.agent.stream_answer.clear();
-                        self.agent.stream_thinking.clear();
+                    let clear_label = if self.agent.generating {
+                        "停止"
+                    } else {
+                        "清空"
+                    };
+                    if widgets::pill_button(ui, &theme, clear_label, false, Some(72.0)).clicked() {
+                        if self.agent.generating {
+                            self.agent.stop_flag.store(true, Ordering::Relaxed);
+                            self.agent.status = "正在停止…".to_owned();
+                        } else {
+                            self.agent.messages.clear();
+                            self.agent.stream_answer.clear();
+                            self.agent.stream_thinking.clear();
+                            self.agent.compare_results.clear();
+                        }
                     }
                     ui.label(
                         egui::RichText::new(if self.agent.generating {
@@ -365,7 +453,14 @@ impl XiaosiApp {
                                 .color(theme.secondary),
                         );
                     }
-                    for message in &self.agent.messages {
+                    for (index, message) in self.agent.messages.iter().enumerate() {
+                        let is_live_comparison_summary = !self.agent.compare_results.is_empty()
+                            && index + 1 == self.agent.messages.len()
+                            && message.role == "assistant"
+                            && message.content.starts_with("多模型并行对比结果\n");
+                        if is_live_comparison_summary {
+                            continue;
+                        }
                         chat_message(ui, &theme, &message.role, &message.content, &message.thinking);
                         ui.add_space(6.0);
                     }
@@ -382,6 +477,77 @@ impl XiaosiApp {
                         );
                     }
                 });
+
+            if !self.agent.compare_results.is_empty() {
+                ui.add_space(8.0);
+                ui.label(
+                    egui::RichText::new("并行回答")
+                        .size(12.0)
+                        .strong()
+                        .color(theme.text),
+                );
+                ui.add_space(5.0);
+                let results = self.agent.compare_results.clone();
+                ui.horizontal_wrapped(|ui| {
+                    for result in results {
+                        Frame::none()
+                            .fill(theme.chart_bg)
+                            .stroke(egui::Stroke::new(1.0, theme.card_border))
+                            .rounding(Rounding::same(9.0))
+                            .inner_margin(Margin::same(10.0))
+                            .show(ui, |ui| {
+                                ui.set_width(330.0);
+                                ui.horizontal(|ui| {
+                                    ui.label(
+                                        egui::RichText::new(&result.model)
+                                            .size(11.0)
+                                            .strong()
+                                            .color(theme.text),
+                                    );
+                                    ui.label(
+                                        egui::RichText::new(&result.status)
+                                            .size(9.5)
+                                            .color(if result.finished {
+                                                theme.success
+                                            } else {
+                                                theme.accent_soft
+                                            }),
+                                    );
+                                });
+                                ui.separator();
+                                egui::ScrollArea::vertical()
+                                    .id_salt(("agent_compare", &result.model))
+                                    .max_height(240.0)
+                                    .show(ui, |ui| {
+                                        if !result.thinking.is_empty() {
+                                            egui::CollapsingHeader::new("思考过程")
+                                                .default_open(false)
+                                                .show(ui, |ui| {
+                                                    ui.label(
+                                                        egui::RichText::new(&result.thinking)
+                                                            .size(10.5)
+                                                            .color(theme.secondary),
+                                                    );
+                                                });
+                                        }
+                                        ui.label(
+                                            egui::RichText::new(if result.answer.is_empty() {
+                                                if result.finished {
+                                                    "模型未返回内容"
+                                                } else {
+                                                    "等待模型响应…"
+                                                }
+                                            } else {
+                                                result.answer.as_str()
+                                            })
+                                            .size(11.0)
+                                            .color(theme.text),
+                                        );
+                                    });
+                            });
+                    }
+                });
+            }
 
             ui.add_space(6.0);
             ui.horizontal(|ui| {
@@ -653,7 +819,12 @@ impl XiaosiApp {
         }
         self.agent.api_key = agent::sanitize_key(&self.agent.api_key);
         let config = self.agent.config();
-        if config.model.trim().is_empty() {
+        let compare_models = self.agent.compare_models.clone();
+        if self.agent.compare_mode && compare_models.len() < 2 {
+            self.toast("并行对比至少需要选择 2 个模型");
+            return;
+        }
+        if !self.agent.compare_mode && config.model.trim().is_empty() {
             self.toast("请先选择或填写模型名");
             return;
         }
@@ -666,15 +837,38 @@ impl XiaosiApp {
         self.agent.stream_answer.clear();
         self.agent.stream_thinking.clear();
         self.agent.generating = true;
-        self.agent.status = "生成中…".to_owned();
+        self.agent.status = if self.agent.compare_mode {
+            format!("正在并行请求 {} 个模型…", compare_models.len())
+        } else {
+            "生成中…".to_owned()
+        };
         self.agent.stop_flag.store(false, Ordering::Relaxed);
         let history = self.agent.messages.clone();
-        agent::start_chat(
-            self.worker_tx.clone(),
-            config,
-            history,
-            self.agent.stop_flag.clone(),
-        );
+        if self.agent.compare_mode {
+            self.agent.compare_results = compare_models
+                .iter()
+                .map(|model| agent::CompareResponse {
+                    model: model.clone(),
+                    status: "生成中".to_owned(),
+                    ..agent::CompareResponse::default()
+                })
+                .collect();
+            agent::start_comparison(
+                self.worker_tx.clone(),
+                config,
+                compare_models,
+                history,
+                self.agent.stop_flag.clone(),
+            );
+        } else {
+            self.agent.compare_results.clear();
+            agent::start_chat(
+                self.worker_tx.clone(),
+                config,
+                history,
+                self.agent.stop_flag.clone(),
+            );
+        }
         self.persist_agent();
     }
 }

@@ -219,6 +219,15 @@ pub(crate) enum WorkerMsg {
     AgentDelta { thinking: bool, text: String },
     AgentDone,
     AgentError(String),
+    AgentCompareDelta {
+        model: String,
+        thinking: bool,
+        text: String,
+    },
+    AgentCompareFinished {
+        model: String,
+        error: Option<String>,
+    },
     AgentModels(Vec<String>),
     AgentRuntimeModels {
         models: Vec<crate::agent::RuntimeModel>,
@@ -305,6 +314,9 @@ impl XiaosiApp {
             &cfg.agent_endpoint,
             &cfg.agent_api_key,
             &cfg.agent_model,
+            &cfg.agent_profile,
+            cfg.agent_compare_mode,
+            &cfg.agent_compare_models,
         );
         let mut netpro = NetProState::default();
         netpro.local_ips = netpro::collect_local_ips();
@@ -925,6 +937,73 @@ impl eframe::App for XiaosiApp {
                         self.agent.stream_answer.push_str(&text);
                     }
                 }
+                WorkerMsg::AgentCompareDelta {
+                    model,
+                    thinking,
+                    text,
+                } => {
+                    if let Some(result) = self
+                        .agent
+                        .compare_results
+                        .iter_mut()
+                        .find(|result| result.model == model)
+                    {
+                        if thinking {
+                            result.thinking.push_str(&text);
+                        } else {
+                            result.answer.push_str(&text);
+                        }
+                    }
+                }
+                WorkerMsg::AgentCompareFinished { model, error } => {
+                    if let Some(result) = self
+                        .agent
+                        .compare_results
+                        .iter_mut()
+                        .find(|result| result.model == model)
+                    {
+                        result.finished = true;
+                        result.status = error
+                            .map(|message| format!("失败：{}", message))
+                            .unwrap_or_else(|| "完成".to_owned());
+                    }
+                    let all_finished = !self.agent.compare_results.is_empty()
+                        && self
+                            .agent
+                            .compare_results
+                            .iter()
+                            .all(|result| result.finished);
+                    if all_finished {
+                        let stopped = self
+                            .agent
+                            .stop_flag
+                            .load(std::sync::atomic::Ordering::Relaxed);
+                        let combined = self
+                            .agent
+                            .compare_results
+                            .iter()
+                            .filter(|result| !result.answer.trim().is_empty())
+                            .map(|result| format!("【{}】\n{}", result.model, result.answer))
+                            .collect::<Vec<_>>()
+                            .join("\n\n");
+                        if !combined.is_empty() {
+                            self.agent.messages.push(agent::ChatMessage {
+                                role: "assistant".to_owned(),
+                                content: format!("多模型并行对比结果\n{}", combined),
+                                thinking: String::new(),
+                            });
+                        }
+                        self.agent.generating = false;
+                        self.agent.status = if stopped {
+                            "已停止".to_owned()
+                        } else {
+                            "对比完成".to_owned()
+                        };
+                        self.agent
+                            .stop_flag
+                            .store(false, std::sync::atomic::Ordering::Relaxed);
+                    }
+                }
                 WorkerMsg::AgentDone => {
                     let answer = std::mem::take(&mut self.agent.stream_answer);
                     let thinking = std::mem::take(&mut self.agent.stream_thinking);
@@ -952,6 +1031,16 @@ impl eframe::App for XiaosiApp {
                     if self.agent.model.trim().is_empty() {
                         if let Some(first) = models.first() {
                             self.agent.model = first.clone();
+                        }
+                    }
+                    self.agent
+                        .compare_models
+                        .retain(|selected| models.contains(selected));
+                    if self.agent.compare_models.is_empty() && !self.agent.model.trim().is_empty() {
+                        if models.contains(&self.agent.model) {
+                            self.agent.compare_models.push(self.agent.model.clone());
+                        } else if let Some(first) = models.first() {
+                            self.agent.compare_models.push(first.clone());
                         }
                     }
                     self.agent.models = models;
@@ -1186,6 +1275,9 @@ impl XiaosiApp {
         self.cfg.agent_endpoint = self.agent.endpoint.clone();
         self.cfg.agent_api_key = self.agent.api_key.clone();
         self.cfg.agent_model = self.agent.model.clone();
+        self.cfg.agent_profile = self.agent.profile.clone();
+        self.cfg.agent_compare_mode = self.agent.compare_mode;
+        self.cfg.agent_compare_models = self.agent.compare_models.clone();
         self.cfg.save();
     }
 
