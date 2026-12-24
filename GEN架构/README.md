@@ -180,9 +180,10 @@ GEN架构/
 cd GEN架构
 python -m gen_base.demo              # 打开最小外壳
 python -m gen_base.demo --headless   # 不打开窗口，跑一次自检
+python -m gen_base.demo --lang en    # 以英文界面启动（外壳右上角可实时切换）
 ```
 
-要求 Python 3.10+ 与标准库 `tkinter`；不依赖第三方包。
+要求 Python 3.10+ 与标准库 `tkinter`；不依赖第三方包。界面支持中文 / English 切换，语言偏好保存在 `GEN架构/语言配置.json`，也可用环境变量 `XIAOSI_LANG=zh|en` 临时覆盖。
 
 ### 新增一个页面
 

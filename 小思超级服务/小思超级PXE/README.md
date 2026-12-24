@@ -34,7 +34,12 @@ cp config.example.json config.json
 ```bash
 # 启动图形用户界面
 python gui.py
+
+# 指定界面语言（默认中文；也可在界面右上角实时切换）
+python gui.py --lang en
 ```
+
+界面支持中文 / English 切换，语言偏好保存在 `语言配置.json`，也可用环境变量 `XIAOSI_LANG=zh|en` 临时覆盖。
 
 在GUI界面中，您可以：
 - 点击"启动服务器"按钮启动PXE服务

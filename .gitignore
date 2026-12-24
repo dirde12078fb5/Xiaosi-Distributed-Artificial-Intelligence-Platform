@@ -20,6 +20,8 @@ logs/
 .venv/
 venv/
 config.local.json
+语言配置.json
+**/语言配置.json
 
 # 操作系统文件
 .DS_Store

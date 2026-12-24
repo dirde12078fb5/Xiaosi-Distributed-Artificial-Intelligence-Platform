@@ -91,6 +91,7 @@ class ModuleContext:
     config: dict[str, Any] = field(default_factory=dict)
     runtime: Any = None
     ui: Any = None
+    i18n: Any = None
 
     def post(self, fn: Callable[..., None], *args: Any) -> None:
         """把界面更新送回主线程。

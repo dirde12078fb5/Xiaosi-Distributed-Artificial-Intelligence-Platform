@@ -29,6 +29,7 @@ class Runtime:
         workers: int = 4,
         config: dict[str, Any] | None = None,
         logger: logging.Logger | None = None,
+        i18n: Any = None,
     ) -> None:
         self._logger = logger or logging.getLogger("gen.runtime")
         self._bus = bus or Bus(self._logger)
@@ -37,6 +38,7 @@ class Runtime:
         self._order: list[Any] = []
         self._config: dict[str, Any] = config if config is not None else {}
         self._ui: Any = None
+        self._i18n: Any = i18n
         self._latest: Snapshot | None = None
         self._started = False
         self._submitted = 0
@@ -57,6 +59,14 @@ class Runtime:
     def bind_ui(self, ui: Any) -> None:
         """界面外壳接入后，模块的 UI 更新统一走这条通道。"""
         self._ui = ui
+
+    @property
+    def i18n(self) -> Any:
+        return self._i18n
+
+    def bind_i18n(self, i18n: Any) -> None:
+        """注入国际化对象，页面可通过 ModuleContext.i18n 取词。"""
+        self._i18n = i18n
 
     def register(self, module: Any) -> None:
         """注册一个页面、采集源或服务模块。"""
@@ -97,6 +107,7 @@ class Runtime:
             config=config,
             runtime=self,
             ui=self._ui,
+            i18n=self._i18n,
         )
 
     # ---------- 生命周期 ----------

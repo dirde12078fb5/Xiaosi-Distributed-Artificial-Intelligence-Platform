@@ -1,5 +1,9 @@
 <a id="top" name="top"></a>
 
+<p align="right">
+  <b>简体中文</b> | <a href="README.en.md">English</a>
+</p>
+
 <p align="center">
   <a href="assets/xs-boot-banner.gif"><img src="assets/xs-boot-banner.gif" width="100%" alt="小思分布式人工智能平台" /></a>
 </p>
@@ -22,7 +26,8 @@
   <a href="https://www.bilibili.com/video/BV1zV27B8EMH">哔哩哔哩演示</a> ·
   <a href="https://pan.quark.cn/g/8968af6533">夸克网盘群</a> ·
   <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases">GitCode Releases</a> ·
-  <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform">项目主页</a>
+  <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform">项目主页</a> ·
+  <a href="https://gitlab.com/xiaosi_distributed_artificial_intelligence_platform/xiaosi-distributed-artificial-intelligence-platform">GitLab 镜像</a>
 </p>
 
 <p align="center">
@@ -64,6 +69,8 @@
 - **PXE 与 NAS** — 纯 Python 跨平台 PXE 装机；Go 与 20 种语言的同构 NAS 服务。
 
 - **22 种编程语言** — 从 Python / Go 到 Rust / Elixir，仓库内都有可运行的实现。
+
+- **中英文界面** — Rust 平台、NAS 服务、PXE 界面与根目录 Python 桌面工具均支持中文 / English 切换。
 
 → [查看更多功能与模块](#modules)
 
@@ -200,6 +207,8 @@ Ubuntu / Debian 可用 `alien -d` 转成 deb，或直接用源码运行。依赖
 
 ```bash
 git clone https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform.git
+# 或 GitLab 镜像
+git clone https://gitlab.com/xiaosi_distributed_artificial_intelligence_platform/xiaosi-distributed-artificial-intelligence-platform.git
 cd Xiaosi-Distributed-Artificial-Intelligence-Platform
 ```
 
@@ -216,6 +225,8 @@ python 小思分布式人工智能网络模块.py          # 网络模块
 python 小思分布式视觉管理模块.py              # 视觉模块
 python 内网通服.py && python 外网通服.py       # 服务管理
 ```
+
+桌面工具支持 `--lang zh|en` 参数，也可点击界面右上角的语言按钮实时切换；语言偏好保存在 `语言配置.json`，亦可设置环境变量 `XIAOSI_LANG=zh|en` 临时覆盖。
 
 **更多方式：** [模块单独运行](#modules) · [Linux RPM](#linux-rpm) · [Rust 架构版](#rust) · [GEN 架构说明](GEN架构/README.md)
 

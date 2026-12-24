@@ -4,18 +4,21 @@
     cd GEN架构
     python -m gen_base.demo            # 打开最小外壳
     python -m gen_base.demo --headless # 不开窗口，跑一次自检
+    python -m gen_base.demo --lang en  # 指定英文界面
 """
 
 from __future__ import annotations
 
 import argparse
 import logging
+import os
 import time
 
 import tkinter as tk
 
 from .adapters import DemoSampler
 from .contracts import ModuleContext, ModuleInfo, Snapshot
+from .i18n import I18n
 from .runtime import Runtime
 from .ui_shell import ACCENT, BG, CARD, FONT, FONT_MONO, FONT_TITLE, MUTED, TEXT
 
@@ -33,15 +36,17 @@ class HomePage:
 
     def build(self, parent: tk.Misc, context: ModuleContext) -> None:
         self._context = context
+        self._i18n = context.i18n or I18n()
+        t = self._i18n.t
         self._frame = tk.Frame(parent, bg=BG)
         self._frame.pack(fill="both", expand=True, padx=8, pady=8)
 
         tk.Label(
-            self._frame, text="Generation 5 架构底座（第五代GEN架构）", bg=BG, fg=TEXT, font=FONT_TITLE
+            self._frame, text=t("home_title"), bg=BG, fg=TEXT, font=FONT_TITLE
         ).pack(anchor="w")
         tk.Label(
             self._frame,
-            text="这里只有契约与装配，平台核心实现不随底座发布。",
+            text=t("home_desc"),
             bg=BG,
             fg=MUTED,
             font=FONT,
@@ -51,12 +56,12 @@ class HomePage:
         snapshot_card.pack(fill="x", pady=(0, 12))
         tk.Label(
             snapshot_card,
-            text="采样快照（独立线程产出，每秒一条）",
+            text=t("home_snapshot_card"),
             bg=CARD,
             fg=MUTED,
             font=FONT,
         ).pack(anchor="w")
-        self._snapshot_var = tk.StringVar(value="等待采样…")
+        self._snapshot_var = tk.StringVar(value=t("home_waiting"))
         tk.Label(
             snapshot_card,
             textvariable=self._snapshot_var,
@@ -68,14 +73,14 @@ class HomePage:
 
         job_card = tk.Frame(self._frame, bg=CARD, padx=18, pady=16)
         job_card.pack(fill="x", pady=(0, 12))
-        tk.Label(job_card, text="后台任务", bg=CARD, fg=MUTED, font=FONT).pack(anchor="w")
-        self._job_var = tk.StringVar(value="尚未运行")
+        tk.Label(job_card, text=t("home_job_card"), bg=CARD, fg=MUTED, font=FONT).pack(anchor="w")
+        self._job_var = tk.StringVar(value=t("home_job_idle"))
         tk.Label(
             job_card, textvariable=self._job_var, bg=CARD, fg=TEXT, font=FONT_MONO
         ).pack(anchor="w", pady=(6, 10))
         tk.Button(
             job_card,
-            text="运行一次后台任务",
+            text=t("home_job_run"),
             command=self._run_job,
             bg=ACCENT,
             fg="#04121a",
@@ -90,7 +95,7 @@ class HomePage:
 
         tk.Label(
             self._frame,
-            text="工作线程只返回结果，界面更新统一由 ModuleContext.post 投递。",
+            text=t("home_job_hint"),
             bg=BG,
             fg=MUTED,
             font=("Microsoft YaHei UI", 9),
@@ -103,27 +108,30 @@ class HomePage:
 
     def _render(self, snapshot: Snapshot) -> None:
         self._snapshot_var.set(
-            f"seq={snapshot.seq}  "
-            f"CPU {snapshot.value('cpu'):5.1f}%  "
-            f"内存 {snapshot.value('mem'):5.1f}%  "
-            f"网络 {snapshot.value('net'):5.1f} MB/s"
+            self._i18n.t(
+                "home_render",
+                seq=snapshot.seq,
+                cpu=snapshot.value("cpu"),
+                mem=snapshot.value("mem"),
+                net=snapshot.value("net"),
+            )
         )
 
     def _run_job(self) -> None:
-        self._job_var.set("后台任务执行中…")
+        self._job_var.set(self._i18n.t("job_running"))
         future = self._context.runtime.submit(self._job)
         future.add_done_callback(lambda done: self._context.post(self._job_done, done))
 
     @staticmethod
     def _job() -> str:
         time.sleep(0.6)
-        return f"后台任务完成：{time.strftime('%H:%M:%S')}"
+        return time.strftime("%H:%M:%S")
 
     def _job_done(self, future: object) -> None:
         try:
-            self._job_var.set(future.result())  # type: ignore[attr-defined]
+            self._job_var.set(self._i18n.t("job_done", time=future.result()))  # type: ignore[attr-defined]
         except Exception as exc:
-            self._job_var.set(f"后台任务失败：{exc}")
+            self._job_var.set(self._i18n.t("job_failed", error=exc))
 
     def _on_destroy(self, event: tk.Event) -> None:
         if event.widget is self._frame and self._unsubscribe is not None:
@@ -143,12 +151,14 @@ class AboutPage:
     )
 
     def build(self, parent: tk.Misc, context: ModuleContext) -> None:
+        i18n = context.i18n or I18n()
+        t = i18n.t
         frame = tk.Frame(parent, bg=BG)
         frame.pack(fill="both", expand=True, padx=8, pady=8)
-        tk.Label(frame, text="开放边界", bg=BG, fg=TEXT, font=FONT_TITLE).pack(anchor="w")
+        tk.Label(frame, text=t("about_title"), bg=BG, fg=TEXT, font=FONT_TITLE).pack(anchor="w")
         tk.Label(
             frame,
-            text="底座只保留「契约 + 装配 + 最小演示」，核心实现留在平台内部。",
+            text=t("about_desc"),
             bg=BG,
             fg=MUTED,
             font=FONT,
@@ -156,10 +166,10 @@ class AboutPage:
 
         opened = tk.Frame(frame, bg=CARD, padx=18, pady=14)
         opened.pack(fill="x", pady=(0, 10))
-        tk.Label(opened, text="本目录包含", bg=CARD, fg=TEXT, font=FONT).pack(anchor="w")
+        tk.Label(opened, text=t("about_opened_title"), bg=CARD, fg=TEXT, font=FONT).pack(anchor="w")
         tk.Label(
             opened,
-            text="模块契约、消息总线、运行时、存储最小实现、最小外壳、演示采样器",
+            text=t("about_opened_body"),
             bg=CARD,
             fg=MUTED,
             font=FONT,
@@ -168,11 +178,10 @@ class AboutPage:
 
         closed = tk.Frame(frame, bg=CARD, padx=18, pady=14)
         closed.pack(fill="x")
-        tk.Label(closed, text="本目录不包含", bg=CARD, fg=TEXT, font=FONT).pack(anchor="w")
+        tk.Label(closed, text=t("about_closed_title"), bg=CARD, fg=TEXT, font=FONT).pack(anchor="w")
         tk.Label(
             closed,
-            text="GPU 光栅内核、NVML / PDH / DXGI 采集实现、\n"
-                 "Agent 分发与 NAS 服务实现、业务页面与工具入口。",
+            text=t("about_closed_body"),
             bg=CARD,
             fg=MUTED,
             font=FONT,
@@ -180,15 +189,17 @@ class AboutPage:
         ).pack(anchor="w", pady=(4, 0))
 
 
-def build_runtime() -> Runtime:
-    runtime = Runtime(workers=2)
+def build_runtime(i18n: I18n | None = None) -> Runtime:
+    runtime = Runtime(workers=2, i18n=i18n)
     runtime.register(DemoSampler(interval=1.0))
     runtime.register(HomePage())
     runtime.register(AboutPage())
     return runtime
 
 
-def run_headless(runtime: Runtime, seconds: float) -> None:
+def run_headless(runtime: Runtime, seconds: float, i18n: I18n | None = None) -> None:
+    i18n = i18n or runtime.i18n or I18n()
+    t = i18n.t
     seen: list[Snapshot] = []
     runtime.bus.subscribe("snapshot", seen.append)
     runtime.start()
@@ -198,36 +209,49 @@ def run_headless(runtime: Runtime, seconds: float) -> None:
     runtime.shutdown()
 
     if len(seen) < 2:
-        raise SystemExit("底座自检失败：没有收到足够的采样快照")
+        raise SystemExit(t("headless_failed"))
 
     last = seen[-1]
     print(
-        f"[GEN5 底座] 快照 {len(seen)} 条 · seq={last.seq} · "
-        f"CPU {last.value('cpu'):.1f}% · 内存 {last.value('mem'):.1f}% · "
-        f"网络 {last.value('net'):.1f} MB/s"
+        t(
+            "headless_snapshot",
+            count=len(seen),
+            seq=last.seq,
+            cpu=last.value("cpu"),
+            mem=last.value("mem"),
+            net=last.value("net"),
+        )
     )
-    print("[GEN5 底座] 自检通过：注册表、采样线程、消息总线、生命周期均正常。")
+    print(t("headless_passed"))
 
 
 def main(argv: list[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(
-        description="Generation 5 架构（第五代GEN架构）底座演示")
-    parser.add_argument("--headless", action="store_true", help="不打开窗口，跑一次自检")
-    parser.add_argument("--seconds", type=float, default=3.0, help="自检最长等待秒数")
+    # 先解析语言参数，再构建翻译对象
+    pre_parser = argparse.ArgumentParser(add_help=False)
+    pre_parser.add_argument("--lang", choices=("zh", "en"))
+    pre_args, _ = pre_parser.parse_known_args(argv)
+    if pre_args.lang:
+        os.environ["XIAOSI_LANG"] = pre_args.lang
+    i18n = I18n()
+
+    parser = argparse.ArgumentParser(description=i18n.t("cli_desc"))
+    parser.add_argument("--headless", action="store_true", help=i18n.t("cli_headless"))
+    parser.add_argument("--seconds", type=float, default=3.0, help=i18n.t("cli_seconds"))
+    parser.add_argument("--lang", choices=("zh", "en"), help=i18n.t("cli_lang"))
     args = parser.parse_args(argv)
 
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s %(levelname)s [%(threadName)s] %(message)s",
     )
-    runtime = build_runtime()
+    runtime = build_runtime(i18n)
     if args.headless:
-        run_headless(runtime, args.seconds)
+        run_headless(runtime, args.seconds, i18n)
         return
 
     from .ui_shell import Shell
 
-    Shell(runtime).mainloop()
+    Shell(runtime, i18n).mainloop()
 
 
 if __name__ == "__main__":
