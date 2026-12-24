@@ -20,20 +20,20 @@ APP_DIR = os.path.dirname(os.path.abspath(__file__))
 LANG_CONFIG_PATH = os.path.join(APP_DIR, "语言配置.json")
 
 THEME = {
-    "bg": "#f0f2f5",            # 页面背景灰
-    "card": "#ffffff",          # 卡片白
-    "primary": "#007bff",       # 主色调蓝
-    "primary_dark": "#0056b3",  # 主色按下
-    "text": "#333333",          # 正文黑
-    "muted": "#666666",         # 次要灰
-    "success": "#28a745",       # 成功绿
-    "success_dark": "#1e7e34",
-    "warning": "#e0a800",       # 警告黄
-    "warning_dark": "#b07808",
-    "danger": "#dc3545",        # 危险红
-    "danger_dark": "#a71d2a",
-    "log_bg": "#1e1e1e",        # 日志终端背景
-    "log_fg": "#d4d4d4",        # 日志正文
+    "bg": "#211f1d",            # 主项目深色底
+    "card": "#2b2826",          # 面板底色
+    "primary": "#ff9138",       # 主项目橙色
+    "primary_dark": "#e87820",  # 按下状态
+    "text": "#f4f0eb",          # 正文
+    "muted": "#b8afa7",         # 次要文字
+    "success": "#39bd83",       # 成功绿
+    "success_dark": "#248b5e",
+    "warning": "#e8b64d",       # 暖金提示
+    "warning_dark": "#be8529",
+    "danger": "#e66a59",        # 危险红
+    "danger_dark": "#bb483d",
+    "log_bg": "#181614",        # 日志终端背景
+    "log_fg": "#e5ded7",        # 日志正文
 }
 
 LANGUAGES = ("zh", "en")

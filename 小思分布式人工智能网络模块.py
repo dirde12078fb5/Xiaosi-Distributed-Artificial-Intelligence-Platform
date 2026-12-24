@@ -116,8 +116,25 @@ class WiFiScannerPro:
         # 使用更现代的 clam 主题
         self.style = ttk.Style()
         self.style.theme_use("clam")
-        self.style.configure("Treeview", font=(FONT_UI, 10), rowheight=26)
-        self.style.configure("Treeview.Heading", font=(FONT_UI, 10, "bold"))
+        self.style.configure(
+            "Treeview", font=(FONT_UI, 10), rowheight=28,
+            background=THEME["card"], fieldbackground=THEME["card"],
+            foreground=THEME["text"],
+        )
+        self.style.configure(
+            "Treeview.Heading", font=(FONT_UI, 10, "bold"),
+            background="#39332e", foreground=THEME["text"],
+        )
+        self.style.map(
+            "Treeview",
+            background=[("selected", THEME["primary"])],
+            foreground=[("selected", THEME["bg"])],
+        )
+        self.style.map(
+            "Treeview.Heading",
+            background=[("active", THEME["primary"])],
+            foreground=[("active", THEME["bg"])],
+        )
 
         # 状态栏文案：记录 key 与参数，便于切换语言时刷新
         self._status_key = "status_ready"
@@ -151,24 +168,25 @@ class WiFiScannerPro:
 
     def create_widgets(self):
         # --- 顶部标题栏 ---
-        header_frame = tk.Frame(self.root, bg=THEME["primary"], pady=18)
+        header_frame = tk.Frame(self.root, bg=THEME["bg"], pady=18)
         header_frame.pack(fill="x")
 
         self._title_label = tk.Label(
-            header_frame, font=(FONT_UI, 22, "bold"), bg=THEME["primary"], fg="white"
+            header_frame, font=(FONT_UI, 22, "bold"),
+            bg=THEME["bg"], fg=THEME["primary"],
         )
         self.i18n.bind(self._title_label, "app_title")
         self._title_label.pack()
 
         self._subtitle_label = tk.Label(
-            header_frame, font=(FONT_UI, 10), bg=THEME["primary"], fg="#cce0ff"
+            header_frame, font=(FONT_UI, 10), bg=THEME["bg"], fg=THEME["muted"]
         )
         self.i18n.bind(self._subtitle_label, "app_subtitle")
         self._subtitle_label.pack(pady=4)
 
         self.i18n.make_switch_button(
-            header_frame, bg=THEME["primary_dark"], fg="white",
-            activebackground="#004494", activeforeground="white",
+            header_frame, bg=THEME["card"], fg=THEME["text"],
+            activebackground="#514035", activeforeground="white",
             font=(FONT_UI, 9), padx=10, pady=3,
         ).place(relx=1.0, x=-16, y=16, anchor="ne")
 
@@ -180,9 +198,9 @@ class WiFiScannerPro:
             control_frame,
             font=(FONT_UI, 12, "bold"),
             bg=THEME["primary"],
-            fg="white",
+            fg=THEME["bg"],
             activebackground=THEME["primary_dark"],
-            activeforeground="white",
+            activeforeground=THEME["bg"],
             relief="flat",
             cursor="hand2",
             command=self.start_scan_thread,
@@ -201,7 +219,11 @@ class WiFiScannerPro:
         self.i18n.bind(self._pwd_label, "label_password")
         self._pwd_label.pack(side="left", padx=5)
 
-        self.password_entry = tk.Entry(connect_frame, font=(FONT_UI, 10), show="*", width=20)
+        self.password_entry = tk.Entry(
+            connect_frame, font=(FONT_UI, 10), show="*", width=20,
+            bg="#201d1b", fg=THEME["text"], insertbackground=THEME["text"],
+            relief="flat",
+        )
         self.password_entry.pack(side="left", padx=5)
         self.password_entry.bind("<Return>", lambda _event: self.start_connect_thread())
 
@@ -209,9 +231,9 @@ class WiFiScannerPro:
             connect_frame,
             font=(FONT_UI, 12, "bold"),
             bg=THEME["success"],
-            fg="white",
+            fg=THEME["bg"],
             activebackground=THEME["success_dark"],
-            activeforeground="white",
+            activeforeground=THEME["text"],
             relief="flat",
             cursor="hand2",
             command=self.start_connect_thread,

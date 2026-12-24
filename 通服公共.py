@@ -24,9 +24,9 @@ from 小思界面公共 import THEME, I18n, enable_dpi_awareness, ui_call
 
 FONT_UI = "Microsoft YaHei UI"
 FONT_MONO = "Consolas"
-FESTIVE_HEADER = "#174536"
-FESTIVE_HEADER_DARK = "#10372a"
-FESTIVE_GOLD = "#e8c777"
+FESTIVE_HEADER = "#282421"
+FESTIVE_HEADER_DARK = "#191715"
+FESTIVE_GOLD = "#f2ad4b"
 
 
 # ==============================
@@ -37,7 +37,10 @@ def build_catalog(variant: str = "lan") -> dict[str, dict[str, str]]:
     is_wan = variant == "wan"
     zh: dict[str, str] = {
         "app_title": "外网通服" if is_wan else "内网通服",
-        "app_subtitle": "公网网络服务套件" if is_wan else "局域网网络服务套件",
+        "app_subtitle": (
+            "小思分布式人工智能平台 · 公网服务" if is_wan
+            else "小思分布式人工智能平台 · 局域网服务"
+        ),
         "holiday_greeting": "节日快乐",
         "section_nic": " 选择外网接口 " if is_wan else " 选择网卡 ",
         "label_local_ip": "外网 IP：" if is_wan else "本机 IP：",
@@ -113,7 +116,10 @@ def build_catalog(variant: str = "lan") -> dict[str, dict[str, str]]:
     }
     en: dict[str, str] = {
         "app_title": "WAN Service Suite" if is_wan else "LAN Service Suite",
-        "app_subtitle": "Public network service suite" if is_wan else "LAN network service suite",
+        "app_subtitle": (
+            "Xiao Si Distributed AI Platform · Public services" if is_wan
+            else "Xiao Si Distributed AI Platform · LAN services"
+        ),
         "holiday_greeting": "Season's Greetings",
         "section_nic": " Select external interface " if is_wan else " Select NIC ",
         "label_local_ip": "External IP:" if is_wan else "Local IP:",
@@ -340,23 +346,45 @@ class VPNGui:
         style.configure("TFrame", background=THEME["bg"])
         style.configure("TLabel", background=THEME["card"], foreground=THEME["text"],
                         font=(FONT_UI, 10))
-        style.configure("TLabelframe", background=THEME["card"], borderwidth=1, relief="solid")
+        style.configure(
+            "TLabelframe", background=THEME["card"], borderwidth=1,
+            bordercolor="#4a423d", relief="solid",
+        )
         style.configure("TLabelframe.Label", background=THEME["card"], foreground=THEME["primary"],
                         font=(FONT_UI, 11, "bold"))
 
-        style.configure("TButton", font=(FONT_UI, 10), padding=(12, 6))
-        style.configure("Primary.TButton", background=THEME["primary"], foreground="white")
+        style.configure(
+            "TButton", font=(FONT_UI, 10), padding=(12, 6),
+            background=THEME["card"], foreground=THEME["text"],
+        )
+        style.map(
+            "TButton",
+            background=[("active", "#403a35"), ("!disabled", THEME["card"])],
+            foreground=[("!disabled", THEME["text"])],
+        )
+        style.configure("TEntry", fieldbackground="#201d1b", foreground=THEME["text"])
+        style.configure(
+            "TCombobox", fieldbackground="#201d1b", background=THEME["card"],
+            foreground=THEME["text"], arrowcolor=THEME["text"],
+        )
+        style.map(
+            "TCombobox",
+            fieldbackground=[("readonly", "#201d1b")],
+            selectbackground=[("readonly", "#201d1b")],
+            selectforeground=[("readonly", THEME["text"])],
+        )
+        style.configure("Primary.TButton", background=THEME["primary"], foreground=THEME["bg"])
         style.map("Primary.TButton",
                   background=[("active", THEME["primary_dark"]), ("!disabled", THEME["primary"])],
-                  foreground=[("!disabled", "white")])
-        style.configure("Success.TButton", background=THEME["success"], foreground="white")
+                  foreground=[("!disabled", THEME["bg"])])
+        style.configure("Success.TButton", background=THEME["success"], foreground=THEME["bg"])
         style.map("Success.TButton",
                   background=[("active", THEME["success_dark"]), ("!disabled", THEME["success"])],
-                  foreground=[("!disabled", "white")])
-        style.configure("Danger.TButton", background=THEME["danger"], foreground="white")
+                  foreground=[("!disabled", THEME["bg"])])
+        style.configure("Danger.TButton", background=THEME["danger"], foreground=THEME["bg"])
         style.map("Danger.TButton",
                   background=[("active", THEME["danger_dark"]), ("!disabled", THEME["danger"])],
-                  foreground=[("!disabled", "white")])
+                  foreground=[("!disabled", THEME["bg"])])
 
         style.configure("Running.TLabel", background=THEME["card"], foreground=THEME["success"],
                         font=(FONT_UI, 10, "bold"))
@@ -399,16 +427,16 @@ class VPNGui:
         self._label(header, "app_title", font=(FONT_UI, 20, "bold"),
                     bg=FESTIVE_HEADER, fg="white").pack(side="left", padx=24, pady=14)
         self._label(header, "app_subtitle", font=(FONT_UI, 11),
-                    bg=FESTIVE_HEADER, fg="#d8e7dc").pack(side="left", pady=18)
+                    bg=FESTIVE_HEADER, fg="#d7c6b5").pack(side="left", pady=18)
 
         self._label(
             header, "holiday_greeting", font=(FONT_UI, 10, "bold"),
-            bg="#f4e5bd", fg="#31513d", padx=12, pady=4,
+            bg=THEME["primary"], fg=THEME["bg"], padx=12, pady=4,
         ).pack(side="right", padx=(0, 10), pady=14)
 
         lang_btn = self.i18n.make_switch_button(
             header, bg=FESTIVE_HEADER_DARK, fg="white",
-            activebackground="#285e47", activeforeground="white",
+            activebackground="#514035", activeforeground="white",
             font=(FONT_UI, 10), padx=12, pady=4,
         )
         lang_btn.pack(side="right", padx=(8, 20), pady=14)
@@ -429,8 +457,9 @@ class VPNGui:
         frame_ip.pack(fill="x", padx=24, pady=6)
         self.ip_list = tk.Listbox(frame_ip, height=3, font=(FONT_MONO, 10),
                                   bg=THEME["card"], fg=THEME["text"], relief="flat",
-                                  highlightthickness=1, highlightbackground="#d0d7de",
-                                  activestyle="none", selectbackground=THEME["primary"])
+                                  highlightthickness=1, highlightbackground="#4a423d",
+                                  activestyle="none", selectbackground=THEME["primary"],
+                                  selectforeground=THEME["bg"])
         self.ip_list.pack(fill="x", padx=8, pady=8)
 
         # 组网
@@ -539,7 +568,7 @@ class VPNGui:
 
         canvas.delete("all")
         canvas.create_line(*points, fill=FESTIVE_GOLD, width=1.2, smooth=True)
-        colors = ("#f4d36c", "#e98e79", "#a8d8af", "#f4d36c")
+        colors = ("#ffd16b", "#e97961", "#ff963f", "#eee0c8")
         for index, (x, y) in enumerate(bulbs):
             canvas.create_line(x, y - 2, x, y, fill=FESTIVE_GOLD, width=1)
             canvas.create_oval(

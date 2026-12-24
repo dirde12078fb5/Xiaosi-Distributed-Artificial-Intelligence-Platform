@@ -164,19 +164,19 @@ class MotionCaptureGUI:
     def create_widgets(self):
         """创建GUI组件"""
         # 顶部标题栏
-        title_frame = tk.Frame(self.root, bg=THEME["primary"], height=56)
+        title_frame = tk.Frame(self.root, bg=THEME["bg"], height=56)
         title_frame.pack(fill="x")
         title_label = tk.Label(title_frame, font=self.title_font,
-                               fg="white", bg=THEME["primary"])
+                               fg=THEME["primary"], bg=THEME["bg"])
         self.i18n.bind(title_label, "app_title")
         title_label.pack(side="left", padx=24, pady=12)
         subtitle_label = tk.Label(title_frame, font=self.default_font,
-                                  fg="#cce0ff", bg=THEME["primary"])
+                                  fg=THEME["muted"], bg=THEME["bg"])
         self.i18n.bind(subtitle_label, "app_subtitle")
         subtitle_label.pack(side="left", pady=16)
         self.i18n.make_switch_button(
-            title_frame, bg=THEME["primary_dark"], fg="white",
-            activebackground="#004494", activeforeground="white",
+            title_frame, bg=THEME["card"], fg=THEME["text"],
+            activebackground="#514035", activeforeground="white",
             font=(FONT_UI, 9), padx=10, pady=3,
         ).pack(side="right", padx=24, pady=14)
 
@@ -226,13 +226,16 @@ class MotionCaptureGUI:
         self.i18n.bind(camera_label, "label_camera")
         camera_label.grid(row=0, column=0, sticky="w", pady=5)
 
-        tk.Entry(device_frame, textvariable=self.camera_var, width=5,
-                 font=self.default_font).grid(row=0, column=1, sticky="w", pady=5)
+        tk.Entry(
+            device_frame, textvariable=self.camera_var, width=5,
+            font=self.default_font, bg="#201d1b", fg=THEME["text"],
+            insertbackground=THEME["text"], relief="flat",
+        ).grid(row=0, column=1, sticky="w", pady=5)
 
         browse_btn = tk.Button(device_frame, command=self.browse_file, font=self.default_font,
-                               bg=THEME["primary"], fg="white",
+                               bg=THEME["primary"], fg=THEME["bg"],
                                activebackground=THEME["primary_dark"],
-                               activeforeground="white", relief="flat", cursor="hand2")
+                               activeforeground=THEME["bg"], relief="flat", cursor="hand2")
         self.i18n.bind(browse_btn, "btn_browse_file")
         browse_btn.grid(row=0, column=2, sticky="w", padx=5, pady=5)
 
@@ -241,16 +244,20 @@ class MotionCaptureGUI:
                  ).grid(row=1, column=0, columnspan=3, sticky="w", pady=5)
 
         self.start_capture_btn = tk.Button(device_frame, command=self.start_capture,
-                                           font=self.default_font, bg=THEME["success"], fg="white",
+                                           font=self.default_font, bg=THEME["success"],
+                                           fg=THEME["bg"],
                                            activebackground=THEME["success_dark"],
-                                           activeforeground="white", relief="flat", cursor="hand2")
+                                           activeforeground=THEME["text"],
+                                           relief="flat", cursor="hand2")
         self.i18n.bind(self.start_capture_btn, "btn_start_capture")
         self.start_capture_btn.grid(row=2, column=0, pady=10)
 
         self.stop_capture_btn = tk.Button(device_frame, command=self.stop_capture,
-                                          font=self.default_font, bg=THEME["danger"], fg="white",
+                                          font=self.default_font, bg=THEME["danger"],
+                                          fg=THEME["bg"],
                                           activebackground=THEME["danger_dark"],
-                                          activeforeground="white", relief="flat", cursor="hand2",
+                                          activeforeground=THEME["text"],
+                                          relief="flat", cursor="hand2",
                                           state=tk.DISABLED)
         self.i18n.bind(self.stop_capture_btn, "btn_stop_capture")
         self.stop_capture_btn.grid(row=2, column=1, padx=5, pady=10)
@@ -267,37 +274,46 @@ class MotionCaptureGUI:
         self.i18n.bind(output_label, "label_output")
         output_label.grid(row=0, column=0, sticky="w", pady=5)
 
-        tk.Entry(record_frame, textvariable=self.output_path_var, width=15,
-                 font=self.default_font).grid(row=0, column=1, sticky="w", pady=5)
+        tk.Entry(
+            record_frame, textvariable=self.output_path_var, width=15,
+            font=self.default_font, bg="#201d1b", fg=THEME["text"],
+            insertbackground=THEME["text"], relief="flat",
+        ).grid(row=0, column=1, sticky="w", pady=5)
 
         browse_out_btn = tk.Button(record_frame, command=self.browse_output, font=self.default_font,
-                                   bg=THEME["primary"], fg="white",
+                                   bg=THEME["primary"], fg=THEME["bg"],
                                    activebackground=THEME["primary_dark"],
-                                   activeforeground="white", relief="flat", cursor="hand2")
+                                   activeforeground=THEME["bg"],
+                                   relief="flat", cursor="hand2")
         self.i18n.bind(browse_out_btn, "btn_browse")
         browse_out_btn.grid(row=0, column=2, sticky="w", padx=5, pady=5)
 
         self.start_record_btn = tk.Button(record_frame, command=self.start_recording,
-                                          font=self.default_font, bg=THEME["warning"], fg="white",
+                                          font=self.default_font, bg=THEME["warning"],
+                                          fg=THEME["bg"],
                                           activebackground=THEME["warning_dark"],
-                                          activeforeground="white", relief="flat", cursor="hand2")
+                                          activeforeground=THEME["bg"],
+                                          relief="flat", cursor="hand2")
         self.i18n.bind(self.start_record_btn, "btn_start_record")
         self.start_record_btn.grid(row=1, column=0, pady=10)
 
         self.stop_record_btn = tk.Button(record_frame, command=self.stop_recording,
-                                         font=self.default_font, bg=THEME["danger"], fg="white",
+                                         font=self.default_font, bg=THEME["danger"],
+                                         fg=THEME["bg"],
                                          activebackground=THEME["danger_dark"],
-                                         activeforeground="white", relief="flat", cursor="hand2",
+                                         activeforeground=THEME["text"],
+                                         relief="flat", cursor="hand2",
                                          state=tk.DISABLED)
         self.i18n.bind(self.stop_record_btn, "btn_stop_record")
         self.stop_record_btn.grid(row=1, column=1, padx=5, pady=10)
 
         # 底部状态栏
-        status_frame = tk.Frame(self.root, bg="#34495e", height=30)
+        status_frame = tk.Frame(self.root, bg=THEME["card"], height=30)
         status_frame.pack(fill="x", side="bottom")
 
-        tk.Label(status_frame, textvariable=self.status_text, font=self.default_font, fg="white",
-                 bg="#34495e", anchor="w").pack(fill="both", padx=10, pady=5)
+        tk.Label(status_frame, textvariable=self.status_text, font=self.default_font,
+                 fg=THEME["muted"], bg=THEME["card"], anchor="w").pack(
+                     fill="both", padx=10, pady=5)
 
     def _on_camera_changed(self, *_args) -> None:
         """输入摄像头 ID 时清空已选视频文件，避免打开来源歧义。"""
