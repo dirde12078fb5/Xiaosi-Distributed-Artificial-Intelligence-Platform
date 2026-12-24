@@ -275,16 +275,14 @@ class QuietHTTPHandler(http.server.SimpleHTTPRequestHandler):
             self.send_response(204)
             self.end_headers()
             return
-        try:
-            super().do_GET()
-        except Exception:
-            pass
+        super().do_GET()
 
 
-class ReusableTCPServer(socketserver.TCPServer):
-    """允许端口快速复用的 TCP 服务器，便于服务反复启停。"""
+class ReusableTCPServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
+    """支持并发请求且允许端口快速复用，便于服务反复启停。"""
 
     allow_reuse_address = True
+    daemon_threads = True
 
 
 # ==============================
@@ -316,7 +314,7 @@ class VPNGui:
         self.var_https_port = tk.StringVar(value="4433")
         self.var_ftp_port = tk.StringVar(value="2121")
         self.var_ftp_user = tk.StringVar(value="user")
-        self.var_ftp_pwd = tk.StringVar(value="123456")
+        self.var_ftp_pwd = tk.StringVar()
         self.selected_nic_ip = tk.StringVar()
 
         self._p2p_stop_event: threading.Event | None = None
@@ -883,7 +881,7 @@ class VPNGui:
                 server = FTPServer((ip, port), handler)
                 self.engine.ftp_server = server
                 self.log(self.tr("log_ftp_started", ip=ip, port=port), "success")
-                self.log(f"→ ftp://{user}:{pwd}@{ip}:{port}", "link")
+                self.log(f"→ ftp://{ip}:{port} ({user})", "link")
                 self._set_status(self.ftp_status, True)
                 server.serve_forever()
             except Exception as exc:
