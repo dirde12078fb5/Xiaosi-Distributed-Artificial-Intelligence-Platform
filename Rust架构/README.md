@@ -16,10 +16,10 @@
   <p>把硬件检测、性能监控、网络服务、NAS、Agent 与运维工具收进同一个原生窗口。</p>
 
   <p>
-    <img src="https://img.shields.io/badge/Rust-2021-dea584?style=for-the-badge&logo=rust&logoColor=white" alt="Rust 2021" />
-    <img src="https://img.shields.io/badge/eframe%20%2F%20egui-0.29-8b5cf6?style=for-the-badge" alt="eframe / egui 0.29" />
-    <img src="https://img.shields.io/badge/平台-Windows%2010%20%2F%2011-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows 10 / 11" />
-    <a href="../LICENSE"><img src="https://img.shields.io/badge/License-MIT-3da639?style=for-the-badge" alt="MIT License" /></a>
+    <img src="https://img.shields.io/badge/Rust-2021-dea584?style=flat&logo=rust&logoColor=white" alt="Rust 2021" />
+    <img src="https://img.shields.io/badge/eframe%20%2F%20egui-0.29-8b5cf6?style=flat" alt="eframe / egui 0.29" />
+    <img src="https://img.shields.io/badge/平台-Windows%2010%20%2F%2011-0078D6?style=flat&logo=windows&logoColor=white" alt="Windows 10 / 11" />
+    <a href="../LICENSE"><img src="https://img.shields.io/badge/License-MIT-3da639?style=flat" alt="MIT License" /></a>
   </p>
 
 </div>

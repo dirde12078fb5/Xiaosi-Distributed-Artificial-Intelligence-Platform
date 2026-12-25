@@ -15,11 +15,11 @@
 <p align="center">Bring scattered desktop development and operations tools into one responsive desktop platform.</p>
 
 <p align="center">
-  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.14-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.14" /></a>
-  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-555?style=for-the-badge" alt="Windows / Linux / macOS" />
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-3da639?style=for-the-badge" alt="MIT License" /></a>
-  <a href="#languages"><img src="https://img.shields.io/badge/Languages-22-8b5cf6?style=for-the-badge" alt="22 languages" /></a>
-  <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://img.shields.io/badge/Releases-Download-2ea44f?style=for-the-badge" alt="Releases" /></a>
+  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.14-3776AB?style=flat&logo=python&logoColor=white" alt="Python 3.14" /></a>
+  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-555?style=flat" alt="Windows / Linux / macOS" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-3da639?style=flat" alt="MIT License" /></a>
+  <a href="#languages"><img src="https://img.shields.io/badge/Languages-22-8b5cf6?style=flat" alt="22 languages" /></a>
+  <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://img.shields.io/badge/Releases-Download-2ea44f?style=flat" alt="Releases" /></a>
 </p>
 
 <p align="center">
