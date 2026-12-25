@@ -9,7 +9,6 @@ import socket
 import struct
 import threading
 import logging
-import platform
 import os
 from pathlib import Path
 
@@ -57,7 +56,7 @@ class TFTPSession:
         
         try:
             data, addr = self.socket.recvfrom(1024)
-            return data
+            return data, addr
         except socket.timeout:
             logger.debug("接收超时")
             return None
@@ -69,14 +68,15 @@ class TFTPSession:
         """打开文件"""
         try:
             safe_filename = Path(self.filename).name
-            filepath = self.server.root_dir / safe_filename
-            
-            if not filepath.exists():
-                logger.error(f"文件不存在: {self.filename}")
+            filepath = (self.server.root_dir / safe_filename).resolve()
+            try:
+                filepath.relative_to(self.server.root_dir)
+            except ValueError:
+                logger.warning(f"访问被拒绝: {self.filename}")
                 return False
             
-            if not str(filepath.resolve()).startswith(str(self.server.root_dir.resolve())):
-                logger.error(f"访问被拒绝: {self.filename}")
+            if not filepath.is_file():
+                logger.error(f"文件不存在: {self.filename}")
                 return False
             
             self.file = open(filepath, 'rb')
@@ -120,27 +120,32 @@ class TFTPSession:
         
         if not self.open_file():
             self.send_error(1, 'File not found')
+            self.finished = True
             self.close()
             return
         
-        retries = 3
-        while retries > 0 and not self.finished:
-            self.send_data_packet()
-            
-            ack = self.recv_data()
-            if ack and len(ack) >= 4:
-                opcode = struct.unpack('!H', ack[:2])[0]
-                if opcode == 4:
-                    block = struct.unpack('!H', ack[2:4])[0]
-                    if block == self.block_num:
-                        self.block_num += 1
-                        retries = 3
-                        continue
-            
-            retries -= 1
-            logger.debug(f"重试 ({retries}/3): 块 {self.block_num}")
-        
-        self.close()
+        try:
+            retries = 3
+            while retries > 0 and not self.finished:
+                self.send_data_packet()
+
+                received = self.recv_data()
+                if received:
+                    ack, addr = received
+                    if addr == self.client_addr and len(ack) >= 4:
+                        opcode = struct.unpack('!H', ack[:2])[0]
+                        if opcode == 4:
+                            block = struct.unpack('!H', ack[2:4])[0]
+                            if block == self.block_num:
+                                self.block_num += 1
+                                retries = 3
+                                continue
+
+                retries -= 1
+                logger.debug(f"重试 ({retries}/3): 块 {self.block_num}")
+        finally:
+            self.finished = True
+            self.close()
     
     def close(self):
         """关闭会话"""
@@ -267,23 +272,8 @@ class TFTPServer:
                 except Exception:
                     pass
             
-            bind_addr = ('', self.port)
-            
-            try:
-                self.socket.bind(bind_addr)
-            except Exception as e:
-                logger.warning(f"绑定通配符地址失败: {e}，尝试其他方式")
-                if platform.system() == 'Windows':
-                    try:
-                        import socket as sock
-                        hostname = sock.gethostname()
-                        local_ip = sock.gethostbyname(hostname)
-                        self.socket.bind((local_ip, self.port))
-                    except Exception as e2:
-                        logger.error(f"Windows绑定也失败: {e2}")
-                        self.socket.bind(('127.0.0.1', self.port))
-                else:
-                    self.socket.bind(('0.0.0.0', self.port))
+            bind_addr = (self.interface or '0.0.0.0', self.port)
+            self.socket.bind(bind_addr)
             
             logger.info(f"✅ TFTP服务器已绑定到: {bind_addr[0]}:{bind_addr[1]}")
             
@@ -294,17 +284,28 @@ class TFTPServer:
             logger.info("🚀 TFTP服务器启动成功!")
         
         except PermissionError:
+            self._close_socket()
             logger.error("❌ 权限不足！请以管理员/root权限运行！")
             raise
         except OSError as e:
+            self._close_socket()
             if e.errno in (98, 10048):
                 logger.error(f"❌ 端口 {self.port} 已被占用！请检查是否有其他TFTP服务在运行")
             else:
                 logger.error(f"❌ TFTP服务器启动失败: {e}")
             raise
         except Exception as e:
+            self._close_socket()
             logger.error(f"❌ TFTP服务器启动失败: {e}")
             raise
+
+    def _close_socket(self):
+        if self.socket:
+            try:
+                self.socket.close()
+            except OSError:
+                pass
+            self.socket = None
     
     def stop(self):
         """停止TFTP服务器"""

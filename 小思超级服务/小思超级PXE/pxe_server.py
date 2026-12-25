@@ -25,6 +25,7 @@ class SuperPXE:
         self.config = self.load_config(config_path)
         self.services = {}
         self.running = False
+        self._service_lock = threading.RLock()
         
     def load_config(self, config_path):
         """加载配置文件"""
@@ -110,35 +111,56 @@ class SuperPXE:
         http.start()
         logger.info("HTTP服务器已启动")
     
-    def start(self):
+    def start(self, on_ready=None, stop_event=None):
         """启动所有服务"""
+        stop_event = stop_event or threading.Event()
+        if stop_event.is_set():
+            return
         logger.info("启动小思超级PXE系统...")
         self.create_directories()
         self.running = True
         
         try:
-            self.start_dhcp_server()
-            self.start_tftp_server()
-            self.start_http_server()
+            for start_service in (
+                self.start_dhcp_server,
+                self.start_tftp_server,
+                self.start_http_server,
+            ):
+                with self._service_lock:
+                    if stop_event.is_set() or not self.running:
+                        break
+                    start_service()
+
+            if stop_event.is_set() or not self.running:
+                self.stop()
+                return
             
             logger.info("所有服务已启动，按Ctrl+C停止")
-            while self.running:
-                threading.Event().wait(1)
+            if on_ready is not None:
+                on_ready()
+            while self.running and not stop_event.wait(1):
+                pass
         except KeyboardInterrupt:
             logger.info("收到停止信号")
             self.stop()
+        except Exception:
+            self.stop()
+            raise
     
     def stop(self):
         """停止所有服务"""
         logger.info("正在停止服务...")
         self.running = False
-        
-        for name, service in self.services.items():
-            try:
-                service.stop()
-                logger.info(f"{name.upper()}服务已停止")
-            except Exception as e:
-                logger.error(f"停止{name.upper()}服务时出错: {e}")
+
+        with self._service_lock:
+            services = list(self.services.items())
+            self.services.clear()
+            for name, service in reversed(services):
+                try:
+                    service.stop()
+                    logger.info(f"{name.upper()}服务已停止")
+                except Exception as e:
+                    logger.error(f"停止{name.upper()}服务时出错: {e}")
         
         logger.info("小思超级PXE系统已停止")
 

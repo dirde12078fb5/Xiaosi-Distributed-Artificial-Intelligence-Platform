@@ -14,29 +14,88 @@ import os
 import sys
 import threading
 import tkinter as tk
+from tkinter import ttk
 from typing import Any, Callable
 
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 LANG_CONFIG_PATH = os.path.join(APP_DIR, "语言配置.json")
 
 THEME = {
-    "bg": "#211f1d",            # 主项目深色底
-    "card": "#2b2826",          # 面板底色
-    "primary": "#ff9138",       # 主项目橙色
-    "primary_dark": "#e87820",  # 按下状态
-    "text": "#f4f0eb",          # 正文
-    "muted": "#b8afa7",         # 次要文字
-    "success": "#39bd83",       # 成功绿
-    "success_dark": "#248b5e",
-    "warning": "#e8b64d",       # 暖金提示
-    "warning_dark": "#be8529",
-    "danger": "#e66a59",        # 危险红
-    "danger_dark": "#bb483d",
-    "log_bg": "#181614",        # 日志终端背景
-    "log_fg": "#e5ded7",        # 日志正文
+    "bg": "#f3f3f3",
+    "card": "#ffffff",
+    "surface_alt": "#f8f8f8",
+    "input": "#ffffff",
+    "border": "#e5e5e5",
+    "primary": "#0067c0",
+    "primary_dark": "#005a9e",
+    "text": "#1b1b1b",
+    "muted": "#5d5d5d",
+    "success": "#107c10",
+    "success_dark": "#0b6a0b",
+    "warning": "#9d5d00",
+    "warning_dark": "#7f4b00",
+    "danger": "#c42b1c",
+    "danger_dark": "#a42618",
+    "log_bg": "#f7f8fa",
+    "log_fg": "#303030",
 }
 
 LANGUAGES = ("zh", "en")
+FONT_UI = ("Microsoft YaHei UI", 10)
+
+
+def configure_ttk_style(root: tk.Misc) -> ttk.Style:
+    """应用 Windows 11 原生控件主题与 Fluent 风格颜色。"""
+    style = ttk.Style(root)
+    preferred = "vista" if sys.platform.startswith("win") else "clam"
+    if preferred in style.theme_names():
+        style.theme_use(preferred)
+    elif "clam" in style.theme_names():
+        style.theme_use("clam")
+
+    style.configure("TFrame", background=THEME["bg"])
+    style.configure("TLabel", background=THEME["card"], foreground=THEME["text"],
+                    font=FONT_UI)
+    style.configure("TLabelframe", background=THEME["card"], foreground=THEME["text"],
+                    bordercolor=THEME["border"], borderwidth=1, relief="solid")
+    style.configure("TLabelframe.Label", background=THEME["card"],
+                    foreground=THEME["text"], font=(FONT_UI[0], FONT_UI[1], "bold"))
+    style.configure("TButton", font=FONT_UI, padding=(12, 7),
+                    foreground=THEME["text"], background=THEME["card"])
+    style.map("TButton", background=[("disabled", THEME["surface_alt"]),
+                                      ("pressed", "#e5e5e5"),
+                                      ("active", "#f5f5f5")])
+    style.configure("Primary.TButton", font=FONT_UI, padding=(14, 8),
+                    foreground="#ffffff", background=THEME["primary"])
+    style.map("Primary.TButton", background=[("disabled", "#c8d9e8"),
+                                              ("pressed", THEME["primary_dark"]),
+                                              ("active", "#0874cf")])
+    style.configure("Success.TButton", font=FONT_UI, padding=(14, 8),
+                    foreground="#ffffff", background=THEME["success"])
+    style.map("Success.TButton", background=[("disabled", "#d8e8d8"),
+                                              ("pressed", THEME["success_dark"]),
+                                              ("active", "#168a16")])
+    style.configure("Danger.TButton", font=FONT_UI, padding=(14, 8),
+                    foreground="#ffffff", background=THEME["danger"])
+    style.map("Danger.TButton", background=[("disabled", "#ead6d4"),
+                                             ("pressed", THEME["danger_dark"]),
+                                             ("active", "#d23a2a")])
+    style.configure("TEntry", fieldbackground=THEME["input"], foreground=THEME["text"],
+                    padding=(8, 6))
+    style.configure("TCombobox", fieldbackground=THEME["input"],
+                    background=THEME["card"], foreground=THEME["text"],
+                    arrowcolor=THEME["text"], padding=(8, 5))
+    style.map("TCombobox", fieldbackground=[("readonly", THEME["input"])],
+              selectbackground=[("readonly", THEME["input"])],
+              selectforeground=[("readonly", THEME["text"])])
+    style.configure("Treeview", background=THEME["card"],
+                    fieldbackground=THEME["card"], foreground=THEME["text"],
+                    rowheight=30, font=FONT_UI)
+    style.configure("Treeview.Heading", background=THEME["surface_alt"],
+                    foreground=THEME["text"], font=(FONT_UI[0], FONT_UI[1], "bold"))
+    style.map("Treeview", background=[("selected", THEME["primary"])],
+              foreground=[("selected", "#ffffff")])
+    return style
 
 
 def enable_dpi_awareness() -> None:
@@ -84,7 +143,7 @@ class I18n:
         self._headings: list[tuple[Any, str, str]] = []
         self._tabs: list[tuple[Any, Any, str]] = []
         self._callbacks: list[Callable[[], None]] = []
-        self._switch_buttons: list[tk.Button] = []
+        self._switch_buttons: list[ttk.Button] = []
         self.lang = self._load(default)
 
     # ---------- 语言读写 ----------
@@ -163,13 +222,27 @@ class I18n:
     def on_change(self, callback: Callable[[], None]) -> None:
         self._callbacks.append(callback)
 
-    def make_switch_button(self, parent: tk.Misc, **kwargs: Any) -> tk.Button:
+    def make_switch_button(self, parent: tk.Misc, **kwargs: Any) -> ttk.Button:
         """创建语言切换按钮：中文界面显示 English，英文界面显示 中文。"""
         kwargs.setdefault("command", self.toggle)
-        kwargs.setdefault("relief", "flat")
-        kwargs.setdefault("cursor", "hand2")
-        kwargs.setdefault("bd", 0)
-        button = tk.Button(parent, **kwargs)
+        background = kwargs.pop("bg", THEME["card"])
+        foreground = kwargs.pop("fg", THEME["text"])
+        active_background = kwargs.pop("activebackground", "#f5f5f5")
+        active_foreground = kwargs.pop("activeforeground", foreground)
+        font = kwargs.pop("font", FONT_UI)
+        padx = kwargs.pop("padx", 10)
+        pady = kwargs.pop("pady", 5)
+        kwargs.pop("relief", None)
+        kwargs.pop("bd", None)
+        kwargs.pop("cursor", None)
+        style = ttk.Style(parent)
+        style.configure("Language.TButton", background=background, foreground=foreground,
+                        font=font, padding=(padx, pady))
+        style.map("Language.TButton", background=[("pressed", active_background),
+                                                   ("active", active_background)],
+                  foreground=[("pressed", active_foreground),
+                              ("active", active_foreground)])
+        button = ttk.Button(parent, style="Language.TButton", **kwargs)
         self._switch_buttons.append(button)
         self._refresh_switch_buttons()
         return button

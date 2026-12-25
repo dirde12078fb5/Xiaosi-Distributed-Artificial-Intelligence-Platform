@@ -428,6 +428,10 @@ impl XiaosiApp {
         visuals.widgets.inactive.bg_fill = self.theme.input_bg;
         visuals.widgets.inactive.fg_stroke = Stroke::new(1.0, self.theme.text);
         visuals.widgets.inactive.bg_stroke = Stroke::new(1.0, self.theme.border);
+        visuals.widgets.noninteractive.rounding = Rounding::same(8.0);
+        visuals.widgets.inactive.rounding = Rounding::same(8.0);
+        visuals.widgets.hovered.rounding = Rounding::same(8.0);
+        visuals.widgets.active.rounding = Rounding::same(8.0);
         visuals.widgets.hovered.bg_fill = self.theme.hover_bg;
         visuals.widgets.hovered.bg_stroke = Stroke::new(1.0, self.theme.accent_soft);
         visuals.widgets.active.bg_fill = self.theme.active_bg;

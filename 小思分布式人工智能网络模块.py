@@ -22,7 +22,9 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 from xml.sax.saxutils import escape
 
-from 小思界面公共 import THEME, I18n, enable_dpi_awareness, ui_call
+from 小思界面公共 import (
+    THEME, I18n, configure_ttk_style, enable_dpi_awareness, ui_call,
+)
 
 APP_TITLE = "Xiao Si Distributed AI Network Module"
 APP_SUBTITLE = "快速扫描并分析附近的无线网络信号"
@@ -113,28 +115,7 @@ class WiFiScannerPro:
             except Exception:
                 pass
 
-        # 使用更现代的 clam 主题
-        self.style = ttk.Style()
-        self.style.theme_use("clam")
-        self.style.configure(
-            "Treeview", font=(FONT_UI, 10), rowheight=28,
-            background=THEME["card"], fieldbackground=THEME["card"],
-            foreground=THEME["text"],
-        )
-        self.style.configure(
-            "Treeview.Heading", font=(FONT_UI, 10, "bold"),
-            background="#39332e", foreground=THEME["text"],
-        )
-        self.style.map(
-            "Treeview",
-            background=[("selected", THEME["primary"])],
-            foreground=[("selected", THEME["bg"])],
-        )
-        self.style.map(
-            "Treeview.Heading",
-            background=[("active", THEME["primary"])],
-            foreground=[("active", THEME["bg"])],
-        )
+        self.style = configure_ttk_style(self.root)
 
         # 状态栏文案：记录 key 与参数，便于切换语言时刷新
         self._status_key = "status_ready"
@@ -186,7 +167,7 @@ class WiFiScannerPro:
 
         self.i18n.make_switch_button(
             header_frame, bg=THEME["card"], fg=THEME["text"],
-            activebackground="#514035", activeforeground="white",
+            activebackground=THEME["surface_alt"], activeforeground=THEME["text"],
             font=(FONT_UI, 9), padx=10, pady=3,
         ).place(relx=1.0, x=-16, y=16, anchor="ne")
 
@@ -194,18 +175,11 @@ class WiFiScannerPro:
         control_frame = tk.Frame(self.root, bg=THEME["bg"], pady=10)
         control_frame.pack(fill="x", padx=20)
 
-        self.scan_button = tk.Button(
+        self.scan_button = ttk.Button(
             control_frame,
-            font=(FONT_UI, 12, "bold"),
-            bg=THEME["primary"],
-            fg=THEME["bg"],
-            activebackground=THEME["primary_dark"],
-            activeforeground=THEME["bg"],
-            relief="flat",
-            cursor="hand2",
+            style="Primary.TButton",
             command=self.start_scan_thread,
-            padx=20,
-            pady=10,
+            padding=(20, 10),
         )
         self.i18n.bind(self.scan_button, "btn_scan")
         self.scan_button.pack(side="left", padx=5)
@@ -221,24 +195,17 @@ class WiFiScannerPro:
 
         self.password_entry = tk.Entry(
             connect_frame, font=(FONT_UI, 10), show="*", width=20,
-            bg="#201d1b", fg=THEME["text"], insertbackground=THEME["text"],
+            bg=THEME["input"], fg=THEME["text"], insertbackground=THEME["text"],
             relief="flat",
         )
         self.password_entry.pack(side="left", padx=5)
         self.password_entry.bind("<Return>", lambda _event: self.start_connect_thread())
 
-        self.connect_button = tk.Button(
+        self.connect_button = ttk.Button(
             connect_frame,
-            font=(FONT_UI, 12, "bold"),
-            bg=THEME["success"],
-            fg=THEME["bg"],
-            activebackground=THEME["success_dark"],
-            activeforeground=THEME["text"],
-            relief="flat",
-            cursor="hand2",
+            style="Success.TButton",
             command=self.start_connect_thread,
-            padx=20,
-            pady=10,
+            padding=(20, 10),
         )
         self.i18n.bind(self.connect_button, "btn_connect")
         self.connect_button.pack(side="left", padx=5)

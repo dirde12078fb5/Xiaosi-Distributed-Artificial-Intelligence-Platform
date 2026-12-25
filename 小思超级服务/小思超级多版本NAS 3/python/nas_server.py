@@ -762,6 +762,10 @@ class NAS3HTTPHandler(QuietHTTPHandler):
         if urlparse(self.path).path == "/_nas3/status":
             self._send_status_json()
             return
+        if self._resolve(self.path) is None:
+            self._reply(403, "403 forbidden")
+            self._report("GET", 403)
+            return
         if not self._get_allowed():
             self._reply(403, "403 forbidden")
             self._report("GET", 403)
@@ -772,6 +776,10 @@ class NAS3HTTPHandler(QuietHTTPHandler):
     def do_HEAD(self):
         if not self._require_auth():
             return
+        if self._resolve(self.path) is None:
+            self._reply(403, "403 forbidden")
+            self._report("HEAD", 403)
+            return
         if not self._get_allowed():
             self._reply(403, "403 forbidden")
             self._report("HEAD", 403)
@@ -781,11 +789,17 @@ class NAS3HTTPHandler(QuietHTTPHandler):
 
     def _resolve(self, url_path):
         """把 URL 路径解析为服务目录内的绝对路径，越界返回 None。"""
-        rel = unquote(url_path.split("?", 1)[0]).lstrip("/")
+        rel = unquote(urlparse(url_path).path).lstrip("/\\")
+        if "\x00" in rel:
+            return None
         # 以 handler 自身的服务目录为基准，避免依赖进程级 os.chdir
-        base = os.path.abspath(getattr(self, "directory", None) or os.getcwd())
-        target = os.path.abspath(os.path.join(base, rel))
-        if target != base and not target.startswith(base + os.sep):
+        base = os.path.realpath(getattr(self, "directory", None) or os.getcwd())
+        target = os.path.realpath(os.path.join(base, rel))
+        try:
+            common = os.path.commonpath((base, target))
+        except ValueError:
+            return None
+        if os.path.normcase(common) != os.path.normcase(base):
             return None
         return target
 
@@ -812,9 +826,11 @@ class NAS3HTTPHandler(QuietHTTPHandler):
         if raw is None:
             return False
         try:
-            length = max(0, int(raw))
+            length = int(raw)
         except (TypeError, ValueError):
-            return False
+            raise ValueError("invalid Content-Length")
+        if length < 0:
+            raise ValueError("negative Content-Length")
         parent = os.path.dirname(target)
         if parent:
             os.makedirs(parent, exist_ok=True)
@@ -854,6 +870,10 @@ class NAS3HTTPHandler(QuietHTTPHandler):
             return
         try:
             saved = self._save_body(target)
+        except ValueError as exc:
+            self._reply(400, f"400 invalid Content-Length: {exc}")
+            self._report("PUT", 400)
+            return
         except ConnectionError as exc:
             # 请求体没收全：临时文件已删除，原文件保持不变
             self._reply(400, f"400 incomplete body: {exc}")
@@ -992,39 +1012,40 @@ class NAS3HTTPHandler(QuietHTTPHandler):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>小思 NAS 3（第三代NAS）· 文件服务</title>
 <style>
- :root{color-scheme:dark;--bg:#12161f;--panel:#171d29;--line:#233046;
-       --text:#e8eefc;--muted:#8b98ad;--primary:#2f6df6;--primary-hover:#4b82ff;
-       --danger:#8d2836;--danger-hover:#a93648;--success:#7fe0b0}
- body{font-family:"Microsoft YaHei",system-ui,sans-serif;background:#12161f;
+ :root{color-scheme:light;--bg:#f3f3f3;--panel:#ffffff;--line:#e5e5e5;
+       --text:#1b1b1b;--muted:#5d5d5d;--primary:#0067c0;--primary-hover:#005a9e;
+       --danger:#c42b1c;--danger-hover:#a42618;--success:#107c10}
+ body{font-family:"Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+      background:var(--bg);
       color:var(--text);margin:0;padding:clamp(16px,4vw,32px)}
  h2{margin:0 0 4px;font-size:20px}
  .hint{color:var(--muted);font-size:13px;margin-bottom:18px;word-break:break-all}
  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;
       margin-bottom:18px;padding:14px;border:1px solid var(--line);
-      border-radius:18px;background:var(--panel);box-shadow:0 12px 28px rgba(0,0,0,.12)}
+      border-radius:12px;background:var(--panel);box-shadow:0 4px 16px rgba(0,0,0,.06)}
  .file-picker,button{display:inline-flex;align-items:center;justify-content:center;gap:6px;
-        min-height:36px;box-sizing:border-box;cursor:pointer;border:0;border-radius:999px;
+        min-height:36px;box-sizing:border-box;cursor:pointer;border:1px solid transparent;border-radius:8px;
         padding:8px 16px;font:inherit;font-size:13px;line-height:1;background:var(--primary);
         color:#fff;transition:background .18s ease,transform .18s ease,box-shadow .18s ease,
         opacity .18s ease}
- .file-picker:hover,button:hover{background:var(--primary-hover);transform:translateY(-1px);
-        box-shadow:0 6px 16px rgba(47,109,246,.28)}
- .file-picker:active,button:active{transform:translateY(0);box-shadow:none}
- .file-picker:focus-visible,button:focus-visible{outline:2px solid #9dbbff;outline-offset:3px}
+ .file-picker:hover,button:hover{background:var(--primary-hover)}
+ .file-picker:active,button:active{transform:translateY(1px)}
+ .file-picker:focus-visible,button:focus-visible{outline:2px solid #0067c0;outline-offset:2px}
  button.danger{background:var(--danger)}
- button.danger:hover{background:var(--danger-hover);box-shadow:0 6px 16px rgba(141,40,54,.28)}
+ button.danger:hover{background:var(--danger-hover)}
  button:disabled{cursor:not-allowed;opacity:.55;transform:none;box-shadow:none}
  #picker{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
  #selected{max-width:min(42vw,320px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  .progress{flex:1 1 180px;min-width:180px;height:8px;overflow:hidden;border-radius:999px;
-        background:#27344b}
+        background:#e5e5e5}
  .progress[hidden]{display:none}
  .progress>span{display:block;width:0;height:100%;border-radius:inherit;background:var(--success);
         transition:width .15s ease}
- table{width:100%;border-collapse:collapse;font-size:14px}
- th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #1f2836}
- th{color:#8b98ad;font-weight:500;font-size:12px}
- a{color:#7fb2ff;text-decoration:none}
+ table{width:100%;border-collapse:collapse;font-size:14px;background:var(--panel);
+       border:1px solid var(--line);border-radius:12px;overflow:hidden}
+ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+ th{color:var(--muted);font-weight:600;font-size:12px;background:#f8f8f8}
+ a{color:var(--primary);text-decoration:none}
  a:hover{text-decoration:underline}
  .msg{color:var(--success);font-size:13px;min-height:18px}
  @media (max-width:560px){.bar{align-items:stretch}.file-picker,button{flex:1 1 auto}

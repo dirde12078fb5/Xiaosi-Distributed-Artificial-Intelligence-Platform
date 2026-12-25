@@ -15,12 +15,14 @@ import os
 import threading
 import time
 import tkinter as tk
-from tkinter import filedialog, messagebox
+from tkinter import filedialog, messagebox, ttk
 
 import cv2
 from PIL import Image, ImageTk
 
-from 小思界面公共 import THEME, I18n, enable_dpi_awareness, ui_call
+from 小思界面公共 import (
+    THEME, I18n, configure_ttk_style, enable_dpi_awareness, ui_call,
+)
 
 APP_TITLE = "视频录制系统"
 APP_SUBTITLE = "小思分布式视觉管理模块"
@@ -106,6 +108,7 @@ class MotionCaptureGUI:
         self.root.geometry("1280x820")
         self.root.minsize(1024, 640)
         self.root.configure(bg=THEME["bg"])
+        self.style = configure_ttk_style(self.root)
 
         icon_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "xiaosi.ico")
         if os.path.exists(icon_path):
@@ -176,7 +179,7 @@ class MotionCaptureGUI:
         subtitle_label.pack(side="left", pady=16)
         self.i18n.make_switch_button(
             title_frame, bg=THEME["card"], fg=THEME["text"],
-            activebackground="#514035", activeforeground="white",
+            activebackground=THEME["surface_alt"], activeforeground=THEME["text"],
             font=(FONT_UI, 9), padx=10, pady=3,
         ).pack(side="right", padx=24, pady=14)
 
@@ -228,14 +231,14 @@ class MotionCaptureGUI:
 
         tk.Entry(
             device_frame, textvariable=self.camera_var, width=5,
-            font=self.default_font, bg="#201d1b", fg=THEME["text"],
+            font=self.default_font, bg=THEME["input"], fg=THEME["text"],
             insertbackground=THEME["text"], relief="flat",
         ).grid(row=0, column=1, sticky="w", pady=5)
 
-        browse_btn = tk.Button(device_frame, command=self.browse_file, font=self.default_font,
-                               bg=THEME["primary"], fg=THEME["bg"],
-                               activebackground=THEME["primary_dark"],
-                               activeforeground=THEME["bg"], relief="flat", cursor="hand2")
+        browse_btn = ttk.Button(
+            device_frame, command=self.browse_file,
+            style="Primary.TButton",
+        )
         self.i18n.bind(browse_btn, "btn_browse_file")
         browse_btn.grid(row=0, column=2, sticky="w", padx=5, pady=5)
 
@@ -243,22 +246,17 @@ class MotionCaptureGUI:
                  bg=THEME["card"], fg=THEME["muted"], wraplength=250
                  ).grid(row=1, column=0, columnspan=3, sticky="w", pady=5)
 
-        self.start_capture_btn = tk.Button(device_frame, command=self.start_capture,
-                                           font=self.default_font, bg=THEME["success"],
-                                           fg=THEME["bg"],
-                                           activebackground=THEME["success_dark"],
-                                           activeforeground=THEME["text"],
-                                           relief="flat", cursor="hand2")
+        self.start_capture_btn = ttk.Button(
+            device_frame, command=self.start_capture,
+            style="Success.TButton",
+        )
         self.i18n.bind(self.start_capture_btn, "btn_start_capture")
         self.start_capture_btn.grid(row=2, column=0, pady=10)
 
-        self.stop_capture_btn = tk.Button(device_frame, command=self.stop_capture,
-                                          font=self.default_font, bg=THEME["danger"],
-                                          fg=THEME["bg"],
-                                          activebackground=THEME["danger_dark"],
-                                          activeforeground=THEME["text"],
-                                          relief="flat", cursor="hand2",
-                                          state=tk.DISABLED)
+        self.stop_capture_btn = ttk.Button(
+            device_frame, command=self.stop_capture,
+            style="Danger.TButton", state=tk.DISABLED,
+        )
         self.i18n.bind(self.stop_capture_btn, "btn_stop_capture")
         self.stop_capture_btn.grid(row=2, column=1, padx=5, pady=10)
 
@@ -276,34 +274,28 @@ class MotionCaptureGUI:
 
         tk.Entry(
             record_frame, textvariable=self.output_path_var, width=15,
-            font=self.default_font, bg="#201d1b", fg=THEME["text"],
+            font=self.default_font, bg=THEME["input"], fg=THEME["text"],
             insertbackground=THEME["text"], relief="flat",
         ).grid(row=0, column=1, sticky="w", pady=5)
 
-        browse_out_btn = tk.Button(record_frame, command=self.browse_output, font=self.default_font,
-                                   bg=THEME["primary"], fg=THEME["bg"],
-                                   activebackground=THEME["primary_dark"],
-                                   activeforeground=THEME["bg"],
-                                   relief="flat", cursor="hand2")
+        browse_out_btn = ttk.Button(
+            record_frame, command=self.browse_output,
+            style="Primary.TButton",
+        )
         self.i18n.bind(browse_out_btn, "btn_browse")
         browse_out_btn.grid(row=0, column=2, sticky="w", padx=5, pady=5)
 
-        self.start_record_btn = tk.Button(record_frame, command=self.start_recording,
-                                          font=self.default_font, bg=THEME["warning"],
-                                          fg=THEME["bg"],
-                                          activebackground=THEME["warning_dark"],
-                                          activeforeground=THEME["bg"],
-                                          relief="flat", cursor="hand2")
+        self.start_record_btn = ttk.Button(
+            record_frame, command=self.start_recording,
+            style="Primary.TButton",
+        )
         self.i18n.bind(self.start_record_btn, "btn_start_record")
         self.start_record_btn.grid(row=1, column=0, pady=10)
 
-        self.stop_record_btn = tk.Button(record_frame, command=self.stop_recording,
-                                         font=self.default_font, bg=THEME["danger"],
-                                         fg=THEME["bg"],
-                                         activebackground=THEME["danger_dark"],
-                                         activeforeground=THEME["text"],
-                                         relief="flat", cursor="hand2",
-                                         state=tk.DISABLED)
+        self.stop_record_btn = ttk.Button(
+            record_frame, command=self.stop_recording,
+            style="Danger.TButton", state=tk.DISABLED,
+        )
         self.i18n.bind(self.stop_record_btn, "btn_stop_record")
         self.stop_record_btn.grid(row=1, column=1, padx=5, pady=10)
 

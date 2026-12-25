@@ -32,7 +32,7 @@ pub struct AppConfig {
 impl Default for AppConfig {
     fn default() -> Self {
         Self {
-            theme: "dark-anime".to_owned(),
+            theme: "light".to_owned(),
             language: "zh".to_owned(),
             sidebar_collapsed: false,
             animation_mode: "均衡（30 帧/秒）".to_owned(),

@@ -46,17 +46,18 @@ def _enable_dpi_awareness():
 class ModernGUI:
     """现代化GUI设计"""
     COLORS = {
-        'primary': '#2196F3',      # 蓝色
-        'primary_dark': '#1976D2',
-        'success': '#4CAF50',      # 绿色
-        'warning': '#FF9800',      # 橙色
-        'danger': '#F44336',       # 红色
-        'dark': '#212121',         # 深灰
-        'light': '#FAFAFA',        # 浅灰
+        'primary': '#0067C0',
+        'primary_dark': '#005A9E',
+        'success': '#107C10',
+        'warning': '#9D5D00',
+        'danger': '#C42B1C',
+        'dark': '#1B1B1B',
+        'light': '#F3F3F3',
         'white': '#FFFFFF',
-        'gray': '#757575',
-        'bg_color': '#ECEFF1',     # 背景色
-        'card_color': '#FFFFFF',   # 卡片色
+        'gray': '#5D5D5D',
+        'bg_color': '#F3F3F3',
+        'card_color': '#FFFFFF',
+        'border': '#E5E5E5',
     }
 
     FONTS = {
@@ -129,6 +130,8 @@ class MainWindow:
         self.pxe = None
         self.pxe_thread = None
         self.running = False
+        self._closing = False
+        self._server_stop_event = threading.Event()
         self.boot_manager = BootManager()
         self._local_ip = get_local_ip()
         self._server_status_key = "status_not_running"
@@ -142,6 +145,7 @@ class MainWindow:
         self._load_config()
         self._refresh_interfaces()
         self.i18n.on_change(self._on_lang_changed)
+        self.root.protocol("WM_DELETE_WINDOW", self._on_close)
 
     # ---------- 翻译辅助 ----------
     def tr(self, key, **params):
@@ -173,9 +177,22 @@ class MainWindow:
         self._apply_server_status()
 
     def _setup_style(self):
-        """设置样式"""
-        style = ttk.Style()
-        style.theme_use('clam')
+        """设置 Windows 11 Fluent 控件、颜色和圆润间距。"""
+        style = ttk.Style(self.root)
+        preferred = 'vista' if sys.platform.startswith('win') else 'clam'
+        if preferred in style.theme_names():
+            style.theme_use(preferred)
+        elif 'clam' in style.theme_names():
+            style.theme_use('clam')
+
+        style.configure('TFrame', background=ModernGUI.COLORS['card_color'])
+        style.configure('TLabel', background=ModernGUI.COLORS['card_color'],
+                        foreground=ModernGUI.COLORS['dark'])
+        style.configure('TButton', font=ModernGUI.FONTS['body'], padding=(12, 7),
+                        foreground=ModernGUI.COLORS['dark'],
+                        background=ModernGUI.COLORS['card_color'])
+        style.map('TButton', background=[('pressed', '#E5E5E5'),
+                                         ('active', '#F5F5F5')])
 
         style.configure('Title.TLabel',
                         font=ModernGUI.FONTS['title'],
@@ -190,17 +207,36 @@ class MainWindow:
         style.configure('Success.TButton',
                         font=ModernGUI.FONTS['body'],
                         foreground=ModernGUI.COLORS['white'],
-                        background=ModernGUI.COLORS['success'])
+                        background=ModernGUI.COLORS['success'], padding=(14, 8))
+        style.map('Success.TButton', background=[('pressed', '#0B6A0B'),
+                                                 ('active', '#168A16')])
 
         style.configure('Danger.TButton',
                         font=ModernGUI.FONTS['body'],
                         foreground=ModernGUI.COLORS['white'],
-                        background=ModernGUI.COLORS['danger'])
+                        background=ModernGUI.COLORS['danger'], padding=(14, 8))
+        style.map('Danger.TButton', background=[('pressed', '#A42618'),
+                                                ('active', '#D23A2A')])
 
         style.configure('Info.TButton',
                         font=ModernGUI.FONTS['body'],
                         foreground=ModernGUI.COLORS['white'],
-                        background=ModernGUI.COLORS['primary'])
+                        background=ModernGUI.COLORS['primary'], padding=(14, 8))
+        style.map('Info.TButton', background=[('pressed', ModernGUI.COLORS['primary_dark']),
+                                              ('active', '#0874CF')])
+        style.configure('Secondary.TButton', font=ModernGUI.FONTS['body'],
+                        foreground=ModernGUI.COLORS['dark'],
+                        background=ModernGUI.COLORS['light'], padding=(14, 8))
+        style.configure('Language.TButton', font=ModernGUI.FONTS['small'],
+                        foreground=ModernGUI.COLORS['primary'],
+                        background=ModernGUI.COLORS['white'], padding=(10, 5))
+        style.configure('Treeview', background=ModernGUI.COLORS['white'],
+                        fieldbackground=ModernGUI.COLORS['white'],
+                        foreground=ModernGUI.COLORS['dark'], rowheight=30)
+        style.configure('Treeview.Heading', background=ModernGUI.COLORS['light'],
+                        foreground=ModernGUI.COLORS['dark'])
+        style.map('Treeview', background=[('selected', ModernGUI.COLORS['primary'])],
+                  foreground=[('selected', ModernGUI.COLORS['white'])])
 
     def _setup_ui(self):
         """设置UI"""
@@ -216,14 +252,14 @@ class MainWindow:
 
     def _create_header(self, parent):
         """创建头部"""
-        header_frame = tk.Frame(parent, bg=ModernGUI.COLORS['primary'], relief=tk.RAISED, bd=0)
+        header_frame = tk.Frame(parent, bg=ModernGUI.COLORS['bg_color'], height=84)
         header_frame.pack(fill=tk.X, pady=(0, 15))
 
         title_label = tk.Label(
             header_frame,
             font=ModernGUI.FONTS['title'],
-            fg=ModernGUI.COLORS['white'],
-            bg=ModernGUI.COLORS['primary'],
+            fg=ModernGUI.COLORS['dark'],
+            bg=ModernGUI.COLORS['bg_color'],
             pady=15
         )
         self._t(title_label, "app_title")
@@ -233,30 +269,25 @@ class MainWindow:
             header_frame,
             text=self.tr("server_ip", ip=self._local_ip),
             font=ModernGUI.FONTS['body'],
-            fg=ModernGUI.COLORS['white'],
-            bg=ModernGUI.COLORS['primary']
+            fg=ModernGUI.COLORS['gray'],
+            bg=ModernGUI.COLORS['bg_color']
         )
         self.ip_label.pack(pady=(0, 10))
 
-        self.lang_button = tk.Button(
+        self.lang_button = ttk.Button(
             header_frame,
             text=self.tr("lang_switch"),
             command=self.i18n.toggle,
-            font=ModernGUI.FONTS['small'],
-            bg=ModernGUI.COLORS['white'],
-            fg=ModernGUI.COLORS['primary'],
-            activebackground=ModernGUI.COLORS['light'],
-            activeforeground=ModernGUI.COLORS['primary_dark'],
-            relief=tk.FLAT,
-            padx=10,
-            pady=3,
-            cursor='hand2'
+            style='Language.TButton',
         )
         self.lang_button.place(relx=1.0, x=-15, y=15, anchor='ne')
 
     def _create_control_panel(self, parent):
         """创建控制面板"""
-        control_frame = tk.Frame(parent, bg=ModernGUI.COLORS['card_color'], relief=tk.RAISED, bd=1)
+        control_frame = tk.Frame(
+            parent, bg=ModernGUI.COLORS['card_color'], relief=tk.FLAT,
+            highlightthickness=1, highlightbackground=ModernGUI.COLORS['border'],
+        )
         control_frame.pack(fill=tk.X, pady=(0, 15))
 
         inner_frame = tk.Frame(control_frame, bg=ModernGUI.COLORS['card_color'], padx=15, pady=15)
@@ -267,31 +298,19 @@ class MainWindow:
                          fg=ModernGUI.COLORS['dark']), "section_control").grid(
             row=0, column=0, columnspan=3, sticky=tk.W, pady=(0, 10))
 
-        self.start_button = tk.Button(
+        self.start_button = ttk.Button(
             inner_frame,
             command=self._start_server,
-            font=ModernGUI.FONTS['body'],
-            bg=ModernGUI.COLORS['success'],
-            fg=ModernGUI.COLORS['white'],
-            relief=tk.RAISED,
-            padx=20,
-            pady=8,
-            cursor='hand2'
+            style='Success.TButton',
         )
         self._t(self.start_button, "btn_start")
         self.start_button.grid(row=1, column=0, padx=(0, 10), sticky=tk.W)
 
-        self.stop_button = tk.Button(
+        self.stop_button = ttk.Button(
             inner_frame,
             command=self._stop_server,
-            font=ModernGUI.FONTS['body'],
-            bg=ModernGUI.COLORS['danger'],
-            fg=ModernGUI.COLORS['white'],
+            style='Danger.TButton',
             state=tk.DISABLED,
-            relief=tk.RAISED,
-            padx=20,
-            pady=8,
-            cursor='hand2'
         )
         self._t(self.stop_button, "btn_stop")
         self.stop_button.grid(row=1, column=1, padx=(0, 10), sticky=tk.W)
@@ -307,7 +326,10 @@ class MainWindow:
 
     def _create_notebook(self, parent):
         """创建标签页"""
-        notebook_frame = tk.Frame(parent, bg=ModernGUI.COLORS['card_color'], relief=tk.RAISED, bd=1)
+        notebook_frame = tk.Frame(
+            parent, bg=ModernGUI.COLORS['card_color'], relief=tk.FLAT,
+            highlightthickness=1, highlightbackground=ModernGUI.COLORS['border'],
+        )
         notebook_frame.pack(fill=tk.BOTH, expand=True, pady=(0, 15))
 
         self.notebook = ttk.Notebook(notebook_frame)
@@ -339,7 +361,8 @@ class MainWindow:
         )
         self.interface_combo.grid(row=1, column=1, sticky=(tk.W, tk.E), pady=5, padx=(10, 0))
 
-        self._t(ttk.Button(network_frame, command=self._refresh_interfaces),
+        self._t(ttk.Button(network_frame, command=self._refresh_interfaces,
+                           style='Info.TButton'),
                 "btn_refresh_nics").grid(row=2, column=0, columnspan=2, sticky=tk.W, pady=(5, 20))
 
         separator = ttk.Separator(network_frame, orient='horizontal')
@@ -399,28 +422,16 @@ class MainWindow:
         button_frame = tk.Frame(network_frame, bg=ModernGUI.COLORS['bg_color'])
         button_frame.grid(row=15, column=0, columnspan=2, sticky=tk.E, pady=(20, 0))
 
-        self._t(tk.Button(
+        self._t(ttk.Button(
             button_frame,
             command=lambda: self._save_config(notify=True),
-            font=ModernGUI.FONTS['body'],
-            bg=ModernGUI.COLORS['primary'],
-            fg=ModernGUI.COLORS['white'],
-            relief=tk.RAISED,
-            padx=20,
-            pady=8,
-            cursor='hand2'
+            style='Info.TButton',
         ), "btn_save_config").pack(side=tk.LEFT, padx=(0, 10))
 
-        self._t(tk.Button(
+        self._t(ttk.Button(
             button_frame,
             command=self._load_config,
-            font=ModernGUI.FONTS['body'],
-            bg=ModernGUI.COLORS['gray'],
-            fg=ModernGUI.COLORS['white'],
-            relief=tk.RAISED,
-            padx=20,
-            pady=8,
-            cursor='hand2'
+            style='Secondary.TButton',
         ), "btn_reload_config").pack(side=tk.LEFT)
 
         network_frame.columnconfigure(1, weight=1)
@@ -495,22 +506,19 @@ class MainWindow:
         self.menu_combo.grid(row=1, column=1, sticky=(tk.W, tk.E), pady=5, padx=(10, 5))
         self.menu_combo.bind('<<ComboboxSelected>>', self._on_menu_changed)
 
-        self._t(tk.Button(
+        self._t(ttk.Button(
             boot_frame,
             command=self._refresh_menus,
-            font=ModernGUI.FONTS['small'],
-            bg=ModernGUI.COLORS['gray'],
-            fg=ModernGUI.COLORS['white'],
-            relief=tk.RAISED,
-            padx=10,
-            pady=2,
-            cursor='hand2'
+            style='Secondary.TButton',
         ), "btn_refresh").grid(row=1, column=2, sticky=tk.W, pady=5)
 
         self._t(ttk.Label(boot_frame, font=ModernGUI.FONTS['body']), "label_boot_list").grid(
             row=2, column=0, columnspan=3, sticky=tk.W, pady=(10, 5))
 
-        list_frame = tk.Frame(boot_frame, bg=ModernGUI.COLORS['white'], relief=tk.SUNKEN, bd=1)
+        list_frame = tk.Frame(
+            boot_frame, bg=ModernGUI.COLORS['white'], relief=tk.FLAT,
+            highlightthickness=1, highlightbackground=ModernGUI.COLORS['border'],
+        )
         list_frame.grid(row=3, column=0, columnspan=3, sticky=(tk.W, tk.E, tk.N, tk.S), pady=5)
 
         columns = ("name", "type")
@@ -528,28 +536,16 @@ class MainWindow:
         button_frame = tk.Frame(boot_frame, bg=ModernGUI.COLORS['bg_color'])
         button_frame.grid(row=4, column=0, columnspan=3, sticky=tk.E, pady=(10, 0))
 
-        self._t(tk.Button(
+        self._t(ttk.Button(
             button_frame,
             command=self._add_boot_entry,
-            font=ModernGUI.FONTS['body'],
-            bg=ModernGUI.COLORS['success'],
-            fg=ModernGUI.COLORS['white'],
-            relief=tk.RAISED,
-            padx=15,
-            pady=6,
-            cursor='hand2'
+            style='Success.TButton',
         ), "btn_add_boot").pack(side=tk.LEFT, padx=(0, 10))
 
-        self._t(tk.Button(
+        self._t(ttk.Button(
             button_frame,
             command=self._remove_boot_entry,
-            font=ModernGUI.FONTS['body'],
-            bg=ModernGUI.COLORS['danger'],
-            fg=ModernGUI.COLORS['white'],
-            relief=tk.RAISED,
-            padx=15,
-            pady=6,
-            cursor='hand2'
+            style='Danger.TButton',
         ), "btn_remove_boot").pack(side=tk.LEFT)
 
         boot_frame.columnconfigure(1, weight=1)
@@ -567,7 +563,10 @@ class MainWindow:
 
     def _create_log_panel(self, parent):
         """创建日志面板"""
-        log_frame = tk.Frame(parent, bg=ModernGUI.COLORS['card_color'], relief=tk.RAISED, bd=1)
+        log_frame = tk.Frame(
+            parent, bg=ModernGUI.COLORS['card_color'], relief=tk.FLAT,
+            highlightthickness=1, highlightbackground=ModernGUI.COLORS['border'],
+        )
         log_frame.pack(fill=tk.X, pady=(0, 0))
 
         self._t(tk.Label(
@@ -583,11 +582,11 @@ class MainWindow:
             state=tk.DISABLED,
             height=8,
             font=('Consolas', 9),
-            bg=ModernGUI.COLORS['dark'],
-            fg='#00FF00',
-            insertbackground='white',
-            relief=tk.SUNKEN,
-            bd=1,
+            bg='#F7F8FA',
+            fg=ModernGUI.COLORS['dark'],
+            insertbackground=ModernGUI.COLORS['dark'],
+            relief=tk.FLAT,
+            bd=0,
             padx=10,
             pady=5
         )
@@ -716,8 +715,9 @@ class MainWindow:
 
     def _start_server(self):
         """启动服务器"""
-        if not check_admin_privileges():
+        if self.dhcp_enabled.get() and not check_admin_privileges():
             messagebox.showwarning(self.tr("title_permission"), self.tr("msg_permission"))
+            return
 
         if self.running:
             return
@@ -728,15 +728,15 @@ class MainWindow:
 
             self.pxe = SuperPXE(str(CONFIG_PATH))
             self.running = True
+            self._server_stop_event = threading.Event()
 
             self.pxe_thread = threading.Thread(target=self._run_server, daemon=True)
             self.pxe_thread.start()
 
-            self.start_button.config(state=tk.DISABLED, bg=ModernGUI.COLORS['gray'])
-            self.stop_button.config(state=tk.NORMAL, bg=ModernGUI.COLORS['danger'])
-            self._set_server_status("status_running")
-
-            self._update_service_labels(self.pxe.config, running=True)
+            self.start_button.configure(state=tk.DISABLED)
+            self.stop_button.configure(state=tk.DISABLED)
+            self._set_server_status("status_stopped")
+            self._update_service_labels(self.pxe.config, running=False)
 
         except Exception as e:
             messagebox.showerror(self.tr("title_error"), self.tr("msg_start_failed", err=e))
@@ -744,30 +744,94 @@ class MainWindow:
 
     def _run_server(self):
         """运行服务器"""
+        server = self.pxe
         try:
-            self.pxe.start()
+            if server is None:
+                return
+            server.start(
+                on_ready=lambda: self.root.after(0, self._on_server_ready),
+                stop_event=self._server_stop_event,
+            )
         except Exception as e:
-            logging.getLogger('SuperPXE').error(self.tr("log_server_error", err=e))
+            logging.getLogger('SuperPXE').error(
+                self.tr("log_server_error", err=e), exc_info=True,
+            )
+            try:
+                self.root.after(0, self._on_server_start_error, str(e))
+            except tk.TclError:
+                pass
+
+    def _on_server_ready(self):
+        if not self.running or self.pxe is None:
+            return
+        self.stop_button.configure(state=tk.NORMAL)
+        self._set_server_status("status_running")
+        self._update_service_labels(self.pxe.config, running=True)
+
+    def _on_server_start_error(self, error):
+        if self._closing:
+            return
+        self.running = False
+        self.pxe = None
+        self.start_button.configure(state=tk.NORMAL)
+        self.stop_button.configure(state=tk.DISABLED)
+        self._set_server_status("status_stopped")
+        self._update_service_labels({}, running=False)
+        messagebox.showerror(
+            self.tr("title_error"), self.tr("msg_start_failed", err=error),
+        )
 
     def _stop_server(self):
         """停止服务器"""
         if not self.running:
             return
+        self.start_button.configure(state=tk.DISABLED)
+        self.stop_button.configure(state=tk.DISABLED)
+        self._server_stop_event.set()
+        server = self.pxe
 
-        try:
-            if self.pxe:
-                self.pxe.stop()
-                self.pxe = None
+        def stop_in_background():
+            error = None
+            try:
+                if server is not None:
+                    server.stop()
+            except Exception as exc:
+                error = str(exc)
+            try:
+                self.root.after(0, self._finish_server_stop, error)
+            except tk.TclError:
+                pass
 
-            self.running = False
-            self.start_button.config(state=tk.NORMAL, bg=ModernGUI.COLORS['success'])
-            self.stop_button.config(state=tk.DISABLED, bg=ModernGUI.COLORS['gray'])
-            self._set_server_status("status_stopped")
+        threading.Thread(target=stop_in_background, daemon=True,
+                         name="PXE-Service-Stop").start()
 
-            self._update_service_labels({}, running=False)
+    def _finish_server_stop(self, error=None):
+        if self._closing:
+            return
+        self.pxe = None
+        self.running = False
+        self.start_button.configure(state=tk.NORMAL)
+        self.stop_button.configure(state=tk.DISABLED)
+        self._set_server_status("status_stopped")
+        self._update_service_labels({}, running=False)
+        if error:
+            messagebox.showerror(
+                self.tr("title_error"), self.tr("msg_stop_failed", err=error),
+            )
 
-        except Exception as e:
-            messagebox.showerror(self.tr("title_error"), self.tr("msg_stop_failed", err=e))
+    def _on_close(self):
+        self._closing = True
+        self._server_stop_event.set()
+        server = self.pxe
+        if server is not None:
+            threading.Thread(target=server.stop, daemon=True,
+                             name="PXE-Window-Cleanup").start()
+        if self._log_handler is not None:
+            logger = logging.getLogger("SuperPXE")
+            logger.removeHandler(self._log_handler)
+            self._log_handler.close()
+            self._log_handler = None
+        self.root.destroy()
 
     def _update_service_labels(self, config, running=False):
         """更新服务状态"""
@@ -906,28 +970,16 @@ class MainWindow:
         button_frame = tk.Frame(frame, bg=ModernGUI.COLORS['bg_color'])
         button_frame.grid(row=7, column=0, columnspan=2, pady=20)
 
-        self._t(tk.Button(
+        self._t(ttk.Button(
             button_frame,
             command=on_ok,
-            font=ModernGUI.FONTS['body'],
-            bg=ModernGUI.COLORS['success'],
-            fg=ModernGUI.COLORS['white'],
-            relief=tk.RAISED,
-            padx=20,
-            pady=6,
-            cursor='hand2'
+            style='Success.TButton',
         ), "btn_ok").pack(side=tk.LEFT, padx=(0, 10))
 
-        self._t(tk.Button(
+        self._t(ttk.Button(
             button_frame,
             command=dialog.destroy,
-            font=ModernGUI.FONTS['body'],
-            bg=ModernGUI.COLORS['gray'],
-            fg=ModernGUI.COLORS['white'],
-            relief=tk.RAISED,
-            padx=20,
-            pady=6,
-            cursor='hand2'
+            style='Secondary.TButton',
         ), "btn_cancel").pack(side=tk.LEFT)
 
         frame.columnconfigure(1, weight=1)

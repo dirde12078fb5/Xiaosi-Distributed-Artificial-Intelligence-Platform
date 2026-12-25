@@ -20,13 +20,15 @@ import tkinter as tk
 from functools import partial
 from tkinter import filedialog, messagebox, scrolledtext, ttk
 
-from 小思界面公共 import THEME, I18n, enable_dpi_awareness, ui_call
+from 小思界面公共 import (
+    THEME, I18n, configure_ttk_style, enable_dpi_awareness, ui_call,
+)
 
 FONT_UI = "Microsoft YaHei UI"
 FONT_MONO = "Consolas"
-FESTIVE_HEADER = "#282421"
-FESTIVE_HEADER_DARK = "#191715"
-FESTIVE_GOLD = "#f2ad4b"
+FESTIVE_HEADER = "#eaf3fb"
+FESTIVE_HEADER_DARK = "#dcecf9"
+FESTIVE_GOLD = THEME["primary"]
 
 
 # ==============================
@@ -295,6 +297,13 @@ class ReusableTCPServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
     allow_reuse_address = True
     daemon_threads = True
 
+    def __init__(self, *args, **kwargs):
+        self._serve_ready = threading.Event()
+        super().__init__(*args, **kwargs)
+
+    def service_actions(self):
+        self._serve_ready.set()
+
 
 # ==============================
 # G - GUI 界面层
@@ -340,18 +349,7 @@ class VPNGui:
 
     # ========== 主题样式 ==========
     def _init_style(self):
-        style = ttk.Style(self.root)
-        style.theme_use("clam")
-
-        style.configure("TFrame", background=THEME["bg"])
-        style.configure("TLabel", background=THEME["card"], foreground=THEME["text"],
-                        font=(FONT_UI, 10))
-        style.configure(
-            "TLabelframe", background=THEME["card"], borderwidth=1,
-            bordercolor="#4a423d", relief="solid",
-        )
-        style.configure("TLabelframe.Label", background=THEME["card"], foreground=THEME["primary"],
-                        font=(FONT_UI, 11, "bold"))
+        style = configure_ttk_style(self.root)
 
         style.configure(
             "TButton", font=(FONT_UI, 10), padding=(12, 6),
@@ -359,32 +357,32 @@ class VPNGui:
         )
         style.map(
             "TButton",
-            background=[("active", "#403a35"), ("!disabled", THEME["card"])],
+            background=[("active", THEME["surface_alt"]), ("!disabled", THEME["card"])],
             foreground=[("!disabled", THEME["text"])],
         )
-        style.configure("TEntry", fieldbackground="#201d1b", foreground=THEME["text"])
+        style.configure("TEntry", fieldbackground=THEME["input"], foreground=THEME["text"])
         style.configure(
-            "TCombobox", fieldbackground="#201d1b", background=THEME["card"],
+            "TCombobox", fieldbackground=THEME["input"], background=THEME["card"],
             foreground=THEME["text"], arrowcolor=THEME["text"],
         )
         style.map(
             "TCombobox",
-            fieldbackground=[("readonly", "#201d1b")],
-            selectbackground=[("readonly", "#201d1b")],
+            fieldbackground=[("readonly", THEME["input"])],
+            selectbackground=[("readonly", THEME["input"])],
             selectforeground=[("readonly", THEME["text"])],
         )
-        style.configure("Primary.TButton", background=THEME["primary"], foreground=THEME["bg"])
+        style.configure("Primary.TButton", background=THEME["primary"], foreground="#ffffff")
         style.map("Primary.TButton",
                   background=[("active", THEME["primary_dark"]), ("!disabled", THEME["primary"])],
-                  foreground=[("!disabled", THEME["bg"])])
-        style.configure("Success.TButton", background=THEME["success"], foreground=THEME["bg"])
+                  foreground=[("!disabled", "#ffffff")])
+        style.configure("Success.TButton", background=THEME["success"], foreground="#ffffff")
         style.map("Success.TButton",
                   background=[("active", THEME["success_dark"]), ("!disabled", THEME["success"])],
-                  foreground=[("!disabled", THEME["bg"])])
-        style.configure("Danger.TButton", background=THEME["danger"], foreground=THEME["bg"])
+                  foreground=[("!disabled", "#ffffff")])
+        style.configure("Danger.TButton", background=THEME["danger"], foreground="#ffffff")
         style.map("Danger.TButton",
                   background=[("active", THEME["danger_dark"]), ("!disabled", THEME["danger"])],
-                  foreground=[("!disabled", THEME["bg"])])
+                  foreground=[("!disabled", "#ffffff")])
 
         style.configure("Running.TLabel", background=THEME["card"], foreground=THEME["success"],
                         font=(FONT_UI, 10, "bold"))
@@ -413,7 +411,7 @@ class VPNGui:
         return label
 
     def build_ui(self):
-        # 节日主题标题栏
+        # Windows 11 Fluent 风格标题区
         header = tk.Frame(self.root, bg=FESTIVE_HEADER, height=84)
         header.pack(fill="x")
         header.pack_propagate(False)
@@ -425,9 +423,9 @@ class VPNGui:
         self.holiday_canvas.bind("<Configure>", self._draw_holiday_lights)
 
         self._label(header, "app_title", font=(FONT_UI, 20, "bold"),
-                    bg=FESTIVE_HEADER, fg="white").pack(side="left", padx=24, pady=14)
+                    bg=FESTIVE_HEADER, fg=THEME["text"]).pack(side="left", padx=24, pady=14)
         self._label(header, "app_subtitle", font=(FONT_UI, 11),
-                    bg=FESTIVE_HEADER, fg="#d7c6b5").pack(side="left", pady=18)
+                    bg=FESTIVE_HEADER, fg=THEME["muted"]).pack(side="left", pady=18)
 
         self._label(
             header, "holiday_greeting", font=(FONT_UI, 10, "bold"),
@@ -435,8 +433,8 @@ class VPNGui:
         ).pack(side="right", padx=(0, 10), pady=14)
 
         lang_btn = self.i18n.make_switch_button(
-            header, bg=FESTIVE_HEADER_DARK, fg="white",
-            activebackground="#514035", activeforeground="white",
+            header, bg=FESTIVE_HEADER_DARK, fg=THEME["text"],
+            activebackground=THEME["card"], activeforeground=THEME["text"],
             font=(FONT_UI, 10), padx=12, pady=4,
         )
         lang_btn.pack(side="right", padx=(8, 20), pady=14)
@@ -457,7 +455,7 @@ class VPNGui:
         frame_ip.pack(fill="x", padx=24, pady=6)
         self.ip_list = tk.Listbox(frame_ip, height=3, font=(FONT_MONO, 10),
                                   bg=THEME["card"], fg=THEME["text"], relief="flat",
-                                  highlightthickness=1, highlightbackground="#4a423d",
+                                  highlightthickness=1, highlightbackground=THEME["border"],
                                   activestyle="none", selectbackground=THEME["primary"],
                                   selectforeground=THEME["bg"])
         self.ip_list.pack(fill="x", padx=8, pady=8)
@@ -611,11 +609,7 @@ class VPNGui:
         for attr in ("http_server", "https_server"):
             srv = getattr(self.engine, attr)
             if srv:
-                try:
-                    srv.shutdown()
-                    srv.server_close()
-                except Exception:
-                    pass
+                self._shutdown_tcp_server(srv)
                 setattr(self.engine, attr, None)
         if self.engine.ftp_server:
             try:
@@ -623,6 +617,20 @@ class VPNGui:
             except Exception:
                 pass
             self.engine.ftp_server = None
+
+    @staticmethod
+    def _shutdown_tcp_server(server):
+        """等待服务循环就绪后再 shutdown，避免刚启动时永久等待。"""
+        try:
+            ready = getattr(server, "_serve_ready", None)
+            if ready is not None and ready.wait(timeout=1.0):
+                server.shutdown()
+        except Exception:
+            pass
+        try:
+            server.server_close()
+        except Exception:
+            pass
 
     # ========== 工具方法 ==========
     def log(self, msg, level="info"):
@@ -813,6 +821,7 @@ class VPNGui:
         web_dir = self.engine.web_dir
 
         def run():
+            server = None
             try:
                 handler = partial(QuietHTTPHandler, directory=web_dir)
                 server = ReusableTCPServer((ip, port), handler)
@@ -824,6 +833,14 @@ class VPNGui:
             except Exception as exc:
                 self.log(self.tr("log_http_error", err=exc), "error")
                 self._set_status(self.http_status, False)
+            finally:
+                if server is not None:
+                    try:
+                        server.server_close()
+                    except Exception:
+                        pass
+                    if self.engine.http_server is server:
+                        self.engine.http_server = None
 
         threading.Thread(target=run, daemon=True).start()
 
@@ -836,11 +853,7 @@ class VPNGui:
             )
             return
         self.engine.http_server = None
-        try:
-            srv.shutdown()
-            srv.server_close()
-        except Exception:
-            pass
+        self._shutdown_tcp_server(srv)
         self.log(self.tr("log_http_stopped"))
         self._set_status(self.http_status, False)
 
@@ -865,6 +878,7 @@ class VPNGui:
             return
 
         def run():
+            httpd = None
             try:
                 handler = partial(QuietHTTPHandler, directory=web_dir)
                 httpd = ReusableTCPServer((ip, port), handler)
@@ -879,6 +893,14 @@ class VPNGui:
             except Exception as exc:
                 self.log(self.tr("log_https_error", err=exc), "error")
                 self._set_status(self.https_status, False)
+            finally:
+                if httpd is not None:
+                    try:
+                        httpd.server_close()
+                    except Exception:
+                        pass
+                    if self.engine.https_server is httpd:
+                        self.engine.https_server = None
 
         threading.Thread(target=run, daemon=True).start()
 
@@ -891,11 +913,7 @@ class VPNGui:
             )
             return
         self.engine.https_server = None
-        try:
-            srv.shutdown()
-            srv.server_close()
-        except Exception:
-            pass
+        self._shutdown_tcp_server(srv)
         self.log(self.tr("log_https_stopped"))
         self._set_status(self.https_status, False)
 
