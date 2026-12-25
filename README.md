@@ -21,7 +21,13 @@
 </p>
 
 <p align="center"><sub><strong>项目语言：</strong>Python · Go · Batch · Shell · JavaScript (Node.js) · TypeScript · Java · Kotlin · Scala · C# · F# · C++ · Rust · Swift · Dart · Ruby · PHP · Perl · Lua · Crystal · Nim · Elixir</sub></p>
-<p align="center"><sub><strong>主要语言占比：</strong>Rust 29.13% · Python 21.78% · Go 6.09% · JavaScript 4.25% · Perl 3.85%</sub></p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Rust-29.13%25-000000?style=flat&amp;logo=rust&amp;logoColor=white" alt="Rust 29.13%" />
+  <img src="https://img.shields.io/badge/Python-21.78%25-3776AB?style=flat&amp;logo=python&amp;logoColor=white" alt="Python 21.78%" />
+  <img src="https://img.shields.io/badge/Go-6.09%25-00ADD8?style=flat&amp;logo=go&amp;logoColor=white" alt="Go 6.09%" />
+  <img src="https://img.shields.io/badge/JavaScript-4.25%25-F7DF1E?style=flat&amp;logo=javascript&amp;logoColor=000000" alt="JavaScript 4.25%" />
+  <img src="https://img.shields.io/badge/Perl-3.85%25-39457E?style=flat&amp;logo=perl&amp;logoColor=white" alt="Perl 3.85%" />
+</p>
 
 <p align="center">
   <a href="https://www.bilibili.com/video/BV1zV27B8EMH">哔哩哔哩演示</a> ·
