@@ -22,6 +22,8 @@
   <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://img.shields.io/badge/发行版-Releases-2ea44f?style=flat" alt="Releases" /></a>
 </p>
 
+<p align="center"><sub><strong>项目语言：</strong>Python · Go · Batch · Shell · JavaScript (Node.js) · TypeScript · Java · Kotlin · Scala · C# · F# · C++ · Rust · Swift · Dart · Ruby · PHP · Perl · Lua · Crystal · Nim · Elixir</sub></p>
+
 <p align="center">
   <a href="https://www.bilibili.com/video/BV1zV27B8EMH">哔哩哔哩演示</a> ·
   <a href="https://pan.quark.cn/g/8968af6533">夸克网盘群</a> ·
