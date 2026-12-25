@@ -21,6 +21,7 @@
 </p>
 
 <p align="center"><sub><strong>项目语言：</strong>Python · Go · Batch · Shell · JavaScript (Node.js) · TypeScript · Java · Kotlin · Scala · C# · F# · C++ · Rust · Swift · Dart · Ruby · PHP · Perl · Lua · Crystal · Nim · Elixir</sub></p>
+<p align="center"><sub><strong>主要语言占比：</strong>Rust 29.13% · Python 21.78% · Go 6.09% · JavaScript 4.25% · Perl 3.85%</sub></p>
 
 <p align="center">
   <a href="https://www.bilibili.com/video/BV1zV27B8EMH">哔哩哔哩演示</a> ·

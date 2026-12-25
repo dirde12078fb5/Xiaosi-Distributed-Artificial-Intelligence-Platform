@@ -21,6 +21,7 @@
 </p>
 
 <p align="center"><sub><strong>Languages used:</strong> Python · Go · Batch · Shell · JavaScript (Node.js) · TypeScript · Java · Kotlin · Scala · C# · F# · C++ · Rust · Swift · Dart · Ruby · PHP · Perl · Lua · Crystal · Nim · Elixir</sub></p>
+<p align="center"><sub><strong>Top language share:</strong> Rust 29.13% · Python 21.78% · Go 6.09% · JavaScript 4.25% · Perl 3.85%</sub></p>
 
 <p align="center">
   <a href="https://www.bilibili.com/video/BV1zV27B8EMH">Bilibili demo</a> ·
