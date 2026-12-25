@@ -4,9 +4,7 @@
   <a href="README.md">简体中文</a> | <b>English</b>
 </p>
 
-<p align="center">
-  <a href="assets/xs-boot-banner.gif"><img src="assets/xs-boot-banner.gif" width="100%" alt="Xiao Si Distributed Artificial Intelligence Platform" /></a>
-</p>
+![Xiao Si Distributed Artificial Intelligence Platform](assets/xs-boot-banner.gif)
 
 <h1 align="center">Xiao Si Distributed Artificial Intelligence Platform</h1>
 

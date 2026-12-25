@@ -4,9 +4,7 @@
   <b>简体中文</b> | <a href="README.en.md">English</a>
 </p>
 
-<p align="center">
-  <a href="assets/xs-boot-banner.gif"><img src="assets/xs-boot-banner.gif" width="100%" alt="小思分布式人工智能平台" /></a>
-</p>
+![小思分布式人工智能平台](assets/xs-boot-banner.gif)
 
 <h1 align="center">小思分布式人工智能平台</h1>
 
