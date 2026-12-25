@@ -20,7 +20,6 @@
   <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://img.shields.io/badge/Releases-Download-2ea44f?style=flat" alt="Releases" /></a>
 </p>
 
-<p align="center"><sub><strong>Languages used:</strong> Python · Go · Batch · Shell · JavaScript (Node.js) · TypeScript · Java · Kotlin · Scala · C# · F# · C++ · Rust · Swift · Dart · Ruby · PHP · Perl · Lua · Crystal · Nim · Elixir</sub></p>
 <p align="center">
   <img src="https://img.shields.io/badge/Rust-29.13%25-000000?style=flat&amp;logo=rust&amp;logoColor=white" alt="Rust 29.13%" />
   <img src="https://img.shields.io/badge/Python-21.78%25-3776AB?style=flat&amp;logo=python&amp;logoColor=white" alt="Python 21.78%" />
