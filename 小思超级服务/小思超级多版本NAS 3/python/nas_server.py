@@ -992,30 +992,55 @@ class NAS3HTTPHandler(QuietHTTPHandler):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>小思 NAS 3（第三代NAS）· 文件服务</title>
 <style>
+ :root{color-scheme:dark;--bg:#12161f;--panel:#171d29;--line:#233046;
+       --text:#e8eefc;--muted:#8b98ad;--primary:#2f6df6;--primary-hover:#4b82ff;
+       --danger:#8d2836;--danger-hover:#a93648;--success:#7fe0b0}
  body{font-family:"Microsoft YaHei",system-ui,sans-serif;background:#12161f;
-      color:#e8eefc;margin:0;padding:24px}
+      color:var(--text);margin:0;padding:clamp(16px,4vw,32px)}
  h2{margin:0 0 4px;font-size:20px}
- .hint{color:#8b98ad;font-size:13px;margin-bottom:18px;word-break:break-all}
+ .hint{color:var(--muted);font-size:13px;margin-bottom:18px;word-break:break-all}
  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;
-      margin-bottom:18px;padding:14px;border:1px solid #233046;
-      border-radius:12px;background:#171d29}
- button{cursor:pointer;border:0;border-radius:8px;padding:7px 14px;
-        font-size:13px;background:#2f6df6;color:#fff}
- button.danger{background:#8d2836}
+      margin-bottom:18px;padding:14px;border:1px solid var(--line);
+      border-radius:18px;background:var(--panel);box-shadow:0 12px 28px rgba(0,0,0,.12)}
+ .file-picker,button{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+        min-height:36px;box-sizing:border-box;cursor:pointer;border:0;border-radius:999px;
+        padding:8px 16px;font:inherit;font-size:13px;line-height:1;background:var(--primary);
+        color:#fff;transition:background .18s ease,transform .18s ease,box-shadow .18s ease,
+        opacity .18s ease}
+ .file-picker:hover,button:hover{background:var(--primary-hover);transform:translateY(-1px);
+        box-shadow:0 6px 16px rgba(47,109,246,.28)}
+ .file-picker:active,button:active{transform:translateY(0);box-shadow:none}
+ .file-picker:focus-visible,button:focus-visible{outline:2px solid #9dbbff;outline-offset:3px}
+ button.danger{background:var(--danger)}
+ button.danger:hover{background:var(--danger-hover);box-shadow:0 6px 16px rgba(141,40,54,.28)}
+ button:disabled{cursor:not-allowed;opacity:.55;transform:none;box-shadow:none}
+ #picker{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+ #selected{max-width:min(42vw,320px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .progress{flex:1 1 180px;min-width:180px;height:8px;overflow:hidden;border-radius:999px;
+        background:#27344b}
+ .progress[hidden]{display:none}
+ .progress>span{display:block;width:0;height:100%;border-radius:inherit;background:var(--success);
+        transition:width .15s ease}
  table{width:100%;border-collapse:collapse;font-size:14px}
  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #1f2836}
  th{color:#8b98ad;font-weight:500;font-size:12px}
  a{color:#7fb2ff;text-decoration:none}
  a:hover{text-decoration:underline}
- .msg{color:#7fe0b0;font-size:13px}
+ .msg{color:var(--success);font-size:13px;min-height:18px}
+ @media (max-width:560px){.bar{align-items:stretch}.file-picker,button{flex:1 1 auto}
+        #selected{max-width:45vw}.progress{flex-basis:100%}}
 </style></head><body>
 <h2>小思 NAS 3（第三代NAS）· 文件服务</h2>
 <div class="hint">当前目录：__PATH__</div>
 <div class="hint">__NOTE__</div>
 <div class="bar" style="__BAR__">
+  <label class="file-picker" for="picker">选择文件 <span id="selected">未选择文件</span></label>
   <input type="file" id="picker" multiple>
-  <button onclick="upload()">上传到当前目录</button>
-  <button onclick="mkdir()">新建目录</button>
+  <button id="upload-btn" onclick="upload()">上传到当前目录</button>
+  <button id="mkdir-btn" onclick="mkdir()">新建目录</button>
+  <div class="progress" id="progress-wrap" hidden aria-label="上传进度">
+    <span id="progress-value"></span>
+  </div>
   <span class="msg" id="msg"></span>
 </div>
 <table>
@@ -1024,19 +1049,68 @@ class NAS3HTTPHandler(QuietHTTPHandler):
 </table>
 <script>
 const base = location.pathname.endsWith('/') ? location.pathname : location.pathname + '/';
+const picker = document.getElementById('picker');
+const selected = document.getElementById('selected');
+const msg = document.getElementById('msg');
+const uploadButton = document.getElementById('upload-btn');
+const mkdirButton = document.getElementById('mkdir-btn');
+const progressWrap = document.getElementById('progress-wrap');
+const progressValue = document.getElementById('progress-value');
+
+picker.addEventListener('change', () => {
+  const files = [...picker.files];
+  selected.textContent = files.length
+    ? `${files.length} 个文件${files.length === 1 ? '：' + files[0].name : ''}`
+    : '未选择文件';
+  selected.title = files.length === 1 ? files[0].name : '';
+});
+
+function setProgress(value){
+  progressValue.style.width = `${Math.max(0, Math.min(100, value))}%`;
+}
+
+function uploadFile(file, onProgress){
+  return new Promise((resolve, reject) => {
+    const request = new XMLHttpRequest();
+    request.open('PUT', base + encodeURIComponent(file.name));
+    request.upload.onprogress = event => {
+      if(event.lengthComputable) onProgress(event.loaded, event.total);
+    };
+    request.onload = () => request.status >= 200 && request.status < 300
+      ? resolve() : reject(new Error(String(request.status)));
+    request.onerror = () => reject(new Error('network'));
+    request.send(file);
+  });
+}
+
 async function upload(){
-  const files = document.getElementById('picker').files;
-  const msg = document.getElementById('msg');
+  const files = [...picker.files];
   if(!files.length){ msg.textContent = '请先选择文件'; return; }
-  for(const f of files){
-    msg.textContent = '上传中：' + f.name;
+  const totalBytes = files.reduce((sum, file) => sum + file.size, 0);
+  let completedBytes = 0;
+  uploadButton.disabled = true;
+  mkdirButton.disabled = true;
+  progressWrap.hidden = false;
+  setProgress(0);
+  for(const file of files){
+    msg.textContent = '上传中：' + file.name;
     try{
-      const res = await fetch(base + encodeURIComponent(f.name),
-                              {method:'PUT', body:f});
-      msg.textContent = res.ok ? '已上传：' + f.name
-                               : '失败：' + f.name + ' (' + res.status + ')';
-    }catch(err){ msg.textContent = '失败：' + f.name; }
+      await uploadFile(file, (loaded) => {
+        const percent = totalBytes ? (completedBytes + loaded) / totalBytes * 100 : 100;
+        setProgress(percent);
+      });
+      completedBytes += file.size;
+    }catch(err){
+      msg.textContent = '失败：' + file.name;
+      uploadButton.disabled = false;
+      mkdirButton.disabled = false;
+      return;
+    }
   }
+  setProgress(100);
+  msg.textContent = files.length === 1 ? '上传完成' : `已上传 ${files.length} 个文件`;
+  uploadButton.disabled = false;
+  mkdirButton.disabled = false;
   setTimeout(()=>location.reload(), 400);
 }
 async function mkdir(){

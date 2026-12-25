@@ -16,3 +16,4 @@ DLSS/*.exe filter=lfs diff=lfs merge=lfs -text
 镜像/**/*.7z.* filter=lfs diff=lfs merge=lfs -text
 SecureCRT汉化版/App/Clients/BCGCBPRO3510u143.dll filter=lfs diff=lfs merge=lfs -text
 Windows[[:space:]]更新延迟/windowsdesktop-runtime-8.0.21-win-x86.exe filter=lfs diff=lfs merge=lfs -text
+小思分布式人工智能平台_项目介绍_2K_120fps_新版Logo.mp4 filter=lfs diff=lfs merge=lfs -text
