@@ -517,6 +517,10 @@ Generation 5 架构（第五代GEN架构）已应用在 4.26.4.24 及后续版�
 - 参与者邀请（有效期至 2027-02-01）：[点击加入](https://gitcode.com/invite/link/cdd051b1807242f69dfc)
 - 开发者邀请（有效期至 2027-06-30）：[点击加入](https://gitcode.com/invite/link/d53b72e65ce9453ab9d3)
 
+### GitLab 社区纪念卡
+
+![GitLab Artisan 社区纪念卡](assets/gitlab-artisan-card.png)
+
 <p align="center">
   <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform"><img src="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/starcharts.svg?variant=light" width="760" alt="Star 趋势" /></a>
 </p>

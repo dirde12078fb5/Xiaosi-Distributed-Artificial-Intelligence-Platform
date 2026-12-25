@@ -517,6 +517,10 @@ Welcome to join and bring more open-source software in:
 - Contributor invitation (valid until 2027-02-01): [Join](https://gitcode.com/invite/link/cdd051b1807242f69dfc)
 - Developer invitation (valid until 2027-06-30): [Join](https://gitcode.com/invite/link/d53b72e65ce9453ab9d3)
 
+### GitLab Community Card
+
+![GitLab Artisan community card](assets/gitlab-artisan-card.png)
+
 <p align="center">
   <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform"><img src="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/starcharts.svg?variant=light" width="760" alt="Star trend" /></a>
 </p>
