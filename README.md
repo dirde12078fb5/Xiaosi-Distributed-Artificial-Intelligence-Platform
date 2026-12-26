@@ -14,7 +14,9 @@
 
 <p align="center">
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.14-315f90?style=flat&amp;labelColor=272436&amp;logo=python&amp;logoColor=white" alt="Python 3.14" /></a>
-  <img src="https://img.shields.io/badge/平台-Windows%20%7C%20Linux%20%7C%20macOS-272436?style=flat&amp;labelColor=272436" alt="Windows / Linux / macOS" />
+  <img src="https://img.shields.io/badge/Windows-0078D4?style=flat" alt="Windows" />
+  <img src="https://img.shields.io/badge/Linux-986A12?style=flat" alt="Linux" />
+  <img src="https://img.shields.io/badge/macOS-555B67?style=flat" alt="macOS" />
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-286447?style=flat&amp;labelColor=272436" alt="MIT License" /></a>
   <a href="#languages"><img src="https://img.shields.io/badge/Languages-22-6043a0?style=flat&amp;labelColor=272436" alt="22 种语言" /></a>
   <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://img.shields.io/badge/发行版-Releases-286447?style=flat&amp;labelColor=272436" alt="发行版" /></a><br />
@@ -557,7 +559,9 @@ Generation 5 架构（第五代GEN架构）已应用在 4.26.4.24 及后续版�
 
 <p align="center">
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.14-315f90?style=flat&amp;labelColor=272436&amp;logo=python&amp;logoColor=white" alt="Python 3.14" /></a>
-  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-272436?style=flat&amp;labelColor=272436" alt="Windows / Linux / macOS" />
+  <img src="https://img.shields.io/badge/Windows-0078D4?style=flat" alt="Windows" />
+  <img src="https://img.shields.io/badge/Linux-986A12?style=flat" alt="Linux" />
+  <img src="https://img.shields.io/badge/macOS-555B67?style=flat" alt="macOS" />
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-286447?style=flat&amp;labelColor=272436" alt="MIT License" /></a>
   <a href="#en-languages"><img src="https://img.shields.io/badge/Languages-22-6043a0?style=flat&amp;labelColor=272436" alt="22 languages" /></a>
   <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://img.shields.io/badge/Releases-Download-286447?style=flat&amp;labelColor=272436" alt="Releases" /></a><br />
