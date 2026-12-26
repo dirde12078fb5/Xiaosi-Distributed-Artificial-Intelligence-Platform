@@ -13,16 +13,16 @@
 <p align="center">把散落在桌面各处的开发与运维工具，收进一个不卡顿的桌面平台。</p>
 
 <p align="center">
-  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.14-315f90?style=flat&amp;labelColor=272436&amp;logo=python&amp;logoColor=white" alt="Python 3.14" /></a>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.14-315f90?style=flat&amp;labelColor=272436&amp;logo=python&amp;logoColor=white" alt="Python 3.14" /></a>
   <img src="https://img.shields.io/badge/平台-Windows%20%7C%20Linux%20%7C%20macOS-272436?style=flat&amp;labelColor=272436" alt="Windows / Linux / macOS" />
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-286447?style=flat&amp;labelColor=272436" alt="MIT License" /></a>
   <a href="#languages"><img src="https://img.shields.io/badge/Languages-22-6043a0?style=flat&amp;labelColor=272436" alt="22 种语言" /></a>
   <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://img.shields.io/badge/发行版-Releases-286447?style=flat&amp;labelColor=272436" alt="发行版" /></a><br />
-  <img src="https://img.shields.io/badge/Rust-29.13%25-70443a?style=flat&amp;labelColor=272436&amp;logo=rust&amp;logoColor=white" alt="Rust 29.13%" />
-  <img src="https://img.shields.io/badge/Python-21.78%25-315f90?style=flat&amp;labelColor=272436&amp;logo=python&amp;logoColor=white" alt="Python 21.78%" />
-  <img src="https://img.shields.io/badge/Go-6.09%25-176477?style=flat&amp;labelColor=272436&amp;logo=go&amp;logoColor=white" alt="Go 6.09%" />
-  <img src="https://img.shields.io/badge/JavaScript-4.25%25-6c551a?style=flat&amp;labelColor=272436&amp;logo=javascript&amp;logoColor=white" alt="JavaScript 4.25%" />
-  <img src="https://img.shields.io/badge/Perl-3.85%25-50477f?style=flat&amp;labelColor=272436&amp;logo=perl&amp;logoColor=white" alt="Perl 3.85%" />
+  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-29.13%25-70443a?style=flat&amp;labelColor=272436&amp;logo=rust&amp;logoColor=white" alt="Rust 29.13%" /></a>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-21.78%25-315f90?style=flat&amp;labelColor=272436&amp;logo=python&amp;logoColor=white" alt="Python 21.78%" /></a>
+  <a href="https://go.dev/"><img src="https://img.shields.io/badge/Go-6.09%25-176477?style=flat&amp;labelColor=272436&amp;logo=go&amp;logoColor=white" alt="Go 6.09%" /></a>
+  <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="https://img.shields.io/badge/JavaScript-4.25%25-6c551a?style=flat&amp;labelColor=272436&amp;logo=javascript&amp;logoColor=white" alt="JavaScript 4.25%" /></a>
+  <a href="https://www.perl.org/"><img src="https://img.shields.io/badge/Perl-3.85%25-50477f?style=flat&amp;labelColor=272436&amp;logo=perl&amp;logoColor=white" alt="Perl 3.85%" /></a>
 </p>
 
 <p align="center">
@@ -392,28 +392,28 @@ WhatsApp / Telegram / Slack / Discord / Feishu / LINE / Teams / Matrix ...
 
 | # | 语言 | 分类 | 使用位置 / 用途 |
 | :--: | :-- | :-- | :-- |
-| 1 | **Python** | 主力开发 | 桌面平台、网络 / 视觉 / 服务管理、PXE、NAS；根目录 `*.py`、`小思超级服务/小思超级PXE/` |
-| 2 | **Go** | 主力开发 | 多版本 NAS 服务端；`小思超级服务/小思超级多版本NAS 1/` |
-| 3 | **Batch** | 工程脚本 | Windows 一键安装 / 启动；`快速搭建/*.bat`、`小思超级服务/**/*.bat` |
-| 4 | **Shell** | 工程脚本 | Linux / macOS 一键安装 / 启动；`快速搭建/*.sh`、`小思超级服务/**/*.sh` |
-| 5 | **JavaScript (Node.js)** | NAS 2 | `nodejs/`，Express 服务 |
-| 6 | **TypeScript** | NAS 2 | `typescript/` |
-| 7 | **Java** | NAS 2 | `java/`，Spring Boot |
-| 8 | **Kotlin** | NAS 2 | `kotlin/` |
-| 9 | **Scala** | NAS 2 | `scala/` |
-| 10 | **C#** | NAS 2 | `csharp/`，.NET |
-| 11 | **F#** | NAS 2 | `fsharp/`，.NET |
-| 12 | **C++** | NAS 2 | `cpp/`，原生实现 |
-| 13 | **Rust** | NAS 2 · 平台重写 | `rust/`；平台 Rust 版 `Rust架构/` |
-| 14 | **Swift** | NAS 2 | `swift/` |
-| 15 | **Dart** | NAS 2 | `dart/` |
-| 16 | **Ruby** | NAS 2 | `ruby/`，Sinatra |
-| 17 | **PHP** | NAS 2 | `php/` |
-| 18 | **Perl** | NAS 2 | `perl/` |
-| 19 | **Lua** | NAS 2 | `lua/` |
-| 20 | **Crystal** | NAS 2 | `crystal/` |
-| 21 | **Nim** | NAS 2 | `nim/` |
-| 22 | **Elixir** | NAS 2 | `elixir/` |
+| 1 | [**Python**](https://www.python.org/) | 主力开发 | 桌面平台、网络 / 视觉 / 服务管理、PXE、NAS；根目录 `*.py`、`小思超级服务/小思超级PXE/` |
+| 2 | [**Go**](https://go.dev/) | 主力开发 | 多版本 NAS 服务端；`小思超级服务/小思超级多版本NAS 1/` |
+| 3 | [**Batch**](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands) | 工程脚本 | Windows 一键安装 / 启动；`快速搭建/*.bat`、`小思超级服务/**/*.bat` |
+| 4 | [**Shell**](https://www.gnu.org/software/bash/) | 工程脚本 | Linux / macOS 一键安装 / 启动；`快速搭建/*.sh`、`小思超级服务/**/*.sh` |
+| 5 | [**JavaScript**](https://developer.mozilla.org/en-US/docs/Web/JavaScript) ([Node.js](https://nodejs.org/)) | NAS 2 | `nodejs/`，Express 服务 |
+| 6 | [**TypeScript**](https://www.typescriptlang.org/) | NAS 2 | `typescript/` |
+| 7 | [**Java**](https://dev.java/) | NAS 2 | `java/`，Spring Boot |
+| 8 | [**Kotlin**](https://kotlinlang.org/) | NAS 2 | `kotlin/` |
+| 9 | [**Scala**](https://www.scala-lang.org/) | NAS 2 | `scala/` |
+| 10 | [**C#**](https://learn.microsoft.com/en-us/dotnet/csharp/) | NAS 2 | `csharp/`，.NET |
+| 11 | [**F#**](https://dotnet.microsoft.com/en-us/languages/fsharp) | NAS 2 | `fsharp/`，.NET |
+| 12 | [**C++**](https://isocpp.org/) | NAS 2 | `cpp/`，原生实现 |
+| 13 | [**Rust**](https://www.rust-lang.org/) | NAS 2 · 平台重写 | `rust/`；平台 Rust 版 `Rust架构/` |
+| 14 | [**Swift**](https://www.swift.org/) | NAS 2 | `swift/` |
+| 15 | [**Dart**](https://dart.dev/) | NAS 2 | `dart/` |
+| 16 | [**Ruby**](https://www.ruby-lang.org/en/) | NAS 2 | `ruby/`，Sinatra |
+| 17 | [**PHP**](https://www.php.net/) | NAS 2 | `php/` |
+| 18 | [**Perl**](https://www.perl.org/) | NAS 2 | `perl/` |
+| 19 | [**Lua**](https://www.lua.org/) | NAS 2 | `lua/` |
+| 20 | [**Crystal**](https://crystal-lang.org/) | NAS 2 | `crystal/` |
+| 21 | [**Nim**](https://nim-lang.org/) | NAS 2 | `nim/` |
+| 22 | [**Elixir**](https://elixir-lang.org/) | NAS 2 | `elixir/` |
 
 `小思超级服务/小思超级多版本NAS 2/` 提供 20 种语言的同构实现——上表第 5～22 项，加上 Python 与 Go；仓库内 `SecureCRT汉化版/` 等第三方目录附带的 VBScript / Python 示例脚本不计入统计，版权归原作者所有。
 
@@ -556,16 +556,16 @@ Generation 5 架构（第五代GEN架构）已应用在 4.26.4.24 及后续版�
 <p align="center">Bring scattered desktop development and operations tools into one responsive desktop platform.</p>
 
 <p align="center">
-  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.14-315f90?style=flat&amp;labelColor=272436&amp;logo=python&amp;logoColor=white" alt="Python 3.14" /></a>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.14-315f90?style=flat&amp;labelColor=272436&amp;logo=python&amp;logoColor=white" alt="Python 3.14" /></a>
   <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-272436?style=flat&amp;labelColor=272436" alt="Windows / Linux / macOS" />
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-286447?style=flat&amp;labelColor=272436" alt="MIT License" /></a>
   <a href="#en-languages"><img src="https://img.shields.io/badge/Languages-22-6043a0?style=flat&amp;labelColor=272436" alt="22 languages" /></a>
   <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://img.shields.io/badge/Releases-Download-286447?style=flat&amp;labelColor=272436" alt="Releases" /></a><br />
-  <img src="https://img.shields.io/badge/Rust-29.13%25-70443a?style=flat&amp;labelColor=272436&amp;logo=rust&amp;logoColor=white" alt="Rust 29.13%" />
-  <img src="https://img.shields.io/badge/Python-21.78%25-315f90?style=flat&amp;labelColor=272436&amp;logo=python&amp;logoColor=white" alt="Python 21.78%" />
-  <img src="https://img.shields.io/badge/Go-6.09%25-176477?style=flat&amp;labelColor=272436&amp;logo=go&amp;logoColor=white" alt="Go 6.09%" />
-  <img src="https://img.shields.io/badge/JavaScript-4.25%25-6c551a?style=flat&amp;labelColor=272436&amp;logo=javascript&amp;logoColor=white" alt="JavaScript 4.25%" />
-  <img src="https://img.shields.io/badge/Perl-3.85%25-50477f?style=flat&amp;labelColor=272436&amp;logo=perl&amp;logoColor=white" alt="Perl 3.85%" />
+  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-29.13%25-70443a?style=flat&amp;labelColor=272436&amp;logo=rust&amp;logoColor=white" alt="Rust 29.13%" /></a>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-21.78%25-315f90?style=flat&amp;labelColor=272436&amp;logo=python&amp;logoColor=white" alt="Python 21.78%" /></a>
+  <a href="https://go.dev/"><img src="https://img.shields.io/badge/Go-6.09%25-176477?style=flat&amp;labelColor=272436&amp;logo=go&amp;logoColor=white" alt="Go 6.09%" /></a>
+  <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="https://img.shields.io/badge/JavaScript-4.25%25-6c551a?style=flat&amp;labelColor=272436&amp;logo=javascript&amp;logoColor=white" alt="JavaScript 4.25%" /></a>
+  <a href="https://www.perl.org/"><img src="https://img.shields.io/badge/Perl-3.85%25-50477f?style=flat&amp;labelColor=272436&amp;logo=perl&amp;logoColor=white" alt="Perl 3.85%" /></a>
 </p>
 
 <p align="center">
@@ -935,28 +935,28 @@ The primary languages are Python and Go, with Batch and Shell for project script
 
 | # | Language | Category | Usage |
 | :--: | :-- | :-- | :-- |
-| 1 | **Python** | Primary | Desktop platform, network / vision / service management, PXE, NAS; root `*.py`, `小思超级服务/小思超级PXE/` |
-| 2 | **Go** | Primary | Multi-version NAS server; `小思超级服务/小思超级多版本NAS 1/` |
-| 3 | **Batch** | Project scripts | Windows one-click install / start; `快速搭建/*.bat`, `小思超级服务/**/*.bat` |
-| 4 | **Shell** | Project scripts | Linux / macOS one-click install / start; `快速搭建/*.sh`, `小思超级服务/**/*.sh` |
-| 5 | **JavaScript (Node.js)** | NAS 2 | `nodejs/`, Express server |
-| 6 | **TypeScript** | NAS 2 | `typescript/` |
-| 7 | **Java** | NAS 2 | `java/`, Spring Boot |
-| 8 | **Kotlin** | NAS 2 | `kotlin/` |
-| 9 | **Scala** | NAS 2 | `scala/` |
-| 10 | **C#** | NAS 2 | `csharp/`, .NET |
-| 11 | **F#** | NAS 2 | `fsharp/`, .NET |
-| 12 | **C++** | NAS 2 | `cpp/`, native implementation |
-| 13 | **Rust** | NAS 2 · Platform rewrite | `rust/`; Rust platform in `Rust架构/` |
-| 14 | **Swift** | NAS 2 | `swift/` |
-| 15 | **Dart** | NAS 2 | `dart/` |
-| 16 | **Ruby** | NAS 2 | `ruby/`, Sinatra |
-| 17 | **PHP** | NAS 2 | `php/` |
-| 18 | **Perl** | NAS 2 | `perl/` |
-| 19 | **Lua** | NAS 2 | `lua/` |
-| 20 | **Crystal** | NAS 2 | `crystal/` |
-| 21 | **Nim** | NAS 2 | `nim/` |
-| 22 | **Elixir** | NAS 2 | `elixir/` |
+| 1 | [**Python**](https://www.python.org/) | Primary | Desktop platform, network / vision / service management, PXE, NAS; root `*.py`, `小思超级服务/小思超级PXE/` |
+| 2 | [**Go**](https://go.dev/) | Primary | Multi-version NAS server; `小思超级服务/小思超级多版本NAS 1/` |
+| 3 | [**Batch**](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands) | Project scripts | Windows one-click install / start; `快速搭建/*.bat`, `小思超级服务/**/*.bat` |
+| 4 | [**Shell**](https://www.gnu.org/software/bash/) | Project scripts | Linux / macOS one-click install / start; `快速搭建/*.sh`, `小思超级服务/**/*.sh` |
+| 5 | [**JavaScript**](https://developer.mozilla.org/en-US/docs/Web/JavaScript) ([Node.js](https://nodejs.org/)) | NAS 2 | `nodejs/`, Express server |
+| 6 | [**TypeScript**](https://www.typescriptlang.org/) | NAS 2 | `typescript/` |
+| 7 | [**Java**](https://dev.java/) | NAS 2 | `java/`, Spring Boot |
+| 8 | [**Kotlin**](https://kotlinlang.org/) | NAS 2 | `kotlin/` |
+| 9 | [**Scala**](https://www.scala-lang.org/) | NAS 2 | `scala/` |
+| 10 | [**C#**](https://learn.microsoft.com/en-us/dotnet/csharp/) | NAS 2 | `csharp/`, .NET |
+| 11 | [**F#**](https://dotnet.microsoft.com/en-us/languages/fsharp) | NAS 2 | `fsharp/`, .NET |
+| 12 | [**C++**](https://isocpp.org/) | NAS 2 | `cpp/`, native implementation |
+| 13 | [**Rust**](https://www.rust-lang.org/) | NAS 2 · Platform rewrite | `rust/`; Rust platform in `Rust架构/` |
+| 14 | [**Swift**](https://www.swift.org/) | NAS 2 | `swift/` |
+| 15 | [**Dart**](https://dart.dev/) | NAS 2 | `dart/` |
+| 16 | [**Ruby**](https://www.ruby-lang.org/en/) | NAS 2 | `ruby/`, Sinatra |
+| 17 | [**PHP**](https://www.php.net/) | NAS 2 | `php/` |
+| 18 | [**Perl**](https://www.perl.org/) | NAS 2 | `perl/` |
+| 19 | [**Lua**](https://www.lua.org/) | NAS 2 | `lua/` |
+| 20 | [**Crystal**](https://crystal-lang.org/) | NAS 2 | `crystal/` |
+| 21 | [**Nim**](https://nim-lang.org/) | NAS 2 | `nim/` |
+| 22 | [**Elixir**](https://elixir-lang.org/) | NAS 2 | `elixir/` |
 
 `小思超级服务/小思超级多版本NAS 2/` provides isomorphic implementations in 20 languages — items 5–22 in the table, plus Python and Go; VBScript / Python sample scripts bundled in third-party directories such as `SecureCRT汉化版/` are not counted and remain under their original copyright.
 
