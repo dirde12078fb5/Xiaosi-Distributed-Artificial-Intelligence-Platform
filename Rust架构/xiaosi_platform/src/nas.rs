@@ -88,16 +88,21 @@ pub fn accounts_path() -> PathBuf {
 pub fn load_accounts() -> Vec<NasAccount> {
     if let Ok(text) = std::fs::read_to_string(accounts_path()) {
         if let Ok(accounts) = serde_json::from_str::<Vec<NasAccount>>(&text) {
-            if !accounts.is_empty() {
-                return accounts;
+            // Remove the legacy built-in credential if it was persisted by an
+            // earlier version. An empty account list is safe: HTTP and FTP
+            // authentication reject every login until the user adds an account.
+            let mut accounts = accounts;
+            let original_len = accounts.len();
+            accounts.retain(|account| {
+                !(account.username == "admin" && account.password == "admin")
+            });
+            if accounts.len() != original_len {
+                save_accounts(&accounts);
             }
+            return accounts;
         }
     }
-    vec![NasAccount {
-        username: "admin".to_owned(),
-        password: "admin".to_owned(),
-        permission: "rw".to_owned(),
-    }]
+    Vec::new()
 }
 
 pub fn save_accounts(accounts: &[NasAccount]) {

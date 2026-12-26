@@ -178,7 +178,7 @@ impl XiaosiApp {
             ui.add_space(2.0);
             ui.label(
                 egui::RichText::new(
-                    "默认账号 admin / admin；HTTPS 首次启动自动生成 10 年自签名证书；FTP 使用被动模式，按账号权限控制读写删。",
+                    "首次使用请先添加 NAS 账号；账号为空时所有登录都会被拒绝。HTTPS 首次启动自动生成 10 年自签名证书；FTP 使用被动模式并按账号权限控制读写删。",
                 )
                 .size(10.0)
                 .color(theme.secondary),
