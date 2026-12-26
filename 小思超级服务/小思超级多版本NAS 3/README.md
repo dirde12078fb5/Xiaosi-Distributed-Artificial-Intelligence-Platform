@@ -1,18 +1,8 @@
-# 小思超级多版本NAS 3（第三代NAS）
+# 小思超级多版本 NAS · 第三代
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Version-3.0-brightgreen.svg" alt="Version">
-  <img src="https://img.shields.io/badge/Generation-3rd-orange.svg" alt="Generation">
-  <img src="https://img.shields.io/badge/Python-3.8+-blue.svg" alt="Python">
-  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20Mac-lightgrey.svg" alt="Platform">
-  <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License">
-</p>
+第三代 NAS 子项目面向独立文件服务场景。本文介绍其与第二代的设计差异，以及运行和配置时需要了解的内容。
 
-小思超级多版本NAS服务的**第三代**，代号 **NAS 3**。
-
-面向外网通服场景的文件服务中枢：把 HTTP、HTTPS、FTP 三类文件服务、多账号四档权限、自签名证书、登录用户与来源 IP 访问记录、外网组网（P2P）统一收进一个可独立运行的服务端。
-
----
+各项能力和依赖请结合对应实现确认。第二代的语言版本与入口见[第二代文档](<../小思超级多版本NAS 2/README.md>)。
 
 ## 🚀 第三代升级点（对比第二代）
 

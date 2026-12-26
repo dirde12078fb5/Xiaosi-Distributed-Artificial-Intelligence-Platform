@@ -1,12 +1,6 @@
-# 小思NAS服务 - Swift版本
+# 小思 NAS · Swift 实现
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Swift-5.7-orange.svg" alt="Swift">
-  <img src="https://img.shields.io/badge/Platform-macOS%20%7C%20Linux-lightgrey.svg" alt="Platform">
-  <img src="https://img.shields.io/badge/Port-8089-blue.svg" alt="Port">
-</p>
-
-基于SwiftNIO构建的高性能NAS服务实现。
+本目录是第二代 NAS 的 Swift 实现，基于 SwiftNIO。下文介绍系统要求和构建步骤。
 
 ## 🚀 快速开始
 

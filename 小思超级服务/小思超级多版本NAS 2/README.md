@@ -1,22 +1,8 @@
-# 小思超级多版本NAS服务 - 第二代
+# 小思超级多版本 NAS · 第二代
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Version-2.0-brightgreen.svg" alt="Version">
-  <img src="https://img.shields.io/badge/Languages-20-orange.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20Mac-lightgrey.svg" alt="Platform">
-  <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License">
-</p>
+第二代 NAS 子项目按编程语言组织多个独立实现。文档汇总语言版本、运行方式、功能与配置，便于选择实现和对照阅读。
 
-一款功能强大的跨平台NAS管理服务，支持**20种编程语言**实现，提供局域网文件推送、存储管理、用户管理、SMB共享等核心功能。
-
-**第二代全新升级：**
-- 🚀 支持20种编程语言实现（第一代仅3种）
-- 🌍 支持28种界面语言
-- 🔧 统一API接口，跨语言兼容
-- 📦 每个版本独立可运行
-- 🎯 配置文件互通，数据共享
-
----
+各实现的依赖和启动步骤可能不同，请先查看所选语言目录的说明。
 
 ## 📋 目录
 

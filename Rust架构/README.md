@@ -1,40 +1,17 @@
-<a id="top" name="top"></a>
+# 小思平台 · Rust 桌面应用
 
-<div align="center">
-
-  <p>
-    <a href="#what">简介</a> ·
-    <a href="#features">功能</a> ·
-    <a href="#architecture">架构</a> ·
-    <a href="#quickstart">快速开始</a> ·
-    <a href="#layout">目录</a> ·
-    <a href="#status">进度</a>
-  </p>
-
-  <h1>小思分布式人工智能™ 多功能平台 · Rust 版</h1>
-
-  <p>把硬件检测、性能监控、网络服务、NAS、Agent 与运维工具收进同一个原生窗口。</p>
-
-  <p>
-    <img src="https://img.shields.io/badge/Rust-2021-dea584?style=flat&logo=rust&logoColor=white" alt="Rust 2021" />
-    <img src="https://img.shields.io/badge/eframe%20%2F%20egui-0.29-8b5cf6?style=flat" alt="eframe / egui 0.29" />
-    <img src="https://img.shields.io/badge/平台-Windows%2010%20%2F%2011-0078D6?style=flat&logo=windows&logoColor=white" alt="Windows 10 / 11" />
-    <a href="../LICENSE"><img src="https://img.shields.io/badge/License-MIT-3da639?style=flat" alt="MIT License" /></a>
-  </p>
-
-</div>
+本目录保存基于 `eframe` 和 `egui` 的 Rust 桌面应用源码。项目位于 `xiaosi_platform/`，使用 Cargo 管理依赖和构建。
 
 <a id="what" name="what"></a>
 
-## 这是什么
+## 阅读方式
 
-`Rust架构/xiaosi_platform` 是「小思分布式人工智能™ 多功能平台 12 Ultra X3D RTX Spark」的 Rust 重写版。界面用 `eframe` / `egui` 以即时模式绘制，硬件采集、进程枚举、网络服务与文件操作全部由 Rust 原生代码完成，不再依赖 Python 解释器与 pip 依赖包。
+- 查看下方功能列表，了解应用页面和各自职责。
+- 查看技术架构与目录结构，定位界面、配置和数据采集代码。
+- 查看快速开始，准备 Rust 工具链并了解构建与测试步骤。
+- 查看移植进度，确认与其他版本的差异。
 
-程序是一个约 1360 × 868 的桌面窗口：左侧是 19 个功能页的导航，右侧是当前页面，顶部常驻一条实时指标带。所有页面共用同一份每秒采样数据，硬件检测、端口扫描、文件复制、备份打包等耗时操作都在后台线程执行，主窗口保持响应。
-
-Python 版仍在仓库根目录维护，两版共用同一套界面风格与数据口径：CPU、内存、磁盘、网络读数与 Windows 任务管理器同源，GPU 读数直接查询 `nvidia-smi`。Rust 版优先完成「常用且高频」的模块，尚未移植的部分在「关于」页标注为移植中或规划中。
-
-**给谁用。** 希望双击即可运行、不想为工具链装一整套 Python 环境的开发者与运维人员；也适合想阅读一个完整 `egui` 桌面应用实现的人。
+具体支持情况以源码和实际构建结果为准。
 
 <a id="features" name="features"></a>
 

@@ -1,21 +1,6 @@
-# 小思超级多版本NAS服务
+# 小思超级多版本 NAS · 第一代
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.7+-blue.svg" alt="Python">
-  <img src="https://img.shields.io/badge/Node.js-22+-green.svg" alt="Node.js">
-  <img src="https://img.shields.io/badge/Go-1.21+-00ADD8.svg" alt="Go">
-  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20Mac-lightgrey.svg" alt="Platform">
-  <img src="https://img.shields.io/badge/Languages-28-orange.svg" alt="Languages">
-</p>
-
-一款功能强大的跨平台NAS管理服务，支持多语言界面和局域网文件推送。
-
-**提供多种编程语言版本，任选其一即可使用：**
-- 🐍 **Python版本** - 零依赖，开箱即用
-- 🟢 **Node.js版本** - Express框架，适合前端开发者
-- 🐹 **Go版本** - 高性能编译版
-
----
+第一代 NAS 子项目提供 Python、Node.js 和 Go 实现。各实现使用不同的运行环境，选择一种语言后，可根据下方说明查找入口和依赖。
 
 ## 快速开始
 
