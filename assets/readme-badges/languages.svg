@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="139" height="30" viewBox="0 0 139 30" role="img" aria-label="Languages 22">
+  <title>Languages 22</title>
+  <rect width="139" height="30" rx="15" fill="#272436"/>
+  <path d="M99 0H124A15 15 0 0 1 139 15A15 15 0 0 1 124 30H99Z" fill="#6043a0"/>
+  <path d="M15 .5H124" stroke="#ffffff" stroke-opacity=".12"/>
+  <rect x=".5" y=".5" width="138" height="29" rx="14.5" fill="none" stroke="#74648e" stroke-opacity=".75"/>
+  <g transform="translate(9 7)"><path d="m6 3-4 5 4 5m4-10 4 5-4 5" fill="none" stroke="#c6b6ff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g>
+  <g font-family="Segoe UI, Noto Sans, Arial, sans-serif" font-size="13" font-weight="600">
+    <text x="29" y="19.5" fill="#f3efff">Languages</text>
+    <text x="119.0" y="19.5" text-anchor="middle" fill="#ffffff">22</text>
+  </g>
+</svg>

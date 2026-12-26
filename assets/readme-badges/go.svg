@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="103" height="30" viewBox="0 0 103 30" role="img" aria-label="Go 6.09%">
+  <title>Go 6.09%</title>
+  <rect width="103" height="30" rx="15" fill="#272436"/>
+  <path d="M49 0H88A15 15 0 0 1 103 15A15 15 0 0 1 88 30H49Z" fill="#176477"/>
+  <path d="M15 .5H88" stroke="#ffffff" stroke-opacity=".12"/>
+  <rect x=".5" y=".5" width="102" height="29" rx="14.5" fill="none" stroke="#74648e" stroke-opacity=".75"/>
+  <rect x="11" y="11" width="8" height="8" rx="2.5" fill="#49c4dd"/>
+  <g font-family="Segoe UI, Noto Sans, Arial, sans-serif" font-size="13" font-weight="600">
+    <text x="25" y="19.5" fill="#f3efff">Go</text>
+    <text x="76.0" y="19.5" text-anchor="middle" fill="#ffffff">6.09%</text>
+  </g>
+</svg>

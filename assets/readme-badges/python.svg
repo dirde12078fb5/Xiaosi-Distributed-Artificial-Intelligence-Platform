@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="125" height="30" viewBox="0 0 125 30" role="img" aria-label="Python 3.14">
+  <title>Python 3.14</title>
+  <rect width="125" height="30" rx="15" fill="#272436"/>
+  <path d="M79 0H110A15 15 0 0 1 125 15A15 15 0 0 1 110 30H79Z" fill="#315f90"/>
+  <path d="M15 .5H110" stroke="#ffffff" stroke-opacity=".12"/>
+  <rect x=".5" y=".5" width="124" height="29" rx="14.5" fill="none" stroke="#74648e" stroke-opacity=".75"/>
+  <g transform="translate(9 7)"><path d="M3 7V5a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v2H8a3 3 0 0 0-3 3V7z" fill="#83baff"/><path d="M13 9v2a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V9h5a3 3 0 0 0 3-3v3z" fill="#ffd667"/><circle cx="6" cy="4.5" r=".9" fill="#263047"/><circle cx="10" cy="11.5" r=".9" fill="#263047"/></g>
+  <g font-family="Segoe UI, Noto Sans, Arial, sans-serif" font-size="13" font-weight="600">
+    <text x="29" y="19.5" fill="#f3efff">Python</text>
+    <text x="102.0" y="19.5" text-anchor="middle" fill="#ffffff">3.14</text>
+  </g>
+</svg>

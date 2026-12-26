@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="126" height="30" viewBox="0 0 126 30" role="img" aria-label="Rust 29.13%">
+  <title>Rust 29.13%</title>
+  <rect width="126" height="30" rx="15" fill="#272436"/>
+  <path d="M65 0H111A15 15 0 0 1 126 15A15 15 0 0 1 111 30H65Z" fill="#70443a"/>
+  <path d="M15 .5H111" stroke="#ffffff" stroke-opacity=".12"/>
+  <rect x=".5" y=".5" width="125" height="29" rx="14.5" fill="none" stroke="#74648e" stroke-opacity=".75"/>
+  <rect x="11" y="11" width="8" height="8" rx="2.5" fill="#e79777"/>
+  <g font-family="Segoe UI, Noto Sans, Arial, sans-serif" font-size="13" font-weight="600">
+    <text x="25" y="19.5" fill="#f3efff">Rust</text>
+    <text x="95.5" y="19.5" text-anchor="middle" fill="#ffffff">29.13%</text>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="159" height="30" viewBox="0 0 159 30" role="img" aria-label="JavaScript 4.25%">
+  <title>JavaScript 4.25%</title>
+  <rect width="159" height="30" rx="15" fill="#272436"/>
+  <path d="M105 0H144A15 15 0 0 1 159 15A15 15 0 0 1 144 30H105Z" fill="#6c551a"/>
+  <path d="M15 .5H144" stroke="#ffffff" stroke-opacity=".12"/>
+  <rect x=".5" y=".5" width="158" height="29" rx="14.5" fill="none" stroke="#74648e" stroke-opacity=".75"/>
+  <rect x="11" y="11" width="8" height="8" rx="2.5" fill="#f0d35d"/>
+  <g font-family="Segoe UI, Noto Sans, Arial, sans-serif" font-size="13" font-weight="600">
+    <text x="25" y="19.5" fill="#f3efff">JavaScript</text>
+    <text x="132.0" y="19.5" text-anchor="middle" fill="#ffffff">4.25%</text>
+  </g>
+</svg>
