@@ -29,13 +29,13 @@
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-2E7D32?style=flat&amp;labelColor=555B67" alt="MIT License" /></a>&thinsp;
   <a href="#languages"><img src="https://img.shields.io/badge/Languages-22-6F42C1?style=flat&amp;labelColor=555B67" alt="22 种语言" /></a>&thinsp;
   <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://img.shields.io/badge/发行版-Releases-0F766E?style=flat&amp;labelColor=555B67" alt="发行版" /></a><br />
-  <a href="#linux-rpm">Linux · RPM</a>&thinsp;
+  <a href="#linux-rpm"><img src="https://img.shields.io/badge/Linux-RPM-222222?style=flat&amp;labelColor=555B67&amp;logo=linux&amp;logoColor=FCC624" alt="Linux RPM" /></a>&thinsp;
   <a href="https://fedoraproject.org/"><img src="https://img.shields.io/badge/Fedora-294172?style=flat&amp;logo=fedora&amp;logoColor=51A2DA" alt="Fedora" /></a>&thinsp;
   <a href="https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux"><img src="https://img.shields.io/badge/RHEL-CC0000?style=flat&amp;logo=redhat&amp;logoColor=white" alt="RHEL" /></a>&thinsp;
   <a href="https://rockylinux.org/"><img src="https://img.shields.io/badge/Rocky%20Linux-2F6F59?style=flat&amp;logo=rockylinux&amp;logoColor=10B981" alt="Rocky Linux" /></a>&thinsp;
   <a href="https://almalinux.org/"><img src="https://img.shields.io/badge/AlmaLinux-0F4266?style=flat&amp;logo=almalinux&amp;logoColor=FC7D37" alt="AlmaLinux" /></a>&thinsp;
   <a href="https://www.opensuse.org/"><img src="https://img.shields.io/badge/openSUSE-2D6A32?style=flat&amp;logo=opensuse&amp;logoColor=73BA25" alt="openSUSE" /></a><br />
-  <a href="#setup">Linux · 源码</a>&thinsp;
+  <a href="#setup"><img src="https://img.shields.io/badge/Linux-%E6%BA%90%E7%A0%81-222222?style=flat&amp;labelColor=555B67&amp;logo=linux&amp;logoColor=FCC624" alt="Linux 源码" /></a>&thinsp;
   <a href="https://ubuntu.com/"><img src="https://img.shields.io/badge/Ubuntu-C34116?style=flat&amp;logo=ubuntu&amp;logoColor=white" alt="Ubuntu" /></a>&thinsp;
   <a href="https://www.debian.org/"><img src="https://img.shields.io/badge/Debian-A80030?style=flat&amp;logo=debian&amp;logoColor=white" alt="Debian" /></a>&thinsp;
   <a href="https://www.centos.org/"><img src="https://img.shields.io/badge/CentOS-262577?style=flat&amp;logo=centos&amp;logoColor=white" alt="CentOS" /></a><br />
@@ -577,13 +577,13 @@ Generation 5 架构（第五代GEN架构）已应用在 4.26.4.24 及后续版�
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-2E7D32?style=flat&amp;labelColor=555B67" alt="MIT License" /></a>&thinsp;
   <a href="#en-languages"><img src="https://img.shields.io/badge/Languages-22-6F42C1?style=flat&amp;labelColor=555B67" alt="22 languages" /></a>&thinsp;
   <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://img.shields.io/badge/Releases-Download-0F766E?style=flat&amp;labelColor=555B67" alt="Releases" /></a><br />
-  <a href="#en-linux-rpm">Linux · RPM</a>&thinsp;
+  <a href="#en-linux-rpm"><img src="https://img.shields.io/badge/Linux-RPM-222222?style=flat&amp;labelColor=555B67&amp;logo=linux&amp;logoColor=FCC624" alt="Linux RPM" /></a>&thinsp;
   <a href="https://fedoraproject.org/"><img src="https://img.shields.io/badge/Fedora-294172?style=flat&amp;logo=fedora&amp;logoColor=51A2DA" alt="Fedora" /></a>&thinsp;
   <a href="https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux"><img src="https://img.shields.io/badge/RHEL-CC0000?style=flat&amp;logo=redhat&amp;logoColor=white" alt="RHEL" /></a>&thinsp;
   <a href="https://rockylinux.org/"><img src="https://img.shields.io/badge/Rocky%20Linux-2F6F59?style=flat&amp;logo=rockylinux&amp;logoColor=10B981" alt="Rocky Linux" /></a>&thinsp;
   <a href="https://almalinux.org/"><img src="https://img.shields.io/badge/AlmaLinux-0F4266?style=flat&amp;logo=almalinux&amp;logoColor=FC7D37" alt="AlmaLinux" /></a>&thinsp;
   <a href="https://www.opensuse.org/"><img src="https://img.shields.io/badge/openSUSE-2D6A32?style=flat&amp;logo=opensuse&amp;logoColor=73BA25" alt="openSUSE" /></a><br />
-  <a href="#en-setup">Linux · Source</a>&thinsp;
+  <a href="#en-setup"><img src="https://img.shields.io/badge/Linux-Source-222222?style=flat&amp;labelColor=555B67&amp;logo=linux&amp;logoColor=FCC624" alt="Linux source" /></a>&thinsp;
   <a href="https://ubuntu.com/"><img src="https://img.shields.io/badge/Ubuntu-C34116?style=flat&amp;logo=ubuntu&amp;logoColor=white" alt="Ubuntu" /></a>&thinsp;
   <a href="https://www.debian.org/"><img src="https://img.shields.io/badge/Debian-A80030?style=flat&amp;logo=debian&amp;logoColor=white" alt="Debian" /></a>&thinsp;
   <a href="https://www.centos.org/"><img src="https://img.shields.io/badge/CentOS-262577?style=flat&amp;logo=centos&amp;logoColor=white" alt="CentOS" /></a><br />
