@@ -5,9 +5,9 @@
 </p>
 
 <h1 align="center">
-  <video autoplay loop muted playsinline preload="metadata" poster="assets/xs-brand-cover.png" width="100%" aria-label="小思分布式人工智能平台品牌封面：XS 标志、一站式桌面 AI 工具箱与本地服务集合">
+  <video autoplay loop muted playsinline preload="metadata" poster="assets/xs-brand-cover.png" width="100%" aria-label="黑色背景上居中的红橙渐变 XS 标志，轻柔缩放循环">
     <source src="assets/xs-boot-banner.mp4" type="video/mp4" />
-    <a href="assets/xs-boot-banner.gif"><img src="assets/xs-boot-banner.gif" width="100%" alt="小思分布式人工智能平台品牌封面：XS 标志、一站式桌面 AI 工具箱与本地服务集合" /></a>
+    <a href="assets/xs-boot-banner.gif"><img src="assets/xs-boot-banner.gif" width="100%" alt="黑色背景上的红橙渐变 XS 标志，循环轻柔缩放" /></a>
   </video>
 </h1>
 

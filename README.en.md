@@ -5,9 +5,9 @@
 </p>
 
 <h1 align="center">
-  <video autoplay loop muted playsinline preload="metadata" poster="assets/xs-brand-cover.png" width="100%" aria-label="Looping brand video for the Xiao Si Distributed AI Platform">
+  <video autoplay loop muted playsinline preload="metadata" poster="assets/xs-brand-cover.png" width="100%" aria-label="Centered red-orange XS logo on black, gently pulsing in a seamless loop">
     <source src="assets/xs-boot-banner.mp4" type="video/mp4" />
-    <a href="assets/xs-boot-banner.gif"><img src="assets/xs-boot-banner.gif" width="100%" alt="Animated brand cover for Xiao Si Distributed AI Platform; looping GIF fallback" /></a>
+    <a href="assets/xs-boot-banner.gif"><img src="assets/xs-boot-banner.gif" width="100%" alt="Red-orange XS logo on black, gently pulsing in a seamless loop" /></a>
   </video>
 </h1>
 
