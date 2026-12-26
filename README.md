@@ -55,9 +55,8 @@
   <a href="#contact">社区</a>
 </p>
 
-<p align="center">
-  <a href="assets/screenshots/core.gif"><img src="assets/screenshots/core.gif" width="100%" alt="小思分布式人工智能多功能平台 12 Ultra X3D RTX Spark 核心功能界面" /></a>
-</p>
+[![小思分布式人工智能多功能平台 12 Ultra X3D RTX Spark 核心功能界面](./assets/screenshots/core.gif)](./assets/screenshots/core.gif)
+
 <p align="center">小思分布式人工智能多功能平台 12 Ultra X3D RTX Spark（第十二代），首发搭载使用 Rust 与 Python 最新一代技术打造的 Generation 5 架构（第五代GEN架构）。</p>
 
 小思分布式人工智能平台是一个用 Python `tkinter` 构建的桌面平台。桌面工具箱、多线程下载器、硬件检测、系统监控，以及网络、视觉、服务与大模型管理，共用同一个窗口；检测与下载在后台线程执行，界面不会因为扫描硬件而卡住。
@@ -609,9 +608,8 @@ Generation 5 架构（第五代GEN架构）已应用在 4.26.4.24 及后续版�
   <a href="#en-contact">Community</a>
 </p>
 
-<p align="center">
-  <a href="assets/screenshots/core.gif"><img src="assets/screenshots/core.gif" width="100%" alt="Xiao Si Distributed AI Multi-function Platform 12 Ultra X3D RTX Spark core UI" /></a>
-</p>
+[![Xiao Si Distributed AI Multi-function Platform 12 Ultra X3D RTX Spark core UI](./assets/screenshots/core.gif)](./assets/screenshots/core.gif)
+
 <p align="center">Xiao Si Distributed Artificial Intelligence Multi-function Platform 12 Ultra X3D RTX Spark (12th generation), the first release powered by the Generation 5 architecture built with the latest Rust and Python technologies.</p>
 
 Xiao Si Distributed Artificial Intelligence Platform is a desktop platform built with Python `tkinter`. The desktop toolbox, multi-threaded downloader, hardware detection, system monitoring, and network, vision, service and LLM management all share one window; detection and downloads run in background threads, so the UI never freezes while scanning hardware.
