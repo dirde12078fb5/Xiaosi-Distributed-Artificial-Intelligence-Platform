@@ -519,7 +519,7 @@ Welcome to join and bring more open-source software in:
 
 ### GitLab Community Card
 
-[![Xiao Si GitLab community card](assets/gitlab-artisan-showcase.png)](assets/gitlab-artisan-card.png)
+[![Xiao Si GitLab community card](assets/gitlab-artisan-showcase.png)](https://gitlab.com/xiaosi_distributed_artificial_intelligence_platform/xiaosi-distributed-artificial-intelligence-platform)
 
 <p align="center">
   <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform"><img src="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/starcharts.svg?variant=light" width="760" alt="Star trend" /></a>
