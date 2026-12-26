@@ -30,6 +30,14 @@
   <a href="#languages"><img src="https://img.shields.io/badge/Languages-22-6043a0?style=flat&amp;labelColor=272436" alt="22 种语言" /></a>
 </p>
 
+<p align="center">
+  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-29.09%25-70443a?style=flat&amp;labelColor=272436&amp;logo=rust&amp;logoColor=white" alt="Rust 29.09%" /></a>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-21.93%25-315f90?style=flat&amp;labelColor=272436&amp;logo=python&amp;logoColor=white" alt="Python 21.93%" /></a>
+  <a href="https://go.dev/"><img src="https://img.shields.io/badge/Go-6.07%25-176477?style=flat&amp;labelColor=272436&amp;logo=go&amp;logoColor=white" alt="Go 6.07%" /></a>
+  <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="https://img.shields.io/badge/JavaScript-4.24%25-6c551a?style=flat&amp;labelColor=272436&amp;logo=javascript&amp;logoColor=white" alt="JavaScript 4.24%" /></a>
+  <a href="https://www.perl.org/"><img src="https://img.shields.io/badge/Perl-3.84%25-50477f?style=flat&amp;labelColor=272436&amp;logo=perl&amp;logoColor=white" alt="Perl 3.84%" /></a>
+</p>
+
 <p align="center">把开发、运维与 AI 工具收进一个不卡顿的桌面平台。</p>
 
 小思分布式人工智能平台是一个用 Python `tkinter` 构建的桌面平台。桌面工具箱、多线程下载器、硬件检测、系统监控，以及网络、视觉、服务与大模型管理，共用同一个窗口；检测与下载在后台线程执行，界面不会因为扫描硬件而卡住。
@@ -560,6 +568,14 @@ Generation 5 架构（第五代GEN架构）已应用在 4.26.4.24 及后续版�
   <img src="https://img.shields.io/badge/macOS-555B67?style=flat" alt="macOS" />
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-286447?style=flat&amp;labelColor=272436" alt="MIT License" /></a>
   <a href="#en-languages"><img src="https://img.shields.io/badge/Languages-22-6043a0?style=flat&amp;labelColor=272436" alt="22 languages" /></a>
+</p>
+
+<p align="center">
+  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-29.09%25-70443a?style=flat&amp;labelColor=272436&amp;logo=rust&amp;logoColor=white" alt="Rust 29.09%" /></a>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-21.93%25-315f90?style=flat&amp;labelColor=272436&amp;logo=python&amp;logoColor=white" alt="Python 21.93%" /></a>
+  <a href="https://go.dev/"><img src="https://img.shields.io/badge/Go-6.07%25-176477?style=flat&amp;labelColor=272436&amp;logo=go&amp;logoColor=white" alt="Go 6.07%" /></a>
+  <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="https://img.shields.io/badge/JavaScript-4.24%25-6c551a?style=flat&amp;labelColor=272436&amp;logo=javascript&amp;logoColor=white" alt="JavaScript 4.24%" /></a>
+  <a href="https://www.perl.org/"><img src="https://img.shields.io/badge/Perl-3.84%25-50477f?style=flat&amp;labelColor=272436&amp;logo=perl&amp;logoColor=white" alt="Perl 3.84%" /></a>
 </p>
 
 <p align="center">Bring desktop development, operations, and AI tools into one responsive platform.</p>
