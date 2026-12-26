@@ -1,10 +1,27 @@
-# 小思分布式人工智能平台
+<p align="center">
+  <a href="assets/xs-header-loop.mp4"><img src="assets/xs-header-loop.gif" width="800" alt="小思平台水晶卡循环展示"></a>
+</p>
 
-<p align="right"><b>简体中文</b> | <a href="README.en.md">English</a></p>
+<p align="center">
+  <b>简体中文</b> |
+  <a href="README.en.md">English</a> |
+  <a href="#project-guides">项目文档</a> |
+  <a href="GEN架构/README.md">架构说明</a> |
+  <a href="https://gitlab.com/xiaosi_distributed_artificial_intelligence_platform/xiaosi-distributed-artificial-intelligence-platform/-/issues">反馈</a>
+</p>
 
-<p align="center"><img src="assets/xs-brand-card.png" width="720" alt="小思平台品牌图"></p>
+<h1 align="center">小思分布式人工智能平台</h1>
 
-小思分布式人工智能平台是一个桌面工具与独立项目的集合。仓库包含 Python 视觉工具、Rust 桌面应用源码、Generation 5 架构演示底座，以及文件服务和网络装机子项目。各部分有不同的入口和依赖，使用前请先选择需要的模块。
+<p align="center">桌面工具、视觉处理与本地模型工作台，配合独立的架构演示与服务项目。</p>
+
+<p align="center">
+  <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><strong>下载发行版</strong></a> ·
+  <a href="#quick-start"><strong>快速开始</strong></a>
+</p>
+
+## 项目简介
+
+本仓库包含 Python 视觉工具、Rust 桌面应用源码、Generation 5 架构演示底座，以及文件服务和网络装机子项目。各部分有不同的入口和依赖，使用前请先选择需要的模块。
 
 ## 主要内容
 
@@ -23,6 +40,8 @@
 | 阅读桌面应用源码 | [Rust 架构](Rust架构/README.md) | 基于 `eframe` / `egui` 的桌面应用。 |
 | 体验架构演示 | [GEN 架构](GEN架构/README.md) | 包含可运行的演示底座，用于展示页面、运行时和采样适配器的组合。 |
 | 查找独立服务 | [小思超级服务](小思超级服务/) | 各子项目有各自的说明和运行环境。 |
+
+<a id="quick-start"></a>
 
 ## 快速开始
 
@@ -67,6 +86,8 @@ Rust 项目位于 `Rust架构/xiaosi_platform`，使用 Cargo 管理依赖。环
 ├── 实践实验/               学习资料与实验文档
 └── 小思分布式视觉管理模块.py  Python 视觉工具入口
 ```
+
+<a id="project-guides"></a>
 
 ## 子项目文档
 
