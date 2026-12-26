@@ -5,9 +5,9 @@
 </p>
 
 <h1 align="center">
-  <video autoplay loop muted playsinline preload="metadata" poster="assets/xs-brand-cover.png" width="100%" aria-label="Centered red-orange XS logo on black, gently pulsing in a seamless loop">
+  <video autoplay loop muted playsinline preload="metadata" poster="assets/xs-brand-card.png" width="100%" aria-label="Centered red-orange XS logo inside a dark rounded card with a fine warm border and soft shadow">
     <source src="assets/xs-boot-banner.mp4" type="video/mp4" />
-    <a href="assets/xs-boot-banner.gif"><img src="assets/xs-boot-banner.gif" width="100%" alt="Red-orange XS logo on black, gently pulsing in a seamless loop" /></a>
+    <a href="assets/xs-boot-banner.gif"><img src="assets/xs-boot-banner.gif" width="100%" alt="Red-orange XS logo inside a rounded card with a soft shadow" /></a>
   </video>
 </h1>
 
