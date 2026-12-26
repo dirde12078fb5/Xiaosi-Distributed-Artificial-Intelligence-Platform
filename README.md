@@ -12,12 +12,18 @@
 
 <p align="center">把散落在桌面各处的开发与运维工具，收进一个不卡顿的桌面平台。</p>
 
-<div align="center">
-
-[![Python 3.14](assets/readme-badges/python.svg)](https://www.python.org/downloads/) ![Windows / Linux / macOS](assets/readme-badges/platform.svg) [![MIT License](assets/readme-badges/license.svg)](./LICENSE) [![22 种语言](assets/readme-badges/languages.svg)](#languages) [![发行版](assets/readme-badges/release-zh.svg)](https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases)<br />
-![Rust 29.13%](assets/readme-badges/rust.svg) ![Python 21.78%](assets/readme-badges/python-share.svg) ![Go 6.09%](assets/readme-badges/go.svg) ![JavaScript 4.25%](assets/readme-badges/javascript.svg) ![Perl 3.85%](assets/readme-badges/perl.svg)
-
-</div>
+<p align="center">
+  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.14-315f90?style=flat&amp;labelColor=272436&amp;logo=python&amp;logoColor=white" alt="Python 3.14" /></a>
+  <img src="https://img.shields.io/badge/平台-Windows%20%7C%20Linux%20%7C%20macOS-272436?style=flat&amp;labelColor=272436" alt="Windows / Linux / macOS" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-286447?style=flat&amp;labelColor=272436" alt="MIT License" /></a>
+  <a href="#languages"><img src="https://img.shields.io/badge/Languages-22-6043a0?style=flat&amp;labelColor=272436" alt="22 种语言" /></a>
+  <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://img.shields.io/badge/发行版-Releases-286447?style=flat&amp;labelColor=272436" alt="发行版" /></a><br />
+  <img src="https://img.shields.io/badge/Rust-29.13%25-70443a?style=flat&amp;labelColor=272436&amp;logo=rust&amp;logoColor=white" alt="Rust 29.13%" />
+  <img src="https://img.shields.io/badge/Python-21.78%25-315f90?style=flat&amp;labelColor=272436&amp;logo=python&amp;logoColor=white" alt="Python 21.78%" />
+  <img src="https://img.shields.io/badge/Go-6.09%25-176477?style=flat&amp;labelColor=272436&amp;logo=go&amp;logoColor=white" alt="Go 6.09%" />
+  <img src="https://img.shields.io/badge/JavaScript-4.25%25-6c551a?style=flat&amp;labelColor=272436&amp;logo=javascript&amp;logoColor=white" alt="JavaScript 4.25%" />
+  <img src="https://img.shields.io/badge/Perl-3.85%25-50477f?style=flat&amp;labelColor=272436&amp;logo=perl&amp;logoColor=white" alt="Perl 3.85%" />
+</p>
 
 <p align="center">
   <a href="https://www.bilibili.com/video/BV1zV27B8EMH">哔哩哔哩演示</a> ·
@@ -549,12 +555,18 @@ Generation 5 架构（第五代GEN架构）已应用在 4.26.4.24 及后续版�
 
 <p align="center">Bring scattered desktop development and operations tools into one responsive desktop platform.</p>
 
-<div align="center">
-
-[![Python 3.14](assets/readme-badges/python.svg)](https://www.python.org/downloads/) ![Windows / Linux / macOS](assets/readme-badges/platform.svg) [![MIT License](assets/readme-badges/license.svg)](./LICENSE) [![22 languages](assets/readme-badges/languages.svg)](#en-languages) [![Releases](assets/readme-badges/release-en.svg)](https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases)<br />
-![Rust 29.13%](assets/readme-badges/rust.svg) ![Python 21.78%](assets/readme-badges/python-share.svg) ![Go 6.09%](assets/readme-badges/go.svg) ![JavaScript 4.25%](assets/readme-badges/javascript.svg) ![Perl 3.85%](assets/readme-badges/perl.svg)
-
-</div>
+<p align="center">
+  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.14-315f90?style=flat&amp;labelColor=272436&amp;logo=python&amp;logoColor=white" alt="Python 3.14" /></a>
+  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-272436?style=flat&amp;labelColor=272436" alt="Windows / Linux / macOS" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-286447?style=flat&amp;labelColor=272436" alt="MIT License" /></a>
+  <a href="#en-languages"><img src="https://img.shields.io/badge/Languages-22-6043a0?style=flat&amp;labelColor=272436" alt="22 languages" /></a>
+  <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://img.shields.io/badge/Releases-Download-286447?style=flat&amp;labelColor=272436" alt="Releases" /></a><br />
+  <img src="https://img.shields.io/badge/Rust-29.13%25-70443a?style=flat&amp;labelColor=272436&amp;logo=rust&amp;logoColor=white" alt="Rust 29.13%" />
+  <img src="https://img.shields.io/badge/Python-21.78%25-315f90?style=flat&amp;labelColor=272436&amp;logo=python&amp;logoColor=white" alt="Python 21.78%" />
+  <img src="https://img.shields.io/badge/Go-6.09%25-176477?style=flat&amp;labelColor=272436&amp;logo=go&amp;logoColor=white" alt="Go 6.09%" />
+  <img src="https://img.shields.io/badge/JavaScript-4.25%25-6c551a?style=flat&amp;labelColor=272436&amp;logo=javascript&amp;logoColor=white" alt="JavaScript 4.25%" />
+  <img src="https://img.shields.io/badge/Perl-3.85%25-50477f?style=flat&amp;labelColor=272436&amp;logo=perl&amp;logoColor=white" alt="Perl 3.85%" />
+</p>
 
 <p align="center">
   <a href="https://www.bilibili.com/video/BV1zV27B8EMH">Bilibili demo</a> ·
