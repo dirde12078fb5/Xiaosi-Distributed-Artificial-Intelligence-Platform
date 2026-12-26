@@ -1,27 +1,10 @@
-<p align="center">
-  <a href="assets/xs-header-loop.mp4"><img src="assets/xs-header-loop.gif" width="800" alt="Xiaosi crystal card loop"></a>
-</p>
+# Xiaosi Distributed Artificial Intelligence Platform
 
-<p align="center">
-  <a href="README.md">简体中文</a> |
-  <b>English</b> |
-  <a href="#project-guides">Project guides</a> |
-  <a href="GEN架构/README.md">Architecture</a> |
-  <a href="https://gitlab.com/xiaosi_distributed_artificial_intelligence_platform/xiaosi-distributed-artificial-intelligence-platform/-/issues">Feedback</a>
-</p>
+<p align="right"><a href="README.md">简体中文</a> | <b>English</b></p>
 
-<h1 align="center">Xiaosi Distributed Artificial Intelligence Platform</h1>
+<p align="center"><img src="assets/xs-brand-card.png" width="720" alt="Xiaosi platform brand card"></p>
 
-<p align="center">Desktop utilities, camera processing and a local model workspace, alongside independent architecture demos and services.</p>
-
-<p align="center">
-  <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><strong>Download releases</strong></a> ·
-  <a href="#quick-start"><strong>Quick start</strong></a>
-</p>
-
-## Project overview
-
-The repository includes a Python vision utility, a Rust desktop application, a Generation 5 architecture demo, and file-service and network-installation projects. Each component has its own entry point and dependencies.
+The Xiaosi repository brings together desktop utilities and independent projects. It includes a Python vision utility, a Rust desktop application, a Generation 5 architecture demo, and file-service and network-installation projects. Each component has its own entry point and dependencies.
 
 ## What is included
 
@@ -40,8 +23,6 @@ The repository includes a Python vision utility, a Rust desktop application, a G
 | Explore the desktop source | [Rust architecture](Rust架构/README.md) | A desktop application built with `eframe` and `egui`. |
 | Try the architecture demo | [GEN architecture](GEN架构/README.md) | A runnable demo of pages, runtime components and a sampling adapter. |
 | Find independent services | [Service projects](小思超级服务/) | Each project has its own documentation and runtime requirements. |
-
-<a id="quick-start"></a>
 
 ## Quick start
 
@@ -86,8 +67,6 @@ The Rust project lives in `Rust架构/xiaosi_platform` and uses Cargo for depend
 ├── 实践实验/               Learning and lab materials
 └── 小思分布式视觉管理模块.py  Python vision entry point
 ```
-
-<a id="project-guides"></a>
 
 ## Project guides
 
