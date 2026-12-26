@@ -23,36 +23,27 @@
 </p>
 
 <p align="center">
-  <strong>项目与平台</strong><br />
-  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.14-306998?style=for-the-badge&amp;logo=python&amp;logoColor=FFD43B" alt="Python 3.14" /></a>&thinsp;
-  <a href="https://www.microsoft.com/windows"><img src="https://img.shields.io/badge/Windows-0078D4?style=for-the-badge&amp;logo=windows&amp;logoColor=white" alt="Windows" /></a>&thinsp;
-  <a href="https://www.apple.com/macos/"><img src="https://img.shields.io/badge/macOS-111111?style=for-the-badge&amp;logo=apple&amp;logoColor=white" alt="macOS" /></a>&thinsp;
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-2E7D32?style=for-the-badge" alt="MIT License" /></a>&thinsp;
-  <a href="#languages"><img src="https://img.shields.io/badge/Languages-22-6F42C1?style=for-the-badge" alt="22 种语言" /></a>&thinsp;
-  <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://img.shields.io/badge/发行版-Releases-0F766E?style=for-the-badge" alt="发行版" /></a>
-</p>
-
-<p align="center">
-  <strong>Linux 支持</strong><br />
-  <a href="#linux-rpm"><img src="https://img.shields.io/badge/Linux-RPM-222222?style=for-the-badge&amp;logo=linux&amp;logoColor=FCC624" alt="Linux RPM" /></a>&thinsp;
-  <a href="https://fedoraproject.org/"><img src="https://img.shields.io/badge/Fedora-294172?style=for-the-badge&amp;logo=fedora&amp;logoColor=51A2DA" alt="Fedora" /></a>&thinsp;
-  <a href="https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux"><img src="https://img.shields.io/badge/RHEL-CC0000?style=for-the-badge&amp;logo=redhat&amp;logoColor=white" alt="RHEL" /></a>&thinsp;
-  <a href="https://rockylinux.org/"><img src="https://img.shields.io/badge/Rocky%20Linux-2F6F59?style=for-the-badge&amp;logo=rockylinux&amp;logoColor=10B981" alt="Rocky Linux" /></a>&thinsp;
-  <a href="https://almalinux.org/"><img src="https://img.shields.io/badge/AlmaLinux-0F4266?style=for-the-badge&amp;logo=almalinux&amp;logoColor=FC7D37" alt="AlmaLinux" /></a>&thinsp;
-  <a href="https://www.opensuse.org/"><img src="https://img.shields.io/badge/openSUSE-2D6A32?style=for-the-badge&amp;logo=opensuse&amp;logoColor=73BA25" alt="openSUSE" /></a><br />
-  <a href="#setup"><img src="https://img.shields.io/badge/Linux-Source-3F4B59?style=for-the-badge&amp;logo=linux&amp;logoColor=FCC624" alt="Linux source" /></a>&thinsp;
-  <a href="https://ubuntu.com/"><img src="https://img.shields.io/badge/Ubuntu-C34116?style=for-the-badge&amp;logo=ubuntu&amp;logoColor=white" alt="Ubuntu" /></a>&thinsp;
-  <a href="https://www.debian.org/"><img src="https://img.shields.io/badge/Debian-A80030?style=for-the-badge&amp;logo=debian&amp;logoColor=white" alt="Debian" /></a>&thinsp;
-  <a href="https://www.centos.org/"><img src="https://img.shields.io/badge/CentOS-262577?style=for-the-badge&amp;logo=centos&amp;logoColor=white" alt="CentOS" /></a>
-</p>
-
-<p align="center">
-  <strong>语言占比</strong><br />
-  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-29.09%25-222222?style=for-the-badge&amp;logo=rust&amp;logoColor=DEA584" alt="Rust 29.09%" /></a>&thinsp;
-  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-21.93%25-306998?style=for-the-badge&amp;logo=python&amp;logoColor=FFD43B" alt="Python 21.93%" /></a>&thinsp;
-  <a href="https://go.dev/"><img src="https://img.shields.io/badge/Go-6.07%25-007D9C?style=for-the-badge&amp;logo=go&amp;logoColor=00ADD8" alt="Go 6.07%" /></a>&thinsp;
-  <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="https://img.shields.io/badge/JavaScript-4.24%25-323330?style=for-the-badge&amp;logo=javascript&amp;logoColor=F7DF1E" alt="JavaScript 4.24%" /></a>&thinsp;
-  <a href="https://www.perl.org/"><img src="https://img.shields.io/badge/Perl-3.84%25-39457E?style=for-the-badge&amp;logo=perl&amp;logoColor=white" alt="Perl 3.84%" /></a>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.14-306998?style=flat&amp;labelColor=555B67&amp;logo=python&amp;logoColor=FFD43B" alt="Python 3.14" /></a>&thinsp;
+  <a href="https://www.microsoft.com/windows"><img src="https://img.shields.io/badge/Windows-0078D4?style=flat&amp;logo=windows&amp;logoColor=white" alt="Windows" /></a>&thinsp;
+  <a href="https://www.apple.com/macos/"><img src="https://img.shields.io/badge/macOS-111111?style=flat&amp;logo=apple&amp;logoColor=white" alt="macOS" /></a>&thinsp;
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-2E7D32?style=flat&amp;labelColor=555B67" alt="MIT License" /></a>&thinsp;
+  <a href="#languages"><img src="https://img.shields.io/badge/Languages-22-6F42C1?style=flat&amp;labelColor=555B67" alt="22 种语言" /></a>&thinsp;
+  <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://img.shields.io/badge/发行版-Releases-0F766E?style=flat&amp;labelColor=555B67" alt="发行版" /></a><br />
+  <a href="#linux-rpm">Linux · RPM</a>&thinsp;
+  <a href="https://fedoraproject.org/"><img src="https://img.shields.io/badge/Fedora-294172?style=flat&amp;logo=fedora&amp;logoColor=51A2DA" alt="Fedora" /></a>&thinsp;
+  <a href="https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux"><img src="https://img.shields.io/badge/RHEL-CC0000?style=flat&amp;logo=redhat&amp;logoColor=white" alt="RHEL" /></a>&thinsp;
+  <a href="https://rockylinux.org/"><img src="https://img.shields.io/badge/Rocky%20Linux-2F6F59?style=flat&amp;logo=rockylinux&amp;logoColor=10B981" alt="Rocky Linux" /></a>&thinsp;
+  <a href="https://almalinux.org/"><img src="https://img.shields.io/badge/AlmaLinux-0F4266?style=flat&amp;logo=almalinux&amp;logoColor=FC7D37" alt="AlmaLinux" /></a>&thinsp;
+  <a href="https://www.opensuse.org/"><img src="https://img.shields.io/badge/openSUSE-2D6A32?style=flat&amp;logo=opensuse&amp;logoColor=73BA25" alt="openSUSE" /></a><br />
+  <a href="#setup">Linux · 源码</a>&thinsp;
+  <a href="https://ubuntu.com/"><img src="https://img.shields.io/badge/Ubuntu-C34116?style=flat&amp;logo=ubuntu&amp;logoColor=white" alt="Ubuntu" /></a>&thinsp;
+  <a href="https://www.debian.org/"><img src="https://img.shields.io/badge/Debian-A80030?style=flat&amp;logo=debian&amp;logoColor=white" alt="Debian" /></a>&thinsp;
+  <a href="https://www.centos.org/"><img src="https://img.shields.io/badge/CentOS-262577?style=flat&amp;logo=centos&amp;logoColor=white" alt="CentOS" /></a><br />
+  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-29.09%25-8C4B2C?style=flat&amp;labelColor=555B67&amp;logo=rust&amp;logoColor=DEA584" alt="Rust 29.09%" /></a>&thinsp;
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-21.93%25-306998?style=flat&amp;labelColor=555B67&amp;logo=python&amp;logoColor=FFD43B" alt="Python 21.93%" /></a>&thinsp;
+  <a href="https://go.dev/"><img src="https://img.shields.io/badge/Go-6.07%25-007D9C?style=flat&amp;labelColor=555B67&amp;logo=go&amp;logoColor=00ADD8" alt="Go 6.07%" /></a>&thinsp;
+  <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="https://img.shields.io/badge/JavaScript-4.24%25-323330?style=flat&amp;labelColor=555B67&amp;logo=javascript&amp;logoColor=F7DF1E" alt="JavaScript 4.24%" /></a>&thinsp;
+  <a href="https://www.perl.org/"><img src="https://img.shields.io/badge/Perl-3.84%25-39457E?style=flat&amp;labelColor=555B67&amp;logo=perl&amp;logoColor=white" alt="Perl 3.84%" /></a>
 </p>
 
 <p align="center">把开发、运维与 AI 工具收进一个不卡顿的桌面平台。</p>
@@ -580,36 +571,27 @@ Generation 5 架构（第五代GEN架构）已应用在 4.26.4.24 及后续版�
 </p>
 
 <p align="center">
-  <strong>Project &amp; platform</strong><br />
-  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.14-306998?style=for-the-badge&amp;logo=python&amp;logoColor=FFD43B" alt="Python 3.14" /></a>&thinsp;
-  <a href="https://www.microsoft.com/windows"><img src="https://img.shields.io/badge/Windows-0078D4?style=for-the-badge&amp;logo=windows&amp;logoColor=white" alt="Windows" /></a>&thinsp;
-  <a href="https://www.apple.com/macos/"><img src="https://img.shields.io/badge/macOS-111111?style=for-the-badge&amp;logo=apple&amp;logoColor=white" alt="macOS" /></a>&thinsp;
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-2E7D32?style=for-the-badge" alt="MIT License" /></a>&thinsp;
-  <a href="#en-languages"><img src="https://img.shields.io/badge/Languages-22-6F42C1?style=for-the-badge" alt="22 languages" /></a>&thinsp;
-  <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://img.shields.io/badge/Releases-Download-0F766E?style=for-the-badge" alt="Releases" /></a>
-</p>
-
-<p align="center">
-  <strong>Linux support</strong><br />
-  <a href="#en-linux-rpm"><img src="https://img.shields.io/badge/Linux-RPM-222222?style=for-the-badge&amp;logo=linux&amp;logoColor=FCC624" alt="Linux RPM" /></a>&thinsp;
-  <a href="https://fedoraproject.org/"><img src="https://img.shields.io/badge/Fedora-294172?style=for-the-badge&amp;logo=fedora&amp;logoColor=51A2DA" alt="Fedora" /></a>&thinsp;
-  <a href="https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux"><img src="https://img.shields.io/badge/RHEL-CC0000?style=for-the-badge&amp;logo=redhat&amp;logoColor=white" alt="RHEL" /></a>&thinsp;
-  <a href="https://rockylinux.org/"><img src="https://img.shields.io/badge/Rocky%20Linux-2F6F59?style=for-the-badge&amp;logo=rockylinux&amp;logoColor=10B981" alt="Rocky Linux" /></a>&thinsp;
-  <a href="https://almalinux.org/"><img src="https://img.shields.io/badge/AlmaLinux-0F4266?style=for-the-badge&amp;logo=almalinux&amp;logoColor=FC7D37" alt="AlmaLinux" /></a>&thinsp;
-  <a href="https://www.opensuse.org/"><img src="https://img.shields.io/badge/openSUSE-2D6A32?style=for-the-badge&amp;logo=opensuse&amp;logoColor=73BA25" alt="openSUSE" /></a><br />
-  <a href="#en-setup"><img src="https://img.shields.io/badge/Linux-Source-3F4B59?style=for-the-badge&amp;logo=linux&amp;logoColor=FCC624" alt="Linux source" /></a>&thinsp;
-  <a href="https://ubuntu.com/"><img src="https://img.shields.io/badge/Ubuntu-C34116?style=for-the-badge&amp;logo=ubuntu&amp;logoColor=white" alt="Ubuntu" /></a>&thinsp;
-  <a href="https://www.debian.org/"><img src="https://img.shields.io/badge/Debian-A80030?style=for-the-badge&amp;logo=debian&amp;logoColor=white" alt="Debian" /></a>&thinsp;
-  <a href="https://www.centos.org/"><img src="https://img.shields.io/badge/CentOS-262577?style=for-the-badge&amp;logo=centos&amp;logoColor=white" alt="CentOS" /></a>
-</p>
-
-<p align="center">
-  <strong>Language share</strong><br />
-  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-29.09%25-222222?style=for-the-badge&amp;logo=rust&amp;logoColor=DEA584" alt="Rust 29.09%" /></a>&thinsp;
-  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-21.93%25-306998?style=for-the-badge&amp;logo=python&amp;logoColor=FFD43B" alt="Python 21.93%" /></a>&thinsp;
-  <a href="https://go.dev/"><img src="https://img.shields.io/badge/Go-6.07%25-007D9C?style=for-the-badge&amp;logo=go&amp;logoColor=00ADD8" alt="Go 6.07%" /></a>&thinsp;
-  <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="https://img.shields.io/badge/JavaScript-4.24%25-323330?style=for-the-badge&amp;logo=javascript&amp;logoColor=F7DF1E" alt="JavaScript 4.24%" /></a>&thinsp;
-  <a href="https://www.perl.org/"><img src="https://img.shields.io/badge/Perl-3.84%25-39457E?style=for-the-badge&amp;logo=perl&amp;logoColor=white" alt="Perl 3.84%" /></a>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.14-306998?style=flat&amp;labelColor=555B67&amp;logo=python&amp;logoColor=FFD43B" alt="Python 3.14" /></a>&thinsp;
+  <a href="https://www.microsoft.com/windows"><img src="https://img.shields.io/badge/Windows-0078D4?style=flat&amp;logo=windows&amp;logoColor=white" alt="Windows" /></a>&thinsp;
+  <a href="https://www.apple.com/macos/"><img src="https://img.shields.io/badge/macOS-111111?style=flat&amp;logo=apple&amp;logoColor=white" alt="macOS" /></a>&thinsp;
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-2E7D32?style=flat&amp;labelColor=555B67" alt="MIT License" /></a>&thinsp;
+  <a href="#en-languages"><img src="https://img.shields.io/badge/Languages-22-6F42C1?style=flat&amp;labelColor=555B67" alt="22 languages" /></a>&thinsp;
+  <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://img.shields.io/badge/Releases-Download-0F766E?style=flat&amp;labelColor=555B67" alt="Releases" /></a><br />
+  <a href="#en-linux-rpm">Linux · RPM</a>&thinsp;
+  <a href="https://fedoraproject.org/"><img src="https://img.shields.io/badge/Fedora-294172?style=flat&amp;logo=fedora&amp;logoColor=51A2DA" alt="Fedora" /></a>&thinsp;
+  <a href="https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux"><img src="https://img.shields.io/badge/RHEL-CC0000?style=flat&amp;logo=redhat&amp;logoColor=white" alt="RHEL" /></a>&thinsp;
+  <a href="https://rockylinux.org/"><img src="https://img.shields.io/badge/Rocky%20Linux-2F6F59?style=flat&amp;logo=rockylinux&amp;logoColor=10B981" alt="Rocky Linux" /></a>&thinsp;
+  <a href="https://almalinux.org/"><img src="https://img.shields.io/badge/AlmaLinux-0F4266?style=flat&amp;logo=almalinux&amp;logoColor=FC7D37" alt="AlmaLinux" /></a>&thinsp;
+  <a href="https://www.opensuse.org/"><img src="https://img.shields.io/badge/openSUSE-2D6A32?style=flat&amp;logo=opensuse&amp;logoColor=73BA25" alt="openSUSE" /></a><br />
+  <a href="#en-setup">Linux · Source</a>&thinsp;
+  <a href="https://ubuntu.com/"><img src="https://img.shields.io/badge/Ubuntu-C34116?style=flat&amp;logo=ubuntu&amp;logoColor=white" alt="Ubuntu" /></a>&thinsp;
+  <a href="https://www.debian.org/"><img src="https://img.shields.io/badge/Debian-A80030?style=flat&amp;logo=debian&amp;logoColor=white" alt="Debian" /></a>&thinsp;
+  <a href="https://www.centos.org/"><img src="https://img.shields.io/badge/CentOS-262577?style=flat&amp;logo=centos&amp;logoColor=white" alt="CentOS" /></a><br />
+  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-29.09%25-8C4B2C?style=flat&amp;labelColor=555B67&amp;logo=rust&amp;logoColor=DEA584" alt="Rust 29.09%" /></a>&thinsp;
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-21.93%25-306998?style=flat&amp;labelColor=555B67&amp;logo=python&amp;logoColor=FFD43B" alt="Python 21.93%" /></a>&thinsp;
+  <a href="https://go.dev/"><img src="https://img.shields.io/badge/Go-6.07%25-007D9C?style=flat&amp;labelColor=555B67&amp;logo=go&amp;logoColor=00ADD8" alt="Go 6.07%" /></a>&thinsp;
+  <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="https://img.shields.io/badge/JavaScript-4.24%25-323330?style=flat&amp;labelColor=555B67&amp;logo=javascript&amp;logoColor=F7DF1E" alt="JavaScript 4.24%" /></a>&thinsp;
+  <a href="https://www.perl.org/"><img src="https://img.shields.io/badge/Perl-3.84%25-39457E?style=flat&amp;labelColor=555B67&amp;logo=perl&amp;logoColor=white" alt="Perl 3.84%" /></a>
 </p>
 
 <p align="center">Bring desktop development, operations, and AI tools into one responsive platform.</p>
