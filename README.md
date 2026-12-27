@@ -2,12 +2,12 @@
 
 <div align="center">
   <p>
-    <a href="#download"><img src="https://img.shields.io/badge/下载-2DA44E" alt="下载" /></a>&nbsp;
-    <a href="#modules"><img src="https://img.shields.io/badge/功能-0078D4" alt="功能" /></a>&nbsp;
-    <a href="#languages"><img src="https://img.shields.io/badge/语言-3572A5" alt="语言" /></a>&nbsp;
-    <a href="#architecture"><img src="https://img.shields.io/badge/架构-8B5CF6" alt="架构" /></a>&nbsp;
-    <a href="#versions"><img src="https://img.shields.io/badge/版本-2F80ED" alt="版本" /></a>&nbsp;
-    <a href="#contact"><img src="https://img.shields.io/badge/联系-F59E0B" alt="联系" /></a>
+    <a href="#download"><img src="https://img.shields.io/badge/下载-发行版-2DA44E" alt="下载 发行版" /></a>&nbsp;
+    <a href="#modules"><img src="https://img.shields.io/badge/功能-8%20大模块-0078D4" alt="功能 8 大模块" /></a>&nbsp;
+    <a href="#languages"><img src="https://img.shields.io/badge/语言-22%20种-3572A5" alt="语言 22 种" /></a>&nbsp;
+    <a href="#architecture"><img src="https://img.shields.io/badge/架构-第五代%20GEN-8B5CF6" alt="架构 第五代 GEN" /></a>&nbsp;
+    <a href="#versions"><img src="https://img.shields.io/badge/版本-4%20个版本-2F80ED" alt="版本 4 个版本" /></a>&nbsp;
+    <a href="#contact"><img src="https://img.shields.io/badge/联系-社区-F59E0B" alt="联系 社区" /></a>
   </p>
 
   <p>
