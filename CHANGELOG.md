@@ -2,17 +2,26 @@
 
 本文件记录小思分布式人工智能平台的主要变更。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
-## [未发布]
+## [v5.27.1.1] - 2026-12-27
 
-### 文档
+### 新增
 
-- 新增贡献指南、安全策略、行为准则与更新日志
-- 新增 GitCode Issue / Pull Request 模板与 CI 流水线
-- 固定 Python 依赖版本，便于复现环境
-- 新增构建与打包指南（docs/BUILD.md）、API 文档（docs/API.md）、维护者列表（MAINTAINERS.md）与生命周期声明（LIFECYCLE.md）
-- 新增 CycloneDX 软件物料清单（sbom.cdx.json）与 README.OpenSource 元数据
-- 为主要源码文件补充 SPDX 许可头与版权声明
-- 新增网络模块单元测试，完善测试覆盖
+- 社区健康文件：贡献指南、安全策略、行为准则、更新日志、维护者列表与生命周期声明
+- GitCode Issue / Pull Request 模板与 CI 流水线（语法检查 + 单元测试）
+- 构建与打包指南（docs/BUILD.md）、API 文档（docs/API.md）
+- CycloneDX 软件物料清单（sbom.cdx.json）与 README.OpenSource 元数据
+- 网络模块单元测试（NetworkLayer / VPNEngine）
+- README 项目健康度动态徽章（绑定 OSS Compass 评估接口）与语言占比动态徽章
+
+### 变更
+
+- 优化 README 介绍文案与结构，精简重复内容、保留核心信息
+- Python 依赖版本固定为 `==`，便于复现环境
+- 为全部自有源码补充 SPDX 许可头与版权声明
+
+### 修复
+
+- 压缩启动横幅 xs-boot-banner.gif，修复 GitCode 页面无法显示的问题
 
 ## [v5.26.11.29] - 2026-11-27
 
