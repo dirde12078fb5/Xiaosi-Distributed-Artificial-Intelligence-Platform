@@ -24,8 +24,16 @@
     <a href="./LICENSE"><img src="https://img.shields.io/badge/许可证-AGPL--3.0--or--later-A42E2B?logo=gnu&logoColor=white" alt="AGPL-3.0-or-later" /></a>
     <br />
     <a href="https://www.microsoft.com/zh-cn/windows/"><img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20(x64%20%C2%B7%20ARM64)-0078D4" alt="Windows 10 / 11 (x64 · ARM64)" /></a>
-    <a href="https://www.linux.org/"><img src="https://img.shields.io/badge/Linux-Ubuntu%20%2F%20CentOS-333333" alt="Linux Ubuntu / CentOS" /></a>
     <a href="https://www.apple.com/zh-cn/macos/"><img src="https://img.shields.io/badge/macOS-可运行-6E6E73" alt="macOS 可运行" /></a>
+    <br />
+    <a href="https://fedoraproject.org/"><img src="https://img.shields.io/badge/Fedora-34547b?style=flat" alt="Fedora" /></a>
+    <a href="https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux"><img src="https://img.shields.io/badge/RHEL-943e48?style=flat" alt="RHEL" /></a>
+    <a href="https://rockylinux.org/"><img src="https://img.shields.io/badge/Rocky%20Linux-366557?style=flat" alt="Rocky Linux" /></a>
+    <a href="https://almalinux.org/"><img src="https://img.shields.io/badge/AlmaLinux-41658a?style=flat" alt="AlmaLinux" /></a>
+    <a href="https://www.opensuse.org/"><img src="https://img.shields.io/badge/openSUSE-42724f?style=flat" alt="openSUSE" /></a>
+    <a href="https://ubuntu.com/"><img src="https://img.shields.io/badge/Ubuntu-925039?style=flat" alt="Ubuntu" /></a>
+    <a href="https://www.debian.org/"><img src="https://img.shields.io/badge/Debian-833d55?style=flat" alt="Debian" /></a>
+    <a href="https://www.centos.org/"><img src="https://img.shields.io/badge/CentOS-594d79?style=flat" alt="CentOS" /></a>
     <br />
     <img src="https://img.shields.io/badge/Rust-30.07%25-DEA584" alt="Rust 30.07%" />
     <img src="https://img.shields.io/badge/Python-17.98%25-3572A5" alt="Python 17.98%" />
