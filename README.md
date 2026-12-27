@@ -125,8 +125,8 @@
 | Linux (Ubuntu/CentOS)、macOS | 源码运行，见[从源码构建](#setup) |
 
 <p align="center">
-  <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://raw.gitcode.com/user-images/assets/9293520/720ebf73-27c5-4720-93d8-a67094fdc239/docs_content_public_assets_download-buttons_download-buttons.windows.dark.zh-Hans.png" width="220" alt="Windows 下载" /></a>
-  <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://raw.gitcode.com/user-images/assets/9293520/9eba84b9-e9fe-487a-93ca-54a5f0e76064/docs_content_public_assets_download-buttons_download-buttons.linux.dark.zh-Hans.png" width="220" alt="Linux 下载" /></a>
+  <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="assets/docs/download-btn-windows.png" width="220" alt="Windows 下载" /></a>
+  <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="assets/docs/download-btn-linux.png" width="220" alt="Linux 下载" /></a>
 </p>
 
 发行版与历史版本见 [GitCode Releases](https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases)，也提供[夸克网盘群](https://pan.quark.cn/g/8968af6533)与[哔哩哔哩演示](https://www.bilibili.com/video/BV1zV27B8EMH)。
@@ -372,7 +372,7 @@ python 内网通服.py && python 外网通服.py       # 服务管理
 <p align="center">第 一/二/三/四 代 GEN 架构</p>
 
 <p align="center">
-  <a href="https://raw.gitcode.com/user-images/assets/9293520/2e30d969-231e-49f6-9ff6-d26ba8c37be4/架构图-120帧-功能全开.gif"><img src="https://raw.gitcode.com/user-images/assets/9293520/2e30d969-231e-49f6-9ff6-d26ba8c37be4/架构图-120帧-功能全开.gif" width="860" alt="架构图（120 帧，功能全开）" /></a>
+  <a href="assets/docs/architecture-120fps.gif"><img src="assets/docs/architecture-120fps.gif" width="860" alt="架构图（120 帧，功能全开）" /></a>
 </p>
 <p align="center">第五代 GEN 架构</p>
 
@@ -446,8 +446,8 @@ python 内网通服.py && python 外网通服.py       # 服务管理
 ## 社会贡献及版权证书
 
 <div align="center">
-  <img src="https://raw.gitcode.com/user-images/assets/9293520/ce1a5477-94c3-4e26-a53a-dc77a98ea5d6/屏幕截图_2026-10-13_212553.png" width="400" alt="社会贡献及版权证书 1" />
-  <img src="https://raw.gitcode.com/user-images/assets/9293520/4dd721cd-0613-45b2-91b8-a124498c0f36/屏幕截图_2026-11-07_191549.png" width="400" alt="社会贡献及版权证书 2" />
+  <img src="assets/docs/certificate-1.png" width="400" alt="社会贡献及版权证书 1" />
+  <img src="assets/docs/certificate-2.png" width="400" alt="社会贡献及版权证书 2" />
 
   <br/><br/>
 
