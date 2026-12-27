@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 小思分布式人工智能平台
 defmodule Nas.Config do
   @moduledoc """
   配置文件读取模块

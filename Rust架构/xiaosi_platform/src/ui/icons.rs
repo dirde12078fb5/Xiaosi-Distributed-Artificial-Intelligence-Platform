@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 小思分布式人工智能平台
 //! 从可执行文件提取系统图标，让进程列表使用真实应用图标（与 Argus 一致）。
 
 /// 读取 exe 的 32×32 图标并转换为 egui 图像；失败时返回 None，由调用方回退到字母图标。

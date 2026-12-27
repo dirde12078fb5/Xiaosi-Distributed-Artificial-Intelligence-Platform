@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 小思分布式人工智能平台
 """
 小思超级PXE - Python跨平台网络安装系统
 主要功能：DHCP服务器、TFTP服务器、HTTP文件服务器

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 小思分布式人工智能平台
 """
 小思超级PXE - DHCP服务器 (完全重写版)
 高度兼容的跨平台DHCP服务器

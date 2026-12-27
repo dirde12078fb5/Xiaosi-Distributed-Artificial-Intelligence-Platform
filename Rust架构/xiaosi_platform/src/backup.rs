@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 小思分布式人工智能平台
 use crate::app::WorkerMsg;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};

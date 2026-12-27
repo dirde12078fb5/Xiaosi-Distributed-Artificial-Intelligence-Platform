@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 小思分布式人工智能平台
 
 echo "========================================"
 echo "   小思超级多版本NAS - 第二代"

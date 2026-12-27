@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 小思分布式人工智能平台
 /**
  * 小思超级多版本NAS服务 - Dart实现 (第二代)
  * 基于shelf包实现的完整REST API

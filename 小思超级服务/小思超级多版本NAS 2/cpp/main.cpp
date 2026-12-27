@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 小思分布式人工智能平台
 /**
  * 小思超级多版本NAS服务 - C++版本
  * 支持完整的API接口、28种语言翻译、文件管理等功能

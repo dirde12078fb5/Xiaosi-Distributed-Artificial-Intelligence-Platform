@@ -1,3 +1,5 @@
+REM SPDX-License-Identifier: MIT
+REM Copyright (c) 2026 小思分布式人工智能平台
 @echo off
 REM 小思超级多版本NAS服务 - Perl版本启动脚本
 REM 默认端口: 8095

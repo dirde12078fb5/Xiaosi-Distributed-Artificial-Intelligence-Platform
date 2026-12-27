@@ -1,4 +1,6 @@
 <?php
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 小思分布式人工智能平台
 /**
  * 小思超级NAS服务 - PHP版本
  * 版本: 2.0

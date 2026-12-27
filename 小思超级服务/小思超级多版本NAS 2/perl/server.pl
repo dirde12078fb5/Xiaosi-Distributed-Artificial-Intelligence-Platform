@@ -1,4 +1,6 @@
 #!/usr/bin/env perl
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 小思分布式人工智能平台
 # 小思超级多版本NAS服务 - Perl实现
 # 使用HTTP::Daemon实现完整NAS管理功能
 # 默认端口: 8095

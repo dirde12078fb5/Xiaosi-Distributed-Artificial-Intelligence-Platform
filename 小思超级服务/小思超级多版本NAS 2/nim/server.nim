@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 小思分布式人工智能平台
 # 小思超级多版本NAS服务 - Nim实现
 # 高性能、轻量级的NAS解决方案
 

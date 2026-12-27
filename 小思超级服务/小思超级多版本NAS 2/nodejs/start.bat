@@ -1,3 +1,5 @@
+REM SPDX-License-Identifier: MIT
+REM Copyright (c) 2026 小思分布式人工智能平台
 @echo off
 title 小思超级NAS服务 - Node.js版本
 echo ==================================================

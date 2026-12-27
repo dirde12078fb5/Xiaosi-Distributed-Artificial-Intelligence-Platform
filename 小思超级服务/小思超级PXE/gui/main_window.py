@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 小思分布式人工智能平台
 """
 小思超级PXE GUI主窗口 - 美化版
 包含网卡选择功能和现代化界面设计

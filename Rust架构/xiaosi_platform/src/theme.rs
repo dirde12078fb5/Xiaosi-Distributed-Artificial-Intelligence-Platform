@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 小思分布式人工智能平台
 use egui::Color32;
 
 /// 解析 #RRGGBB 颜色，与 Python 原版主题字典一致。

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 小思分布式人工智能平台
 use crate::app::XiaosiApp;
 use crate::file_manager::{self, Clipboard, Dialog, DialogKind};
 use crate::ui::widgets::{self, card};

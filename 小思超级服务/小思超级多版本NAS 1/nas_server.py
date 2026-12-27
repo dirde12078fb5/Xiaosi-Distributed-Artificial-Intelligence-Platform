@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 小思分布式人工智能平台
 """
 小思超级多版本NAS服务 - Python实现
 无需Go语言环境，直接运行

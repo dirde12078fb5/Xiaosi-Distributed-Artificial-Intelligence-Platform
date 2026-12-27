@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 小思分布式人工智能平台
 /**
  * multipart/form-data 解析工具类
  * 用于处理文件推送接收

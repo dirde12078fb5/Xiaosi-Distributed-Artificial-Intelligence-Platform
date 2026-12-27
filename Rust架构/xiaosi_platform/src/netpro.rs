@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 小思分布式人工智能平台
 use crate::app::WorkerMsg;
 use serde::{Deserialize, Serialize};
 use std::collections::VecDeque;

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 小思分布式人工智能平台
 use crate::theme::{lerp_color, Theme};
 use egui::{
     pos2, vec2, Align2, Color32, FontId, Margin, Response, Rounding, Sense, Stroke, Ui, Widget,
