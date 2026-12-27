@@ -438,6 +438,8 @@ python 内网通服.py && python 外网通服.py       # 服务管理
 
 欢迎加入项目，让更多开源软件接入进来：
 
+- 参与贡献前请阅读 [贡献指南](./CONTRIBUTING.md) 与 [行为准则](./CODE_OF_CONDUCT.md)
+- 安全问题请按 [安全策略](./SECURITY.md) 私下报告，版本变更见 [更新日志](./CHANGELOG.md)
 - 参与者邀请（有效期至 2027-02-01）：[点击加入](https://gitcode.com/invite/link/cdd051b1807242f69dfc)
 - 开发者邀请（有效期至 2027-06-30）：[点击加入](https://gitcode.com/invite/link/d53b72e65ce9453ab9d3)
 

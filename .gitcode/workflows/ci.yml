@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: 语法检查与基础测试
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: checkout
+      - name: Python 语法检查
+        run: python3 -m compileall -q .
+      - name: 运行基础测试
+        run: python3 -m unittest discover -s tests -v

@@ -1,0 +1,48 @@
+name: Bug 反馈
+description: 报告一个问题，帮助我们改进
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 感谢你的反馈
+
+        请在提交前搜索是否已有相同 Issue。如果是安全问题，请勿公开提交，按 [安全策略](../SECURITY.md) 私下报告。
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 请描述问题现象、复现步骤与期望结果。
+      placeholder: 例如：打开下载工具后点击开始，界面无响应……
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: 版本与运行环境
+      description: 使用的发行版版本、操作系统与架构。
+      placeholder: 例如：v5.26.11.29 / Windows 11 x64
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志或截图
+      description: 可粘贴报错日志或补充截图说明。
+      render: text
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认项
+      options:
+        - label: 我已经搜索过现有 Issue，确信这是一个新问题。
+          required: true
+        - label: 我确认这不是安全问题（安全问题按 SECURITY.md 私下报告）。
+          required: true

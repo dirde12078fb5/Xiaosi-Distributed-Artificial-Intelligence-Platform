@@ -1,0 +1,47 @@
+name: 功能建议
+description: 提出新功能或改进建议
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 感谢你的建议
+
+        请说明使用场景与期望效果，便于我们评估与实现。
+
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 使用场景
+      description: 你遇到了什么问题？这个功能会在什么场景下使用？
+      placeholder: 例如：批量下载大文件时希望……
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: 期望方案
+      description: 你希望它如何工作？有可参考的实现吗？
+    validations:
+      required: true
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: 所属模块
+      description: 请选择建议对应的模块。
+      options:
+        - 主桌面平台（工具箱 / 下载器 / 硬件检测 / 监控）
+        - 网络管理 (WLAN)
+        - 视觉管理
+        - 服务管理
+        - 大模型管理
+        - 小思超级 PXE
+        - 小思超级多版本 NAS
+        - 人工智能应用及漏洞管理
+        - 文档与其他
+      default: 0
+    validations:
+      required: true

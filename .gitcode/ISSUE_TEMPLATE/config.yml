@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 安全漏洞报告
+    url: https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/blob/main/SECURITY.md
+    about: 安全问题请勿公开提交 Issue，请按安全策略私下报告。
+  - name: 项目文档
+    url: https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/blob/main/README.md
+    about: 使用说明、从源码构建与常见问题见 README。
