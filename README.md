@@ -16,7 +16,7 @@
 
   <h1>小思分布式人工智能平台</h1>
 
-  <p>把散落在桌面各处的开发与运维工具，收进一个不卡顿的桌面平台。</p>
+  <p><strong>把散落在桌面各处的工具、服务与算力，收进一个不卡顿的桌面平台。</strong></p>
 
   <p>
     <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://img.shields.io/badge/下载量-1.7M-2DA44E" alt="下载量 1.7M" /></a>&nbsp;
@@ -46,9 +46,14 @@
   <p>小思分布式人工智能多功能平台 12 Ultra X3D RTX Spark（第十二代），首发搭载第五代 GEN 架构。</p>
 </div>
 
-小思分布式人工智能平台是一个用 Python `tkinter` 构建的桌面平台。桌面工具箱、多线程下载器、硬件检测、系统监控，以及网络、视觉、服务与大模型管理，共用同一个窗口；检测与下载在后台线程执行，界面不会因为扫描硬件而卡住。
+**小思分布式人工智能平台** 是一个用 Python `tkinter` 打造的一站式桌面平台：把桌面工具箱、多线程下载器、硬件检测、系统监控、本地大模型，以及网络、视觉、服务、PXE、NAS 等能力收进同一个窗口。**即下即用、界面不卡、跨平台**，一台电脑就能搭起属于自己的「小而全」工具链。
 
-仓库还包含小思超级 PXE、小思超级多版本 NAS 与人工智能应用及漏洞管理。除主平台外，每个模块都有独立入口，可以单独运行，也可以组合使用。
+- **一个窗口，装下整套工具链。** 工具箱、下载器、硬件检测、实时监控、Agent 智能体、超级网络 PRO、NAS 服务、文件管理、备份还原、安全中心、开发工具、系统设置，点开即用。
+- **硬件级掌控力。** NVML / PyCUDA 直读 GPU 架构、显存与温度，系统监控与 Windows 任务管理器同源采集，每秒刷新。
+- **下载不怕断。** 多线程分块 + 断点续传，大文件断了也能接着下。
+- **本地大模型私密运行。** OpenClaw + LM Studio 支持 gpt-oss、Qwen3、Gemma3、DeepSeek，数据不出本机。
+- **一套服务，22 种语言。** 小思超级多版本 NAS 用 20 种语言同构实现同一套 REST API，加上 Python / Go 主力开发合计 22 种语言；另有纯标准库的跨平台 PXE 网络安装系统。
+- **开源可控。** 核心代码以 MIT 许可开源，支持 Windows 10/11、macOS 与 8 个主流 Linux 发行版。
 
 <table>
   <tr>
@@ -110,25 +115,25 @@
 <table>
   <tr>
     <td width="50%" valign="top">
-      <p><strong>工具不再散落。</strong> 工具箱以分类网格收纳常用工具，点开即用，不必在桌面十几个图标之间来回切换。</p>
+      <p><strong>工具不再散落。</strong> 分类网格收纳常用工具，点开即用，告别在十几个桌面图标之间来回切换。</p>
     </td>
     <td width="50%" valign="top">
-      <p><strong>硬件信息不必装一堆软件。</strong> 通过 NVML / PyCUDA 直接读取 GPU 架构、显存与温度，配合系统监控查看整机状态。</p>
+      <p><strong>硬件信息不用装一堆软件。</strong> NVML / PyCUDA 直读 GPU 架构、显存与温度，整机状态一屏掌握。</p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <p><strong>下载不再怕断。</strong> 内置多线程分块下载与断点续传，大文件可以接着下。</p>
+      <p><strong>下载不再怕断。</strong> 多线程分块 + 断点续传，大文件断了接着下。</p>
     </td>
     <td width="50%" valign="top">
-      <p><strong>本地服务一套齐。</strong> 网络、视觉、服务、大模型、PXE、NAS 模块化组织，每个模块都能单独运行，也能合用。</p>
+      <p><strong>本地服务一套齐。</strong> 网络、视觉、服务、大模型、PXE、NAS 模块化组织，单跑合用都行。</p>
     </td>
   </tr>
 </table>
 
-**即下即用。** 发行版是打包好的可执行文件，双击运行，不需要配置 Python 环境。**跨平台。** Windows、Linux、macOS 均可运行；源码方式下每个模块都有独立入口。**不卡界面。** 硬件检测、WiFi 扫描与下载都在后台线程执行，主窗口保持响应。
+**即下即用**：发行版是打包好的可执行文件，双击运行，无需配置 Python 环境。**跨平台**：Windows、Linux、macOS 均可运行，每个模块都有独立入口。**不卡界面**：硬件检测、WiFi 扫描与下载全部在后台线程执行，主窗口始终响应。
 
-**给谁用。** 开发者、运维、技术爱好者，以及想在本地搭一套「小而全」工具链的人。
+**给谁用**：开发者、运维、技术爱好者，以及想在本地搭一套「小而全」工具链的人。
 
 <a id="download" name="download"></a>
 
@@ -188,35 +193,19 @@ cd Xiaosi-Distributed-Artificial-Intelligence-Platform
 
 ### 桌面工具箱与下载器
 
-主桌面平台把工具箱、多线程下载、硬件检测与系统监控收进一个窗口。工具箱以分类网格呈现，点开即用；下载器支持多线程分块与断点续传。侧栏还集成 Agent 智能体、超级网络 PRO、NAS 服务、远程管理、文件管理、备份还原、安全中心、开发工具与系统设置。
+工具箱以分类网格呈现，点开即用；下载器支持多线程分块与断点续传。侧栏还集成 Agent 智能体、超级网络 PRO、NAS 服务、远程管理、文件管理、备份还原、安全中心、开发工具与系统设置。
 
 ### 硬件检测与系统监控
 
 通过 NVML / PyCUDA 读取 GPU 架构、显存与温度；CPU / GPU 检测与系统监控在后台线程运行，检测过程不阻塞界面。
 
-### 网络管理 (WLAN)
+### 网络 / 视觉 / 服务管理
 
-WiFi 扫描与网络工具图形界面，依赖 `requirements.txt`。
-
-```bash
-python 小思分布式人工智能网络模块.py
-```
-
-### 视觉管理
-
-摄像头采集与图像处理图形界面，依赖 `requirements 视觉模块.txt`。
-
-```bash
-python 小思分布式视觉管理模块.py
-```
-
-### 服务管理
-
-内网 / 外网通信服务，依赖 `requirements 服务管理.txt`。
-
-```bash
-python 内网通服.py && python 外网通服.py
-```
+| 模块 | 启动命令 | 依赖 |
+| :-- | :-- | :-- |
+| 网络管理 (WLAN) | `python 小思分布式人工智能网络模块.py` | `requirements.txt` |
+| 视觉管理 | `python 小思分布式视觉管理模块.py` | `requirements 视觉模块.txt` |
+| 服务管理 | `python 内网通服.py && python 外网通服.py` | `requirements 服务管理.txt` |
 
 <a id="llm" name="llm"></a>
 
@@ -320,36 +309,15 @@ python 内网通服.py && python 外网通服.py       # 服务管理
 
 ## 技术栈与编程语言
 
-主力代码是 Python 与 Go，工程脚本使用 Batch 与 Shell；`小思超级多版本NAS 2/` 用 20 种语言实现了同一套 NAS 服务，合计 22 种语言。
+主力开发使用 **Python**（桌面平台、网络 / 视觉 / 服务管理、PXE、NAS）与 **Go**（NAS 服务端），工程脚本使用 **Batch / Shell**（`快速搭建/` 一键安装与启动）。`小思超级多版本NAS 2/` 用 20 种语言实现了同一套 NAS 服务，统一 REST API、配置互通，加上 Python 与 Go 合计 **22 种语言**：
 
-| # | 语言 | 分类 | 使用位置 / 用途 |
-| :--: | :-- | :-- | :-- |
-| 1 | **Python** | 主力开发 | 桌面平台、网络 / 视觉 / 服务管理、PXE、NAS；根目录 `*.py`、`小思超级服务/小思超级PXE/` |
-| 2 | **Go** | 主力开发 | 多版本 NAS 服务端；`小思超级服务/小思超级多版本NAS 1/` |
-| 3 | **Batch** | 工程脚本 | Windows 一键安装 / 启动；`快速搭建/*.bat`、`小思超级服务/**/*.bat` |
-| 4 | **Shell** | 工程脚本 | Linux / macOS 一键安装 / 启动；`快速搭建/*.sh`、`小思超级服务/**/*.sh` |
-| 5 | **JavaScript (Node.js)** | NAS 2 | `nodejs/`，Express 服务 |
-| 6 | **TypeScript** | NAS 2 | `typescript/` |
-| 7 | **Java** | NAS 2 | `java/`，Spring Boot |
-| 8 | **Kotlin** | NAS 2 | `kotlin/` |
-| 9 | **Scala** | NAS 2 | `scala/` |
-| 10 | **C#** | NAS 2 | `csharp/`，.NET |
-| 11 | **F#** | NAS 2 | `fsharp/`，.NET |
-| 12 | **C++** | NAS 2 | `cpp/`，原生实现 |
-| 13 | **Rust** | NAS 2 · 平台重写 | `rust/`；平台 Rust 版 `Rust架构/` |
-| 14 | **Swift** | NAS 2 | `swift/` |
-| 15 | **Dart** | NAS 2 | `dart/` |
-| 16 | **Ruby** | NAS 2 | `ruby/`，Sinatra |
-| 17 | **PHP** | NAS 2 | `php/` |
-| 18 | **Perl** | NAS 2 | `perl/` |
-| 19 | **Lua** | NAS 2 | `lua/` |
-| 20 | **Crystal** | NAS 2 | `crystal/` |
-| 21 | **Nim** | NAS 2 | `nim/` |
-| 22 | **Elixir** | NAS 2 | `elixir/` |
+| 类别 | 语言 |
+| :-- | :-- |
+| 主力开发 | Python、Go |
+| 工程脚本 | Batch、Shell |
+| NAS 2 同构实现（20 种） | JavaScript (Node.js / Express)、TypeScript、Java (Spring Boot)、Kotlin、Scala、C# (.NET)、F# (.NET)、C++、Rust、Swift、Dart、Ruby (Sinatra)、PHP、Perl、Lua、Crystal、Nim、Elixir、Python、Go |
 
-`小思超级服务/小思超级多版本NAS 2/` 提供 20 种语言的同构实现——上表第 5～22 项，加上 Python 与 Go；仓库内 `SecureCRT汉化版/` 等第三方目录附带的 VBScript / Python 示例脚本不计入统计，版权归原作者所有。
-
-`Rust架构/xiaosi_platform/` 是平台的 Rust 重写版：基于 eframe / egui，把硬件检测、进程、网络服务、NAS 与 Agent 收进同一个原生窗口，构建与功能说明见 [Rust 架构说明](Rust架构/README.md)。
+`Rust架构/xiaosi_platform/` 是平台的 Rust 重写版：基于 eframe / egui，把硬件检测、进程、网络服务、NAS 与 Agent 收进同一个原生窗口，构建与功能说明见 [Rust 架构说明](Rust架构/README.md)。第三方目录（如 `SecureCRT汉化版/`）附带的示例脚本不计入统计，版权归原作者所有。
 
 <a id="architecture" name="architecture"></a>
 
@@ -379,7 +347,7 @@ python 内网通服.py && python 外网通服.py       # 服务管理
 
 ### 性能与边界
 
-实时监控每秒刷新，下载支持多线程分块与断点续传；GPU 负责像素运算，CPU 负责采样与探测，两者按负载分工。GPU 加速需要可用的 CUDA 环境；PXE 需要管理员 / root 权限，NAS 与网络服务需要对应端口可用。
+实时监控每秒刷新，下载支持多线程分块与断点续传；GPU 负责像素运算，CPU 负责采样与探测。GPU 加速需要可用的 CUDA 环境；PXE 需要管理员 / root 权限，NAS 与网络服务需要对应端口可用。
 
 <p align="center">
   <img src="image.png" width="860" alt="小思分布式人工智能平台分层架构图" />
