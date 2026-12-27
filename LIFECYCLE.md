@@ -10,8 +10,8 @@
 | --- | --- |
 | 生命周期状态 | Active（活跃维护） |
 | 主分支 | `main` |
-| 最新发行版 | v5.26.11.29 |
-| 发布日期 | 2026-11-27 |
+| 最新发行版 | v5.27.1.1 |
+| 发布日期 | 2026-12-27 |
 | 维护者 | [dirde12078fb5](https://gitcode.com/dirde12078fb5)（见 [MAINTAINERS.md](./MAINTAINERS.md)） |
 | 安全策略 | 见 [SECURITY.md](./SECURITY.md) |
 | 变更记录 | 见 [CHANGELOG.md](./CHANGELOG.md) |
@@ -37,6 +37,6 @@
 
 ## 版本与支持周期
 
-- 当前版本系列：5.26.x（GEN 第五代架构自 4.26.4.24 起启用）
+- 当前版本系列：5.27.x（GEN 第五代架构自 4.26.4.24 起启用）
 - 支持平台：Windows 10 / 11（x64、ARM64）、macOS、Linux（Ubuntu、CentOS、Fedora、RHEL、Rocky Linux、AlmaLinux、openSUSE、Debian）
 - 支持周期：最新发行版发布后，上一版本提供 6 个月过渡支持，之后进入 End of Life（EOL）
