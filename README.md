@@ -33,11 +33,11 @@
     <a href="https://www.debian.org/"><img src="https://img.shields.io/badge/Debian-833d55?style=flat" alt="Debian" /></a>&nbsp;
     <a href="https://www.centos.org/"><img src="https://img.shields.io/badge/CentOS-594d79?style=flat" alt="CentOS" /></a>
     <br />
-    <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-30.07%25-DEA584" alt="Rust 30.07%" /></a>&nbsp;
-    <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-17.98%25-3572A5" alt="Python 17.98%" /></a>&nbsp;
-    <a href="https://go.dev/"><img src="https://img.shields.io/badge/Go-6.45%25-00ADD8" alt="Go 6.45%" /></a>&nbsp;
-    <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="https://img.shields.io/badge/JavaScript-4.5%25-F1E05A" alt="JavaScript 4.5%" /></a>&nbsp;
-    <a href="https://www.perl.org/"><img src="https://img.shields.io/badge/Perl-4.08%25-0298C3" alt="Perl 4.08%" /></a>
+    <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.Rust&label=Rust&suffix=%25&color=DEA584" alt="Rust 语言占比" /></a>&nbsp;
+    <a href="https://www.python.org/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.Python&label=Python&suffix=%25&color=3572A5" alt="Python 语言占比" /></a>&nbsp;
+    <a href="https://go.dev/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.Go&label=Go&suffix=%25&color=00ADD8" alt="Go 语言占比" /></a>&nbsp;
+    <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.JavaScript&label=JavaScript&suffix=%25&color=F1E05A" alt="JavaScript 语言占比" /></a>&nbsp;
+    <a href="https://www.perl.org/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.Perl&label=Perl&suffix=%25&color=0298C3" alt="Perl 语言占比" /></a>
   </p>
 
   <p>
