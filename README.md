@@ -2,12 +2,12 @@
 
 <div align="center">
   <p>
-    <a href="#download">下载</a> ·
-    <a href="#modules">功能</a> ·
-    <a href="#languages">语言</a> ·
-    <a href="#architecture">架构</a> ·
-    <a href="#versions">版本</a> ·
-    <a href="#contact">联系</a>
+    <a href="#download"><img src="https://img.shields.io/badge/下载-2DA44E" alt="下载" /></a>
+    <a href="#modules"><img src="https://img.shields.io/badge/功能-0078D4" alt="功能" /></a>
+    <a href="#languages"><img src="https://img.shields.io/badge/语言-3572A5" alt="语言" /></a>
+    <a href="#architecture"><img src="https://img.shields.io/badge/架构-8B5CF6" alt="架构" /></a>
+    <a href="#versions"><img src="https://img.shields.io/badge/版本-2F80ED" alt="版本" /></a>
+    <a href="#contact"><img src="https://img.shields.io/badge/联系-F59E0B" alt="联系" /></a>
   </p>
 
   <p>
@@ -19,26 +19,26 @@
   <p>把散落在桌面各处的开发与运维工具，收进一个不卡顿的桌面平台。</p>
 
   <p>
-    <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases">下载量 1.7M</a> ·
-    <a href="./LICENSE">许可证 AGPL-3.0-or-later</a>
+    <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://img.shields.io/badge/下载量-1.7M-2DA44E" alt="下载量 1.7M" /></a>
+    <a href="./LICENSE"><img src="https://img.shields.io/badge/许可证-AGPL--3.0--or--later-A42E2B?logo=gnu&logoColor=white" alt="AGPL-3.0-or-later" /></a>
     <br />
-    <a href="https://www.microsoft.com/zh-cn/windows/">Windows 10 / 11 (x64 · ARM64)</a> ·
-    <a href="https://www.apple.com/zh-cn/macos/">macOS 可运行</a>
+    <a href="https://www.microsoft.com/zh-cn/windows/"><img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20(x64%20%C2%B7%20ARM64)-0078D4" alt="Windows 10 / 11 (x64 · ARM64)" /></a>
+    <a href="https://www.apple.com/zh-cn/macos/"><img src="https://img.shields.io/badge/macOS-可运行-6E6E73" alt="macOS 可运行" /></a>
     <br />
-    <a href="https://fedoraproject.org/">Fedora</a> ·
-    <a href="https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux">RHEL</a> ·
-    <a href="https://rockylinux.org/">Rocky Linux</a> ·
-    <a href="https://almalinux.org/">AlmaLinux</a> ·
-    <a href="https://www.opensuse.org/">openSUSE</a> ·
-    <a href="https://ubuntu.com/">Ubuntu</a> ·
-    <a href="https://www.debian.org/">Debian</a> ·
-    <a href="https://www.centos.org/">CentOS</a>
+    <a href="https://fedoraproject.org/"><img src="https://img.shields.io/badge/Fedora-34547b?style=flat" alt="Fedora" /></a>
+    <a href="https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux"><img src="https://img.shields.io/badge/RHEL-943e48?style=flat" alt="RHEL" /></a>
+    <a href="https://rockylinux.org/"><img src="https://img.shields.io/badge/Rocky%20Linux-366557?style=flat" alt="Rocky Linux" /></a>
+    <a href="https://almalinux.org/"><img src="https://img.shields.io/badge/AlmaLinux-41658a?style=flat" alt="AlmaLinux" /></a>
+    <a href="https://www.opensuse.org/"><img src="https://img.shields.io/badge/openSUSE-42724f?style=flat" alt="openSUSE" /></a>
+    <a href="https://ubuntu.com/"><img src="https://img.shields.io/badge/Ubuntu-925039?style=flat" alt="Ubuntu" /></a>
+    <a href="https://www.debian.org/"><img src="https://img.shields.io/badge/Debian-833d55?style=flat" alt="Debian" /></a>
+    <a href="https://www.centos.org/"><img src="https://img.shields.io/badge/CentOS-594d79?style=flat" alt="CentOS" /></a>
     <br />
-    <a href="https://www.rust-lang.org/">Rust 30.07%</a> ·
-    <a href="https://www.python.org/">Python 17.98%</a> ·
-    <a href="https://go.dev/">Go 6.45%</a> ·
-    <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript">JavaScript 4.5%</a> ·
-    <a href="https://www.perl.org/">Perl 4.08%</a>
+    <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-30.07%25-DEA584" alt="Rust 30.07%" /></a>
+    <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-17.98%25-3572A5" alt="Python 17.98%" /></a>
+    <a href="https://go.dev/"><img src="https://img.shields.io/badge/Go-6.45%25-00ADD8" alt="Go 6.45%" /></a>
+    <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="https://img.shields.io/badge/JavaScript-4.5%25-F1E05A" alt="JavaScript 4.5%" /></a>
+    <a href="https://www.perl.org/"><img src="https://img.shields.io/badge/Perl-4.08%25-0298C3" alt="Perl 4.08%" /></a>
   </p>
 
   <p>
