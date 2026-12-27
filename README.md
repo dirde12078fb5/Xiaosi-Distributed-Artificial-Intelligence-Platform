@@ -19,10 +19,18 @@
   <p>把散落在桌面各处的开发与运维工具，收进一个不卡顿的桌面平台。</p>
 
   <p>
-    <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.14-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.14" /></a>
-    <img src="https://img.shields.io/badge/平台-Windows%20%7C%20Linux%20%7C%20macOS-555?style=for-the-badge" alt="Windows / Linux / macOS" />
-    <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-3da639?style=for-the-badge" alt="MIT License" /></a>
-    <a href="#languages"><img src="https://img.shields.io/badge/Languages-22-8b5cf6?style=for-the-badge" alt="22 种语言" /></a>
+    <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://img.shields.io/badge/最新版本-v0.9.2-2F80ED" alt="最新版本 v0.9.2" /></a>
+    <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://img.shields.io/badge/下载量-1.7M-2DA44E" alt="下载量 1.7M" /></a>
+    <img src="https://img.shields.io/badge/平台-Windows%2010%20%2F%2011%20(x64%20%C2%B7%20ARM64)-0078D4" alt="Windows 10 / 11 (x64 · ARM64)" />
+    <a href="./LICENSE"><img src="https://img.shields.io/badge/许可证-AGPL--3.0--or--later-A42E2B?logo=gnu&logoColor=white" alt="AGPL-3.0-or-later" /></a>
+  </p>
+
+  <p>
+    <img src="https://img.shields.io/badge/Rust-30.07%25-DEA584" alt="Rust 30.07%" />
+    <img src="https://img.shields.io/badge/Python-17.98%25-3572A5" alt="Python 17.98%" />
+    <img src="https://img.shields.io/badge/Go-6.45%25-00ADD8" alt="Go 6.45%" />
+    <img src="https://img.shields.io/badge/JavaScript-4.5%25-F1E05A" alt="JavaScript 4.5%" />
+    <img src="https://img.shields.io/badge/Perl-4.08%25-0298C3" alt="Perl 4.08%" />
   </p>
 
   <p>
