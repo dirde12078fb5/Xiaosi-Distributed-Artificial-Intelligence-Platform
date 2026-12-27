@@ -19,7 +19,6 @@
   <p>把散落在桌面各处的开发与运维工具，收进一个不卡顿的桌面平台。</p>
 
   <p>
-    <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://img.shields.io/badge/版本-v0.9.2-2F80ED" alt="版本 v0.9.2" /></a>
     <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://img.shields.io/badge/下载量-1.7M-2DA44E" alt="下载量 1.7M" /></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/许可证-AGPL--3.0--or--later-A42E2B?logo=gnu&logoColor=white" alt="AGPL-3.0-or-later" /></a>
     <br />
