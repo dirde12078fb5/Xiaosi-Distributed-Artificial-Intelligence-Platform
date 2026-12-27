@@ -34,3 +34,7 @@
 本策略适用于本仓库自有代码：桌面平台、网络 / 视觉 / 服务管理、小思超级 PXE、小思超级多版本 NAS 与人工智能应用及漏洞管理模块。
 
 `SecureCRT汉化版/`、`Windows 激活/`、`Windows 更新延迟/` 等第三方目录版权归原作者所有，不在本策略范围内。
+
+## English Summary
+
+We practice coordinated vulnerability disclosure. Please report security vulnerabilities privately to [dirde12078904@163.com](mailto:dirde12078904@163.com) instead of opening a public issue. We aim to acknowledge each report within 7 days, fix confirmed vulnerabilities within 30 days, and coordinate public disclosure with the reporter after a fix is released. Only the latest release and the `main` branch receive security updates; older versions are end-of-life. See [LIFECYCLE.md](./LIFECYCLE.md) for the project lifecycle statement.

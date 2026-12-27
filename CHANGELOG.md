@@ -9,6 +9,10 @@
 - 新增贡献指南、安全策略、行为准则与更新日志
 - 新增 GitCode Issue / Pull Request 模板与 CI 流水线
 - 固定 Python 依赖版本，便于复现环境
+- 新增构建与打包指南（docs/BUILD.md）、API 文档（docs/API.md）、维护者列表（MAINTAINERS.md）与生命周期声明（LIFECYCLE.md）
+- 新增 CycloneDX 软件物料清单（sbom.cdx.json）与 README.OpenSource 元数据
+- 为主要源码文件补充 SPDX 许可头与版权声明
+- 新增网络模块单元测试，完善测试覆盖
 
 ## [v5.26.11.29] - 2026-11-27
 

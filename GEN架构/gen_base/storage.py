@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 小思分布式人工智能平台
 """基础设施层的最小实现：JSON 配置、TTL 缓存与审计日志。
 
 生产环境可替换为 SQLite / 系统凭据库 / 远程存储；

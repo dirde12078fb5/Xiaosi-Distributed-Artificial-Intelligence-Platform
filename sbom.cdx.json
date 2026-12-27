@@ -1,0 +1,129 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:6f3d2b1a-8c4e-4f7a-9b2d-1e5c7a9f3b21",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-27T00:00:00Z",
+    "tools": [
+      {
+        "vendor": "Xiaosi",
+        "name": "xiaosi-sbom",
+        "version": "1.0.0"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "xiaosi-distributed-artificial-intelligence-platform@5.26.11.29",
+      "name": "Xiaosi-Distributed-Artificial-Intelligence-Platform",
+      "version": "5.26.11.29",
+      "description": "小思分布式人工智能平台：桌面工具箱、多线程下载器、硬件检测、系统监控与多模块服务集合",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:generic/xiaosi-distributed-artificial-intelligence-platform@5.26.11.29"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/future@1.0.0",
+      "name": "future",
+      "version": "1.0.0",
+      "licenses": [{ "license": { "id": "MIT" } }],
+      "purl": "pkg:pypi/future@1.0.0"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/requests@2.32.5",
+      "name": "requests",
+      "version": "2.32.5",
+      "licenses": [{ "license": { "id": "Apache-2.0" } }],
+      "purl": "pkg:pypi/requests@2.32.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/py-cpuinfo@9.0.0",
+      "name": "py-cpuinfo",
+      "version": "9.0.0",
+      "licenses": [{ "license": { "id": "MIT" } }],
+      "purl": "pkg:pypi/py-cpuinfo@9.0.0"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/numpy@2.4.2",
+      "name": "numpy",
+      "version": "2.4.2",
+      "licenses": [{ "license": { "id": "BSD-3-Clause" } }],
+      "purl": "pkg:pypi/numpy@2.4.2"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/numpy@2.2.6",
+      "name": "numpy",
+      "version": "2.2.6",
+      "licenses": [{ "license": { "id": "BSD-3-Clause" } }],
+      "purl": "pkg:pypi/numpy@2.2.6"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pillow@12.1.0",
+      "name": "pillow",
+      "version": "12.1.0",
+      "licenses": [{ "license": { "id": "HPND" } }],
+      "purl": "pkg:pypi/pillow@12.1.0"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/opencv-python@4.13.0.92",
+      "name": "opencv-python",
+      "version": "4.13.0.92",
+      "licenses": [{ "license": { "id": "Apache-2.0" } }],
+      "purl": "pkg:pypi/opencv-python@4.13.0.92"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/psutil@7.2.0",
+      "name": "psutil",
+      "version": "7.2.0",
+      "licenses": [{ "license": { "id": "BSD-3-Clause" } }],
+      "purl": "pkg:pypi/psutil@7.2.0"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pip@26.0.1",
+      "name": "pip",
+      "version": "26.0.1",
+      "licenses": [{ "license": { "id": "MIT" } }],
+      "purl": "pkg:pypi/pip@26.0.1"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pip@25.1.1",
+      "name": "pip",
+      "version": "25.1.1",
+      "licenses": [{ "license": { "id": "MIT" } }],
+      "purl": "pkg:pypi/pip@25.1.1"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/setuptools@80.9.0",
+      "name": "setuptools",
+      "version": "80.9.0",
+      "licenses": [{ "license": { "id": "MIT" } }],
+      "purl": "pkg:pypi/setuptools@80.9.0"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/setuptools@80.3.1",
+      "name": "setuptools",
+      "version": "80.3.1",
+      "licenses": [{ "license": { "id": "MIT" } }],
+      "purl": "pkg:pypi/setuptools@80.3.1"
+    }
+  ]
+}

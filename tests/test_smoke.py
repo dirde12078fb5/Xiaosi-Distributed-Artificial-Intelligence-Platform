@@ -29,7 +29,20 @@ class RepositorySmokeTest(unittest.TestCase):
                 self.assertIn(target, anchors)
 
     def test_community_files_exist(self):
-        for name in ("LICENSE", "README.md", "CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md", "CHANGELOG.md"):
+        for name in (
+            "LICENSE",
+            "README.md",
+            "CONTRIBUTING.md",
+            "SECURITY.md",
+            "CODE_OF_CONDUCT.md",
+            "CHANGELOG.md",
+            "LIFECYCLE.md",
+            "MAINTAINERS.md",
+            "README.OpenSource",
+            "sbom.cdx.json",
+            "docs/BUILD.md",
+            "docs/API.md",
+        ):
             with self.subTest(name=name):
                 self.assertTrue((ROOT / name).is_file(), f"缺少 {name}")
 

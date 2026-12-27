@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 小思分布式人工智能平台
 """GEN 架构公共契约。
 
 本模块只定义数据形状与扩展协议，不包含任何采集、渲染或业务实现。

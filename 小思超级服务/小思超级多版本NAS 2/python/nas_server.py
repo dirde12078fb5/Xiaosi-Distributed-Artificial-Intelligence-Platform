@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 小思分布式人工智能平台
 """
 小思超级多版本NAS服务 - Python实现 (第二代)
 基于http.server模块实现的完整REST API

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 小思分布式人工智能平台
 """最小可视化外壳：侧栏导航 + 顶部指标带 + 懒加载页面。
 
 外壳只做三件事：

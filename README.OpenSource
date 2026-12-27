@@ -1,0 +1,11 @@
+[
+  {
+    "Name": "Xiaosi-Distributed-Artificial-Intelligence-Platform",
+    "License": "MIT",
+    "License File": "LICENSE",
+    "Version Number": "5.26.11.29",
+    "Owner": "dirde12078fb5",
+    "Upstream URL": "https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform",
+    "Description": "小思分布式人工智能平台：基于 Python tkinter 的桌面工具箱与多线程下载器，包含硬件检测、系统监控、网络 / 视觉 / 服务 / 大模型管理、小思超级 PXE 与小思超级多版本 NAS。"
+  }
+]

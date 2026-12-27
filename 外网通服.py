@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 小思分布式人工智能平台
 import tkinter as tk
 from tkinter import ttk, scrolledtext, filedialog, messagebox
 import threading

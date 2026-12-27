@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 小思分布式人工智能平台
 """演示用适配器。
 
 这些实现只用于把底座跑起来，展示扩展点应该长什么样；
