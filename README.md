@@ -19,13 +19,10 @@
   <p>把散落在桌面各处的开发与运维工具，收进一个不卡顿的桌面平台。</p>
 
   <p>
-    <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://img.shields.io/badge/最新版本-v0.9.2-2F80ED" alt="最新版本 v0.9.2" /></a>
     <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://img.shields.io/badge/下载量-1.7M-2DA44E" alt="下载量 1.7M" /></a>
     <img src="https://img.shields.io/badge/平台-Windows%2010%20%2F%2011%20(x64%20%C2%B7%20ARM64)-0078D4" alt="Windows 10 / 11 (x64 · ARM64)" />
     <a href="./LICENSE"><img src="https://img.shields.io/badge/许可证-AGPL--3.0--or--later-A42E2B?logo=gnu&logoColor=white" alt="AGPL-3.0-or-later" /></a>
-  </p>
-
-  <p>
+    <br />
     <img src="https://img.shields.io/badge/Rust-30.07%25-DEA584" alt="Rust 30.07%" />
     <img src="https://img.shields.io/badge/Python-17.98%25-3572A5" alt="Python 17.98%" />
     <img src="https://img.shields.io/badge/Go-6.45%25-00ADD8" alt="Go 6.45%" />
