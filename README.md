@@ -456,6 +456,15 @@ python 内网通服.py && python 外网通服.py       # 服务管理
 </p>
 <p align="center">Star 趋势。如果这个项目对你有帮助，欢迎点一个 Star。</p>
 
+<a id="health" name="health"></a>
+
+## 项目健康度
+
+<p align="center">
+  <a href="https://oss-compass.org/"><img src="assets/docs/oss-compass-health.png" width="360" alt="OSS Compass 项目健康度三维评估" /></a>
+</p>
+<p align="center">项目健康度由 <a href="https://oss-compass.org/">OSS Compass</a> 从生产力、稳健性、创新力与协作、贡献者、软件六个维度持续评估。</p>
+
 <a id="license" name="license"></a>
 
 ## 许可证
@@ -471,6 +480,5 @@ python 内网通服.py && python 外网通服.py       # 服务管理
   <br/><br/>
 
   <p>小思分布式人工智能平台 · MIT License</p>
-  <p><a href="https://oss-compass.org/"><img src="assets/docs/oss-compass.svg" height="16" alt="Powered by OSS Compass" /></a></p>
   <p><a href="#top">回到顶部</a></p>
 </div>
