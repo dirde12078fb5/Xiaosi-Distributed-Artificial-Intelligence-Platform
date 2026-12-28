@@ -17,7 +17,28 @@ jobs:
     steps:
       - name: 检出代码
         uses: checkout
+      - name: 配置 Python 3.14
+        uses: setup-python
+        with:
+          python-version: '3.14'
       - name: Python 语法检查
-        run: python3 -m compileall -q .
+        run: python -m compileall -q .
       - name: 运行基础测试
-        run: python3 -m unittest discover -s tests -v
+        run: python -m unittest discover -s tests -v
+
+  nas-api-contract:
+    name: NAS Python / Go API 契约
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: checkout
+      - name: 配置 Python 3.14
+        uses: setup-python
+        with:
+          python-version: '3.14'
+      - name: 配置 Go 1.24
+        uses: setup-go
+        with:
+          go-version: '1.24'
+      - name: 启动服务并检查共同 API
+        run: python tools/run_nas_contract_ci.py

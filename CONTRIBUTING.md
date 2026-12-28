@@ -19,6 +19,7 @@
 3. 完成修改后本地验证：
    - Python 代码至少通过语法检查：`python -m compileall -q .`
    - 运行基础测试：`python -m unittest discover -s tests -v`
+   - 运行 NAS Python / Go 共同接口检查（需要 Go 1.24）：`python tools/run_nas_contract_ci.py`
 4. 提交时使用清晰的中文提交信息，说明改了什么、为什么改，例如 `README: 调整徽章排版`。
 5. 发起 Pull Request 时关联对应 Issue，并填写 PR 模板中的检查项。
 

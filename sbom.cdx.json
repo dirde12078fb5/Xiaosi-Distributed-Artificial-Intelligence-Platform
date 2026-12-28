@@ -4,7 +4,7 @@
   "serialNumber": "urn:uuid:6f3d2b1a-8c4e-4f7a-9b2d-1e5c7a9f3b21",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-27T00:00:00Z",
+    "timestamp": "2026-12-28T03:06:03Z",
     "tools": [
       {
         "vendor": "Xiaosi",
@@ -14,9 +14,9 @@
     ],
     "component": {
       "type": "application",
-      "bom-ref": "xiaosi-distributed-artificial-intelligence-platform@5.26.11.29",
+      "bom-ref": "xiaosi-distributed-artificial-intelligence-platform@5.27.1.1",
       "name": "Xiaosi-Distributed-Artificial-Intelligence-Platform",
-      "version": "5.26.11.29",
+      "version": "5.27.1.1",
       "description": "小思分布式人工智能平台：桌面工具箱、多线程下载器、硬件检测、系统监控与多模块服务集合",
       "licenses": [
         {
@@ -25,7 +25,7 @@
           }
         }
       ],
-      "purl": "pkg:generic/xiaosi-distributed-artificial-intelligence-platform@5.26.11.29"
+      "purl": "pkg:generic/xiaosi-distributed-artificial-intelligence-platform@5.27.1.1"
     }
   },
   "components": [

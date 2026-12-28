@@ -112,6 +112,12 @@ root.mainloop()
 | POST | `/api/push/receive` | 接收推送文件（multipart/form-data） |
 | GET | `/api/i18n/?lang=zh_CN` | 获取指定语言翻译文案 |
 
+### 3.1.1 共同接口契约检查
+
+CI 会启动第二代 NAS 的 Python 与 Go 实现，并对双方共同提供的三个只读列表接口检查 HTTP 状态、JSON 响应及列表字段：存储卷、用户和 SMB 共享。运行入口为 `python tools/run_nas_contract_ci.py`，需要 Python 3.14 和 Go 1.24。
+
+这组检查覆盖共同接口的可用性与基本响应形状，不代表 20 种实现的全部接口已经逐项对齐；其他实现和写操作仍需逐步纳入契约测试。
+
 ### 3.2 请求与响应示例
 
 ```bash

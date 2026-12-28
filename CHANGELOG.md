@@ -2,6 +2,18 @@
 
 本文件记录小思分布式人工智能平台的主要变更。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [Unreleased]
+
+### 新增
+
+- NAS Python / Go 共同只读接口契约检查与本地运行器
+- NAS API 顺序响应延迟基线工具及使用说明
+
+### 修复
+
+- README 许可证徽章与 MIT 许可文件保持一致
+- README.OpenSource 与 SBOM 版本号同步到 v5.27.1.1
+
 ## [v5.27.1.1] - 2026-12-27
 
 ### 新增

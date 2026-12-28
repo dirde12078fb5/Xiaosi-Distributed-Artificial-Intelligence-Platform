@@ -20,7 +20,7 @@
 
   <p>
     <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://img.shields.io/badge/下载量-1.7M-2DA44E" alt="下载量 1.7M" /></a>&nbsp;
-    <a href="./LICENSE"><img src="https://img.shields.io/badge/许可证-AGPL--3.0--or--later-A42E2B?logo=gnu&logoColor=white" alt="AGPL-3.0-or-later" /></a>&nbsp;
+    <a href="./LICENSE"><img src="https://img.shields.io/badge/许可证-MIT-2DA44E" alt="MIT License" /></a>&nbsp;
     <a href="https://www.microsoft.com/zh-cn/windows/"><img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20(x64%20%C2%B7%20ARM64)-0078D4" alt="Windows 10 / 11 (x64 · ARM64)" /></a>&nbsp;
     <a href="https://www.apple.com/zh-cn/macos/"><img src="https://img.shields.io/badge/macOS-可运行-6E6E73" alt="macOS 可运行" /></a>
     <br />
@@ -408,7 +408,7 @@ python 内网通服.py && python 外网通服.py       # 服务管理
 
 - 参与贡献前请阅读 [贡献指南](./CONTRIBUTING.md) 与 [行为准则](./CODE_OF_CONDUCT.md)
 - 安全问题请按 [安全策略](./SECURITY.md) 私下报告，版本变更见 [更新日志](./CHANGELOG.md)
-- 构建与打包见 [构建指南](./docs/BUILD.md)，接口说明见 [API 文档](./docs/API.md)
+- 构建与打包见 [构建指南](./docs/BUILD.md)，接口说明见 [API 文档](./docs/API.md)，性能测量见 [性能基线](./docs/PERFORMANCE.md)
 - 维护者见 [维护者列表](./MAINTAINERS.md)，项目状态见 [生命周期声明](./LIFECYCLE.md)
 - 参与者邀请（有效期至 2027-02-01）：[点击加入](https://gitcode.com/invite/link/cdd051b1807242f69dfc)
 - 开发者邀请（有效期至 2027-06-30）：[点击加入](https://gitcode.com/invite/link/d53b72e65ce9453ab9d3)
