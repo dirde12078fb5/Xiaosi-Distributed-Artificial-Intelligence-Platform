@@ -2,12 +2,43 @@
 
 # 小思分布式人工智能平台
 
-小思平台把桌面工具、电脑硬件监测和本地模型工作台放在一起。仓库还提供视觉工具、文件服务、网络装机子项目及架构演示。
+<p align="center">
+  <!-- 编程语言标牌 -->
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.Python&label=Python&suffix=%25&color=3572A5" alt="Python 语言占比" /></a>&nbsp;
+  <a href="https://go.dev/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.Go&label=Go&suffix=%25&color=00ADD8" alt="Go 语言占比" /></a>&nbsp;
+  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.Rust&label=Rust&suffix=%25&color=DEA584" alt="Rust 语言占比" /></a>&nbsp;
+  <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.JavaScript&label=JavaScript&suffix=%25&color=F1E05A" alt="JavaScript 语言占比" /></a>&nbsp;
+  <a href="https://www.perl.org/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.Perl&label=Perl&suffix=%25&color=0298C3" alt="Perl 语言占比" /></a>&nbsp;
+  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-NAS%20%E5%90%8C%E6%9E%84%E5%AE%9E%E7%8E%B0-3178C6" alt="TypeScript" /></a>&nbsp;
+  <a href="https://www.java.com/"><img src="https://img.shields.io/badge/Java-NAS%20%E5%90%8C%E6%9E%84%E5%AE%9E%E7%8E%B0-B07219" alt="Java" /></a>&nbsp;
+  <a href="https://dotnet.microsoft.com/"><img src="https://img.shields.io/badge/C%23-NAS%20%E5%90%8C%E6%9E%84%E5%AE%9E%E7%8E%B0-178600" alt="C#" /></a>&nbsp;
+  <a href="https://isocpp.org/"><img src="https://img.shields.io/badge/C%2B%2B-NAS%20%E5%90%8C%E6%9E%84%E5%AE%9E%E7%8E%B0-F34B7D" alt="C++" /></a>&nbsp;
+  <a href="https://www.gnu.org/software/bash/"><img src="https://img.shields.io/badge/Shell-%E5%B7%A5%E7%A8%8B%E8%84%9A%E6%9C%AC-89E051" alt="Shell" /></a>&nbsp;
+  <a href="https://learn.microsoft.com/windows-server/administration/windows-commands/windows-commands"><img src="https://img.shields.io/badge/Batch-%E5%B7%A5%E7%A8%8B%E8%84%9A%E6%9C%AC-4D77CF" alt="Batch" /></a>
+</p>
+
+<p align="center">
+  <!-- 平台与许可标牌 -->
+  <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%E9%87%8F-1.7M-2DA44E" alt="下载量 1.7M" /></a>&nbsp;
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-2DA44E" alt="MIT License" /></a>&nbsp;
+  <a href="https://www.microsoft.com/zh-cn/windows/"><img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20(x64%20%C2%B7%20ARM64)-0078D4" alt="Windows 10 / 11 (x64 · ARM64)" /></a>&nbsp;
+  <a href="https://www.apple.com/zh-cn/macos/"><img src="https://img.shields.io/badge/macOS-%E5%8F%AF%E8%BF%90%E8%A1%8C-6E6E73" alt="macOS 可运行" /></a>&nbsp;
+  <a href="https://fedoraproject.org/"><img src="https://img.shields.io/badge/Fedora-34547b?style=flat" alt="Fedora" /></a>&nbsp;
+  <a href="https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux"><img src="https://img.shields.io/badge/RHEL-943e48?style=flat" alt="RHEL" /></a>&nbsp;
+  <a href="https://rockylinux.org/"><img src="https://img.shields.io/badge/Rocky%20Linux-366557?style=flat" alt="Rocky Linux" /></a>&nbsp;
+  <a href="https://almalinux.org/"><img src="https://img.shields.io/badge/AlmaLinux-41658a?style=flat" alt="AlmaLinux" /></a>&nbsp;
+  <a href="https://www.opensuse.org/"><img src="https://img.shields.io/badge/openSUSE-42724f?style=flat" alt="openSUSE" /></a>&nbsp;
+  <a href="https://ubuntu.com/"><img src="https://img.shields.io/badge/Ubuntu-925039?style=flat" alt="Ubuntu" /></a>&nbsp;
+  <a href="https://www.debian.org/"><img src="https://img.shields.io/badge/Debian-833d55?style=flat" alt="Debian" /></a>&nbsp;
+  <a href="https://www.centos.org/"><img src="https://img.shields.io/badge/CentOS-594d79?style=flat" alt="CentOS" /></a>
+</p>
 
 <p align="center">
   <a href="#download"><strong>下载发行版</strong></a> ·
   <a href="#quick-start"><strong>快速开始</strong></a> ·
   <a href="#modules">功能与模块</a> ·
+  <a href="#preview">界面预览</a> ·
+  <a href="#price">价格</a> ·
   <a href="#setup">从源码运行</a> ·
   <a href="#versions">版本选择</a> ·
   <a href="#languages">语言</a> ·
@@ -15,61 +46,36 @@
   <a href="#contact">联系</a>
 </p>
 
-## 第一次使用
+## 项目介绍
 
-- **只想在 Windows 上使用**：先打开[下载页面](#download)，选择发行版并按[快速开始](#quick-start)操作。
-- **使用 Linux 或 macOS**：先查看[下载说明](#download)和 [Linux 使用手册](软件本体/Linux/安装与使用手册.md)，需要时按源码步骤运行。
-- **想运行或修改源码**：查看[从源码运行](#setup)，按需要选择模块。
-- **想了解项目有哪些功能**：查看[功能与模块](#modules)。版本差异见[版本选择](#versions)。
+**小思分布式人工智能平台**是一个用 Python `tkinter` 打造的一站式桌面平台：把桌面工具箱、多线程下载器、硬件检测、系统监控、本地大模型，以及网络、视觉、服务、PXE、NAS 等能力收进同一个窗口。**即下即用、界面不卡、跨平台、开源免费**，一台电脑就能搭起属于自己的「小而全」工具链。
 
-<details>
-<summary>品牌动画、界面预览与平台徽章</summary>
-
-<div align="center">
-  <p>
-    <a href="assets/xs-boot-banner.gif"><img src="assets/xs-boot-banner.gif" width="100%" alt="小思分布式人工智能平台品牌动画"></a>
-  </p>
-<p>
-    <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://img.shields.io/badge/下载量-1.7M-2DA44E" alt="下载量 1.7M" /></a>&nbsp;
-    <a href="./LICENSE"><img src="https://img.shields.io/badge/许可证-MIT-2DA44E" alt="MIT License" /></a>&nbsp;
-    <a href="https://www.microsoft.com/zh-cn/windows/"><img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20(x64%20%C2%B7%20ARM64)-0078D4" alt="Windows 10 / 11 (x64 · ARM64)" /></a>&nbsp;
-    <a href="https://www.apple.com/zh-cn/macos/"><img src="https://img.shields.io/badge/macOS-可运行-6E6E73" alt="macOS 可运行" /></a>
-    <br />
-    <a href="https://fedoraproject.org/"><img src="https://img.shields.io/badge/Fedora-34547b?style=flat" alt="Fedora" /></a>&nbsp;
-    <a href="https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux"><img src="https://img.shields.io/badge/RHEL-943e48?style=flat" alt="RHEL" /></a>&nbsp;
-    <a href="https://rockylinux.org/"><img src="https://img.shields.io/badge/Rocky%20Linux-366557?style=flat" alt="Rocky Linux" /></a>&nbsp;
-    <a href="https://almalinux.org/"><img src="https://img.shields.io/badge/AlmaLinux-41658a?style=flat" alt="AlmaLinux" /></a>&nbsp;
-    <a href="https://www.opensuse.org/"><img src="https://img.shields.io/badge/openSUSE-42724f?style=flat" alt="openSUSE" /></a>&nbsp;
-    <a href="https://ubuntu.com/"><img src="https://img.shields.io/badge/Ubuntu-925039?style=flat" alt="Ubuntu" /></a>&nbsp;
-    <a href="https://www.debian.org/"><img src="https://img.shields.io/badge/Debian-833d55?style=flat" alt="Debian" /></a>&nbsp;
-    <a href="https://www.centos.org/"><img src="https://img.shields.io/badge/CentOS-594d79?style=flat" alt="CentOS" /></a>
-    <br />
-    <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.Rust&label=Rust&suffix=%25&color=DEA584" alt="Rust 语言占比" /></a>&nbsp;
-    <a href="https://www.python.org/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.Python&label=Python&suffix=%25&color=3572A5" alt="Python 语言占比" /></a>&nbsp;
-    <a href="https://go.dev/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.Go&label=Go&suffix=%25&color=00ADD8" alt="Go 语言占比" /></a>&nbsp;
-    <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.JavaScript&label=JavaScript&suffix=%25&color=F1E05A" alt="JavaScript 语言占比" /></a>&nbsp;
-    <a href="https://www.perl.org/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.Perl&label=Perl&suffix=%25&color=0298C3" alt="Perl 语言占比" /></a>
-  </p>
-
-  <p>
-    <a href="assets/screenshots/core.gif"><img src="assets/screenshots/core.gif" width="900" alt="小思分布式人工智能多功能平台 12 Ultra X3D RTX Spark 核心功能界面" /></a>
-  </p>
-  <p>小思分布式人工智能多功能平台 12 Ultra X3D RTX Spark（第十二代），首发搭载第五代 GEN 架构。</p>
-</div>
-
-</details>
-
-**小思分布式人工智能平台** 是一个用 Python `tkinter` 打造的一站式桌面平台：把桌面工具箱、多线程下载器、硬件检测、系统监控、本地大模型，以及网络、视觉、服务、PXE、NAS 等能力收进同一个窗口。**即下即用、界面不卡、跨平台**，一台电脑就能搭起属于自己的「小而全」工具链。
+**核心特性**
 
 - **一个窗口，装下整套工具链。** 工具箱、下载器、硬件检测、实时监控、Agent 智能体、超级网络 PRO、NAS 服务、文件管理、备份还原、安全中心、开发工具、系统设置，点开即用。
 - **硬件级掌控力。** NVML / PyCUDA 直读 GPU 架构、显存与温度，系统监控与 Windows 任务管理器同源采集，每秒刷新。
 - **下载不怕断。** 多线程分块 + 断点续传，大文件断了也能接着下。
 - **本地大模型私密运行。** OpenClaw + LM Studio 支持 gpt-oss、Qwen3、Gemma3、DeepSeek，数据不出本机。
 - **一套服务，22 种语言。** 小思超级多版本 NAS 用 20 种语言同构实现同一套 REST API，加上 Python / Go 主力开发合计 22 种语言；另有纯标准库的跨平台 PXE 网络安装系统。
-- **开源可控。** 核心代码以 MIT 许可开源，支持 Windows 10/11、macOS 与 8 个主流 Linux 发行版。
+- **开源可控，免费使用。** 核心代码以 MIT 许可开源，所有版本免费下载使用，支持 Windows 10/11、macOS 与 8 个主流 Linux 发行版。
 
-<details>
-<summary>查看全部界面截图</summary>
+**适合谁用**：开发者、运维、技术爱好者，以及想在本地搭一套「小而全」工具链的个人与团队。**即下即用**：发行版是打包好的可执行文件，双击运行，无需配置 Python 环境。**不卡界面**：硬件检测、WiFi 扫描与下载全部在后台线程执行，主窗口始终响应。
+
+<p align="center">
+  <a href="assets/xs-boot-banner.gif"><img src="assets/xs-boot-banner.gif" width="100%" alt="小思分布式人工智能平台品牌启动动画"></a>
+</p>
+<p align="center"><strong>品牌启动动画</strong>：平台冷启动画面与品牌标识，点击可查看原始尺寸。</p>
+
+<p align="center">
+  <a href="assets/screenshots/core.gif"><img src="assets/screenshots/core.gif" width="900" alt="小思分布式人工智能多功能平台 12 Ultra X3D RTX Spark 核心功能界面" /></a>
+</p>
+<p align="center"><strong>核心界面</strong>：小思分布式人工智能多功能平台 12 Ultra X3D RTX Spark（第十二代，首发搭载第五代 GEN 架构）。左侧为分类工具箱，右侧为硬件与系统总览，点击动图可查看原始尺寸。</p>
+
+<a id="preview" name="preview"></a>
+
+## 界面预览
+
+以下为各功能模块的实际运行界面，点击任意动图可查看原始尺寸。
 
 <table>
   <tr>
@@ -124,34 +130,12 @@
   </tr>
 </table>
 
-</details>
+## 第一次使用
 
-<p align="center">点击任意动图可查看原始尺寸。</p>
-
-## 它解决什么问题
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <p><strong>工具不再散落。</strong> 分类网格收纳常用工具，点开即用，告别在十几个桌面图标之间来回切换。</p>
-    </td>
-    <td width="50%" valign="top">
-      <p><strong>硬件信息不用装一堆软件。</strong> NVML / PyCUDA 直读 GPU 架构、显存与温度，整机状态一屏掌握。</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <p><strong>下载不再怕断。</strong> 多线程分块 + 断点续传，大文件断了接着下。</p>
-    </td>
-    <td width="50%" valign="top">
-      <p><strong>本地服务一套齐。</strong> 网络、视觉、服务、大模型、PXE、NAS 模块化组织，单跑合用都行。</p>
-    </td>
-  </tr>
-</table>
-
-**即下即用**：发行版是打包好的可执行文件，双击运行，无需配置 Python 环境。**跨平台**：Windows、Linux、macOS 均可运行，每个模块都有独立入口。**不卡界面**：硬件检测、WiFi 扫描与下载全部在后台线程执行，主窗口始终响应。
-
-**给谁用**：开发者、运维、技术爱好者，以及想在本地搭一套「小而全」工具链的人。
+- **只想在 Windows 上使用**：先打开[下载页面](#download)，选择发行版并按[快速开始](#quick-start)操作。
+- **使用 Linux 或 macOS**：先查看[下载说明](#download)和 [Linux 使用手册](软件本体/Linux/安装与使用手册.md)，需要时按源码步骤运行。
+- **想运行或修改源码**：查看[从源码运行](#setup)，按需要选择模块。
+- **想了解项目有哪些功能**：查看[功能与模块](#modules)。版本差异见[版本选择](#versions)，价格说明见[价格](#price)。
 
 <a id="download" name="download"></a>
 
@@ -426,6 +410,22 @@ python 内网通服.py && python 外网通服.py       # 服务管理
 | 一体化安装包 | ✅ | ✅ | ✅ | ✅ |
 
 选型建议：日常 Windows 使用选 **基础版**；需要跨平台 + 多线程选 **Pro Max X3D**；需要 iOS 远程 + 全功能选 **Ultra X3D**；追求一体化安装包选 **NEXT**。各版本详细发布记录与下载见 [Release 页面](https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases)。
+
+<a id="price" name="price"></a>
+
+## 价格
+
+**核心功能开源免费，所有版本均可免费下载和使用。** 项目以 [MIT 许可证](./LICENSE) 发布，没有订阅费、授权费或功能内购，下载即用全部功能。
+
+| 版本 / 内容 | 价格 | 说明 |
+| :-- | :---: | :-- |
+| 基础版（数字系列 11 系列） | 免费 | 标准版，Windows 10/11 稳定够用 |
+| Pro Max X3D（ULTRA 系列） | 免费 | 跨平台、线程池并发、多线程下载与监控日志缓存 |
+| Ultra X3D（11 ULTRA X3D） | 免费 | 旗舰版，含硬件深度检测、断点续传与 iOS 远程访问 |
+| NEXT（NEXT 1 2025） | 免费 | 非正式版本，一体化安装包 |
+| 源码与各子模块（网络 / 视觉 / 服务 / 大模型 / PXE / NAS 等） | 免费 | 仓库内直接获取，均以 MIT 许可证开源 |
+
+> 说明：仓库中 `SecureCRT汉化版/`、`Windows 激活/`、`Windows 更新延迟/` 等第三方目录版权归原作者所有，不参与发行版商业分发；商业使用请购买正版。第三方软件如需商业授权，费用需按其官方条款另行获取，与本项目无关。
 
 ## 安全、合规与免责
 
