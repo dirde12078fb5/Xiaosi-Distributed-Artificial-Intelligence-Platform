@@ -1,24 +1,35 @@
 <a id="top" name="top"></a>
 
+# 小思分布式人工智能平台
+
+小思平台把桌面工具、电脑硬件监测和本地模型工作台放在一起。仓库还提供视觉工具、文件服务、网络装机子项目及架构演示。
+
+<p align="center">
+  <a href="#download"><strong>下载发行版</strong></a> ·
+  <a href="#quick-start"><strong>快速开始</strong></a> ·
+  <a href="#modules">功能与模块</a> ·
+  <a href="#setup">从源码运行</a> ·
+  <a href="#versions">版本选择</a> ·
+  <a href="#languages">语言</a> ·
+  <a href="#architecture">架构</a> ·
+  <a href="#contact">联系</a>
+</p>
+
+## 第一次使用
+
+- **只想在 Windows 上使用**：先打开[下载页面](#download)，选择发行版并按[快速开始](#quick-start)操作。
+- **使用 Linux 或 macOS**：先查看[下载说明](#download)和 [Linux 使用手册](软件本体/Linux/安装与使用手册.md)，需要时按源码步骤运行。
+- **想运行或修改源码**：查看[从源码运行](#setup)，按需要选择模块。
+- **想了解项目有哪些功能**：查看[功能与模块](#modules)。版本差异见[版本选择](#versions)。
+
+<details>
+<summary>品牌动画、界面预览与平台徽章</summary>
+
 <div align="center">
   <p>
-    <a href="#download">下载</a> ·
-    <a href="#modules">功能</a> ·
-    <a href="#languages">语言</a> ·
-    <a href="#architecture">架构</a> ·
-    <a href="#versions">版本</a> ·
-    <a href="#contact">联系</a>
+    <a href="assets/xs-boot-banner.gif"><img src="assets/xs-boot-banner.gif" width="100%" alt="小思分布式人工智能平台品牌动画"></a>
   </p>
-
-  <p>
-    <a href="assets/xs-boot-banner.gif"><img src="assets/xs-boot-banner.gif" width="100%" alt="小思分布式人工智能平台" /></a>
-  </p>
-
-  <h1>小思分布式人工智能平台</h1>
-
-  <p><strong>把散落在桌面各处的工具、服务与算力，收进一个不卡顿的桌面平台。</strong></p>
-
-  <p>
+<p>
     <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="https://img.shields.io/badge/下载量-1.7M-2DA44E" alt="下载量 1.7M" /></a>&nbsp;
     <a href="./LICENSE"><img src="https://img.shields.io/badge/许可证-MIT-2DA44E" alt="MIT License" /></a>&nbsp;
     <a href="https://www.microsoft.com/zh-cn/windows/"><img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20(x64%20%C2%B7%20ARM64)-0078D4" alt="Windows 10 / 11 (x64 · ARM64)" /></a>&nbsp;
@@ -46,6 +57,8 @@
   <p>小思分布式人工智能多功能平台 12 Ultra X3D RTX Spark（第十二代），首发搭载第五代 GEN 架构。</p>
 </div>
 
+</details>
+
 **小思分布式人工智能平台** 是一个用 Python `tkinter` 打造的一站式桌面平台：把桌面工具箱、多线程下载器、硬件检测、系统监控、本地大模型，以及网络、视觉、服务、PXE、NAS 等能力收进同一个窗口。**即下即用、界面不卡、跨平台**，一台电脑就能搭起属于自己的「小而全」工具链。
 
 - **一个窗口，装下整套工具链。** 工具箱、下载器、硬件检测、实时监控、Agent 智能体、超级网络 PRO、NAS 服务、文件管理、备份还原、安全中心、开发工具、系统设置，点开即用。
@@ -54,6 +67,9 @@
 - **本地大模型私密运行。** OpenClaw + LM Studio 支持 gpt-oss、Qwen3、Gemma3、DeepSeek，数据不出本机。
 - **一套服务，22 种语言。** 小思超级多版本 NAS 用 20 种语言同构实现同一套 REST API，加上 Python / Go 主力开发合计 22 种语言；另有纯标准库的跨平台 PXE 网络安装系统。
 - **开源可控。** 核心代码以 MIT 许可开源，支持 Windows 10/11、macOS 与 8 个主流 Linux 发行版。
+
+<details>
+<summary>查看全部界面截图</summary>
 
 <table>
   <tr>
@@ -108,6 +124,8 @@
   </tr>
 </table>
 
+</details>
+
 <p align="center">点击任意动图可查看原始尺寸。</p>
 
 ## 它解决什么问题
@@ -139,6 +157,8 @@
 
 ## 下载
 
+先确认电脑的操作系统和处理器类型，再选择对应发行文件。具体支持范围以发行说明为准。
+
 | 平台 | 安装包 |
 | --- | --- |
 | Windows 10/11 (x86/x64)、Windows Server 2019/2022 | 发行版 `.exe`，即下即用 |
@@ -160,23 +180,40 @@
 
 ## 快速开始
 
-1. 从 [Releases](https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases) 或夸克网盘群下载发行版。
-2. 使用 7-Zip 解压。
-3. 双击可执行文件启动，无需安装 Python。
-4. 在工具箱的分类网格中选择要用的模块。
+### Windows 发行版
 
-从源码运行：
+1. 打开 [GitCode Releases](https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases)，查看版本说明并下载适合电脑的发行文件。
+2. 如果下载的是压缩包，先解压。文件较大时可使用 [7-Zip](https://7-zip.org/download.html)。
+3. 按发行说明运行安装程序或可执行文件。打包发行版通常不需要单独安装 Python。
+4. 打开平台后，在分类工具箱中选择需要的功能。
+
+如果找不到适合的安装包，可以查看仓库中的 [Windows 文件](软件本体/Windows/) 和 [Linux RPM 与使用手册](软件本体/Linux/)。Linux 安装步骤见[安装与使用手册](软件本体/Linux/安装与使用手册.md)。
+
+### 从源码运行
+
+源码适合需要查看或修改程序的用户。先准备 Git、Python 和 pip，再获取仓库。不同模块可能需要额外依赖，见[从源码构建](#setup)。
 
 ```bash
 git clone https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform.git
 cd Xiaosi-Distributed-Artificial-Intelligence-Platform
 ```
 
-依赖安装与启动方式见[从源码构建](#setup)。
+### 常见名词
+
+| 名词 | 简单理解 |
+| --- | --- |
+| 发行版 | 已打包的程序，按对应平台的发行说明使用。 |
+| 源码 | 程序的源文件，运行前可能需要安装开发环境和依赖。 |
+| Agent | 用于与模型交互的工作台。 |
+| NAS | 用于存放和共享文件的服务。 |
+| PXE | 通过网络启动设备的方式，本项目设有对应的装机子项目。 |
+| GEN | Generation 的缩写，指项目的第五代架构设计。 |
 
 <a id="modules" name="modules"></a>
 
 ## 功能
+
+表格中的“入口”表示从哪里打开模块，“依赖”表示运行前需要准备的组件。
 
 主桌面平台与各子模块都在同一个仓库里。除主平台外，每个模块都有独立入口，可以单独运行。
 
@@ -283,6 +320,8 @@ AI 应用与漏洞管理模块，详见 `小思人工智能应用及漏洞管理
 <a id="setup" name="setup"></a>
 
 ## 从源码构建
+
+源码运行需要先安装开发环境。Python 用于运行脚本，pip 用于安装项目所需的 Python 包。
 
 需要 Python 3.14 与 pip。`快速搭建/` 里的脚本会把三份 requirements 一起装好。
 
@@ -394,6 +433,16 @@ python 内网通服.py && python 外网通服.py       # 服务管理
 - 仓库内 `SecureCRT汉化版/`、`Windows 激活/`、`Windows 更新延迟/` 等目录下的**第三方工具版权归原作者所有**，仅作学习与便利性集成，**不参与发行版商业分发**；商业使用请购买正版。若你是权利方且要求移除，请通过下方联系方式告知，我们将即时处理。
 - 使用任何激活 / 破解类工具的风险由使用者自行承担，请遵守当地法律法规。
 
+## 常见问题
+
+**我应该先下载哪个版本？** 只想使用桌面程序时，先看[下载说明](#download)和[版本对照](#versions)。具体安装文件以发行页说明为准。
+
+**Python 或 pip 找不到怎么办？** 仅在从源码运行时需要检查环境。可在终端执行 `python --version` 和 `python -m pip --version` 查看是否已安装。
+
+**摄像头画面没有出现？** 先确认摄像头已连接、系统允许应用使用摄像头，并检查是否被其他程序占用。
+
+**本地模型为什么还不能对话？** 模型工作台需要可用的模型服务。先确认所选服务已启动，再查看[大模型管理](#llm)的说明。
+
 <a id="contact" name="contact"></a>
 
 ## 社区与联系
@@ -428,6 +477,9 @@ python 内网通服.py && python 外网通服.py       # 服务管理
 
 ## 项目健康度
 
+<details>
+<summary>展开查看项目健康度指标</summary>
+
 <p align="center">
     <a href="https://oss-compass.org/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fweb-api.gitcode.com%2Fapi%2Fv2%2Foss-compass%2Fproject%2Fdirde12078fb5%252FXiaosi-Distributed-Artificial-Intelligence-Platform%2Fmetric-model-v3%2Fgraph&query=%24.data%5B13%5D.transformed_score&label=%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%9F%A5%E8%B4%A8%E9%87%8F&suffix=%E5%88%86&color=0078D4&style=flat" alt="代码审查质量" /></a>&nbsp;
     <a href="https://oss-compass.org/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fweb-api.gitcode.com%2Fapi%2Fv2%2Foss-compass%2Fproject%2Fdirde12078fb5%252FXiaosi-Distributed-Artificial-Intelligence-Platform%2Fmetric-model-v3%2Fgraph&query=%24.data%5B14%5D.transformed_score&label=%E5%BC%80%E5%8F%91%E6%96%87%E6%A1%A3%E8%B4%A8%E9%87%8F&suffix=%E5%88%86&color=0078D4&style=flat" alt="开发文档质量" /></a>&nbsp;
@@ -452,6 +504,8 @@ python 内网通服.py && python 外网通服.py       # 服务管理
     <a href="https://oss-compass.org/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fweb-api.gitcode.com%2Fapi%2Fv2%2Foss-compass%2Fproject%2Fdirde12078fb5%252FXiaosi-Distributed-Artificial-Intelligence-Platform%2Fmetric-model-v3%2Fgraph&query=%24.data%5B12%5D.transformed_score&label=%E6%A0%B8%E5%BF%83%E7%95%99%E5%AD%98&suffix=%E5%88%86&color=8B5CF6&style=flat" alt="核心留存" /></a>
 </p>
 <p align="center">项目健康度由 <a href="https://oss-compass.org/">OSS Compass</a> 月度评估并实时同步：供应链安全（蓝）、社区生态健康（绿）、开发者旅程（紫）。</p>
+
+</details>
 
 <a id="license" name="license"></a>
 
