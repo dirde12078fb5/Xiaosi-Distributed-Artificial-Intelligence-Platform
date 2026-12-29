@@ -52,12 +52,6 @@
   </p>
 
   <p>
-    <a href="https://trendshift.io/repositories/15987" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/15987" alt="GitHub Trending #1 Repository Of The Day" width="250" height="55" /></a>&nbsp;
-    <a href="https://trendshift.io/repositories/15987" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/15987/daily?language=Python" alt="Trendshift · Python #1 Repository Of The Day" width="250" height="55" /></a>&nbsp;
-    <a href="https://trendshift.io/repositories/15987" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/15987/weekly?language=Python" alt="Trendshift · Python #2 Repository Of The Week" width="250" height="55" /></a>
-  </p>
-
-  <p>
     <a href="assets/screenshots/core.gif"><img src="assets/screenshots/core.gif" width="900" alt="小思分布式人工智能多功能平台 12 Ultra X3D RTX Spark 核心功能界面" /></a>
   </p>
   <p>小思分布式人工智能多功能平台 12 Ultra X3D RTX Spark（第十二代），首发搭载第五代 GEN 架构。</p>
