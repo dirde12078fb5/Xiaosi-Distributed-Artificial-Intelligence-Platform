@@ -153,8 +153,8 @@ Check your operating system and processor architecture first, then select the ma
 | Linux (Ubuntu/CentOS), macOS | Run from source, see [Build from Source](#setup) |
 
 <p align="center">
-  <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="assets/docs/download-btn-windows.png" width="220" alt="Download for Windows" /></a>
-  <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="assets/docs/download-btn-linux.png" width="220" alt="Download for Linux" /></a>
+  <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="assets/docs/download-btn-windows-en.png" width="220" alt="Download for Windows" /></a>
+  <a href="https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases"><img src="assets/docs/download-btn-linux-en.png" width="220" alt="Download for Linux" /></a>
 </p>
 
 Current and historical releases are available on [GitCode Releases](https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases), as well as the [Quark Cloud Drive group](https://pan.quark.cn/g/8968af6533) and the [Bilibili demo video](https://www.bilibili.com/video/BV1zV27B8EMH).
