@@ -10,17 +10,16 @@
 
 <p align="center">
   <!-- 编程语言标牌 -->
-  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.Python&label=Python&suffix=%25&color=3572A5&cacheSeconds=0&v=20261230" alt="Python 语言占比" /></a>&nbsp;
-  <a href="https://go.dev/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.Go&label=Go&suffix=%25&color=00ADD8&cacheSeconds=0&v=20261230" alt="Go 语言占比" /></a>&nbsp;
-  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.Rust&label=Rust&suffix=%25&color=DEA584&cacheSeconds=0&v=20261230" alt="Rust 语言占比" /></a>&nbsp;
-  <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.JavaScript&label=JavaScript&suffix=%25&color=F1E05A&cacheSeconds=0&v=20261230" alt="JavaScript 语言占比" /></a>&nbsp;
-  <a href="https://www.perl.org/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.Perl&label=Perl&suffix=%25&color=0298C3&cacheSeconds=0&v=20261230" alt="Perl 语言占比" /></a>&nbsp;
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.Python&label=Python&suffix=%25&color=3572A5&cacheSeconds=0&v=202612301" alt="Python 语言占比" /></a>&nbsp;
+  <a href="https://go.dev/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.Go&label=Go&suffix=%25&color=00ADD8&cacheSeconds=0&v=202612301" alt="Go 语言占比" /></a>&nbsp;
+  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.Rust&label=Rust&suffix=%25&color=DEA584&cacheSeconds=0&v=202612301" alt="Rust 语言占比" /></a>&nbsp;
+  <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.JavaScript&label=JavaScript&suffix=%25&color=F1E05A&cacheSeconds=0&v=202612301" alt="JavaScript 语言占比" /></a>&nbsp;
+  <a href="https://www.perl.org/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.Perl&label=Perl&suffix=%25&color=0298C3&cacheSeconds=0&v=202612301" alt="Perl 语言占比" /></a>&nbsp;
   <br />
-  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-NAS%20%E5%90%8C%E6%9E%84%E5%AE%9E%E7%8E%B0-3178C6" alt="TypeScript" /></a>&nbsp;
-  <a href="https://www.java.com/"><img src="https://img.shields.io/badge/Java-NAS%20%E5%90%8C%E6%9E%84%E5%AE%9E%E7%8E%B0-B07219" alt="Java" /></a>&nbsp;
-  <a href="https://dotnet.microsoft.com/"><img src="https://img.shields.io/badge/C%23-NAS%20%E5%90%8C%E6%9E%84%E5%AE%9E%E7%8E%B0-178600" alt="C#" /></a>&nbsp;
-  <a href="https://isocpp.org/"><img src="https://img.shields.io/badge/C%2B%2B-NAS%20%E5%90%8C%E6%9E%84%E5%AE%9E%E7%8E%B0-F34B7D" alt="C++" /></a>&nbsp;
-  <br />
+  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-NAS-3178C6" alt="TypeScript" /></a>&nbsp;
+  <a href="https://www.java.com/"><img src="https://img.shields.io/badge/Java-NAS-B07219" alt="Java" /></a>&nbsp;
+  <a href="https://dotnet.microsoft.com/"><img src="https://img.shields.io/badge/C%23-NAS-178600" alt="C#" /></a>&nbsp;
+  <a href="https://isocpp.org/"><img src="https://img.shields.io/badge/C%2B%2B-NAS-F34B7D" alt="C++" /></a>&nbsp;
   <a href="https://www.gnu.org/software/bash/"><img src="https://img.shields.io/badge/Shell-%E5%B7%A5%E7%A8%8B%E8%84%9A%E6%9C%AC-89E051" alt="Shell" /></a>&nbsp;
   <a href="https://learn.microsoft.com/windows-server/administration/windows-commands/windows-commands"><img src="https://img.shields.io/badge/Batch-%E5%B7%A5%E7%A8%8B%E8%84%9A%E6%9C%AC-4D77CF" alt="Batch" /></a>
 </p>
@@ -592,17 +591,16 @@ python 内网通服.py && python 外网通服.py       # 服务管理
 
 <p align="center">
   <!-- Language badges -->
-  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.Python&label=Python&suffix=%25&color=3572A5&cacheSeconds=0&v=20261230" alt="Python language share" /></a>&nbsp;
-  <a href="https://go.dev/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.Go&label=Go&suffix=%25&color=00ADD8&cacheSeconds=0&v=20261230" alt="Go language share" /></a>&nbsp;
-  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.Rust&label=Rust&suffix=%25&color=DEA584&cacheSeconds=0&v=20261230" alt="Rust language share" /></a>&nbsp;
-  <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.JavaScript&label=JavaScript&suffix=%25&color=F1E05A&cacheSeconds=0&v=20261230" alt="JavaScript language share" /></a>&nbsp;
-  <a href="https://www.perl.org/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.Perl&label=Perl&suffix=%25&color=0298C3&cacheSeconds=0&v=20261230" alt="Perl language share" /></a>&nbsp;
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.Python&label=Python&suffix=%25&color=3572A5&cacheSeconds=0&v=202612301" alt="Python language share" /></a>&nbsp;
+  <a href="https://go.dev/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.Go&label=Go&suffix=%25&color=00ADD8&cacheSeconds=0&v=202612301" alt="Go language share" /></a>&nbsp;
+  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.Rust&label=Rust&suffix=%25&color=DEA584&cacheSeconds=0&v=202612301" alt="Rust language share" /></a>&nbsp;
+  <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.JavaScript&label=JavaScript&suffix=%25&color=F1E05A&cacheSeconds=0&v=202612301" alt="JavaScript language share" /></a>&nbsp;
+  <a href="https://www.perl.org/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.Perl&label=Perl&suffix=%25&color=0298C3&cacheSeconds=0&v=202612301" alt="Perl language share" /></a>&nbsp;
   <br />
   <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-NAS-3178C6" alt="TypeScript" /></a>&nbsp;
   <a href="https://www.java.com/"><img src="https://img.shields.io/badge/Java-NAS-B07219" alt="Java" /></a>&nbsp;
   <a href="https://dotnet.microsoft.com/"><img src="https://img.shields.io/badge/C%23-NAS-178600" alt="C#" /></a>&nbsp;
   <a href="https://isocpp.org/"><img src="https://img.shields.io/badge/C%2B%2B-NAS-F34B7D" alt="C++" /></a>&nbsp;
-  <br />
   <a href="https://www.gnu.org/software/bash/"><img src="https://img.shields.io/badge/Shell-Scripts-89E051" alt="Shell" /></a>&nbsp;
   <a href="https://learn.microsoft.com/windows-server/administration/windows-commands/windows-commands"><img src="https://img.shields.io/badge/Batch-Scripts-4D77CF" alt="Batch" /></a>
 </p>
