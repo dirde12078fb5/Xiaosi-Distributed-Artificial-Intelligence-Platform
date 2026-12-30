@@ -1,5 +1,9 @@
 <a id="top" name="top"></a>
 
+<p align="center">
+  <strong>简体中文</strong> | <a href="README.en.md">English</a>
+</p>
+
 # 小思分布式人工智能平台
 
 <p align="center">
