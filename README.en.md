@@ -13,10 +13,12 @@
   <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.Rust&label=Rust&suffix=%25&color=DEA584" alt="Rust language share" /></a>&nbsp;
   <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.JavaScript&label=JavaScript&suffix=%25&color=F1E05A" alt="JavaScript language share" /></a>&nbsp;
   <a href="https://www.perl.org/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.gitcode.com%2Fapi%2Fv5%2Frepos%2Fdirde12078fb5%2FXiaosi-Distributed-Artificial-Intelligence-Platform%2Flanguages&query=%24.Perl&label=Perl&suffix=%25&color=0298C3" alt="Perl language share" /></a>&nbsp;
-  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-NAS%20Isomorphic-3178C6" alt="TypeScript" /></a>&nbsp;
-  <a href="https://www.java.com/"><img src="https://img.shields.io/badge/Java-NAS%20Isomorphic-B07219" alt="Java" /></a>&nbsp;
-  <a href="https://dotnet.microsoft.com/"><img src="https://img.shields.io/badge/C%23-NAS%20Isomorphic-178600" alt="C#" /></a>&nbsp;
-  <a href="https://isocpp.org/"><img src="https://img.shields.io/badge/C%2B%2B-NAS%20Isomorphic-F34B7D" alt="C++" /></a>&nbsp;
+  <br />
+  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-NAS-3178C6" alt="TypeScript" /></a>&nbsp;
+  <a href="https://www.java.com/"><img src="https://img.shields.io/badge/Java-NAS-B07219" alt="Java" /></a>&nbsp;
+  <a href="https://dotnet.microsoft.com/"><img src="https://img.shields.io/badge/C%23-NAS-178600" alt="C#" /></a>&nbsp;
+  <a href="https://isocpp.org/"><img src="https://img.shields.io/badge/C%2B%2B-NAS-F34B7D" alt="C++" /></a>&nbsp;
+  <br />
   <a href="https://www.gnu.org/software/bash/"><img src="https://img.shields.io/badge/Shell-Scripts-89E051" alt="Shell" /></a>&nbsp;
   <a href="https://learn.microsoft.com/windows-server/administration/windows-commands/windows-commands"><img src="https://img.shields.io/badge/Batch-Scripts-4D77CF" alt="Batch" /></a>
 </p>
@@ -27,6 +29,7 @@
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-2DA44E" alt="MIT License" /></a>&nbsp;
   <a href="https://www.microsoft.com/zh-cn/windows/"><img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20(x64%20%C2%B7%20ARM64)-0078D4" alt="Windows 10 / 11 (x64 · ARM64)" /></a>&nbsp;
   <a href="https://www.apple.com/zh-cn/macos/"><img src="https://img.shields.io/badge/macOS-Supported-6E6E73" alt="macOS Supported" /></a>&nbsp;
+  <br />
   <a href="https://fedoraproject.org/"><img src="https://img.shields.io/badge/Fedora-34547b?style=flat" alt="Fedora" /></a>&nbsp;
   <a href="https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux"><img src="https://img.shields.io/badge/RHEL-943e48?style=flat" alt="RHEL" /></a>&nbsp;
   <a href="https://rockylinux.org/"><img src="https://img.shields.io/badge/Rocky%20Linux-366557?style=flat" alt="Rocky Linux" /></a>&nbsp;
