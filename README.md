@@ -4,7 +4,9 @@
   <strong><kbd>简体中文</kbd></strong> &nbsp;|&nbsp; <a href="#english"><kbd>English</kbd></a>
 </p>
 
-<h1 align="center">小思分布式人工智能平台</h1>
+<p align="center">
+  <img src="assets/docs/title-glass-zh.png" width="820" alt="小思分布式人工智能平台" />
+</p>
 
 <p align="center">
   <!-- 编程语言标牌 -->
@@ -580,7 +582,9 @@ python 内网通服.py && python 外网通服.py       # 服务管理
   <a href="#top"><kbd>简体中文</kbd></a> &nbsp;|&nbsp; <strong><kbd>English</kbd></strong>
 </p>
 
-<h1 align="center">Xiaosi Distributed Artificial Intelligence Platform</h1>
+<p align="center">
+  <img src="assets/docs/title-glass-en.png" width="820" alt="Xiaosi Distributed Artificial Intelligence Platform" />
+</p>
 
 <p align="center">
   <!-- Language badges -->
