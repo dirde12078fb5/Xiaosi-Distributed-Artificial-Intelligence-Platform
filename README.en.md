@@ -53,7 +53,9 @@
   <a href="#contact">Contact</a>
 </p>
 
-## Overview
+<a id="overview" name="overview"></a>
+
+## Overview <sup><a href="README.md#overview">中文</a></sup>
 
 **Xiaosi Distributed Artificial Intelligence Platform** is an all-in-one desktop platform built with Python `tkinter`. It brings together a desktop toolbox, multi-threaded downloader, hardware diagnostics, real-time system monitoring, local large language models (LLMs), as well as networking, vision, service management, PXE, and NAS capabilities in a single window. **Ready out of the box, smooth and responsive UI, cross-platform, and free & open source** — build your own compact yet complete toolchain on a single PC.
 
@@ -80,7 +82,7 @@
 
 <a id="preview" name="preview"></a>
 
-## UI Preview
+## UI Preview <sup><a href="README.md#preview">中文</a></sup>
 
 Below are live captures of each module in action. Click any animation to view full size.
 
@@ -137,7 +139,9 @@ Below are live captures of each module in action. Click any animation to view fu
   </tr>
 </table>
 
-## Getting Started
+<a id="getting-started" name="getting-started"></a>
+
+## Getting Started <sup><a href="README.md#getting-started">中文</a></sup>
 
 - **Just want to use it on Windows:** Head to [Download](#download), pick a release package, and follow [Quick Start](#quick-start).
 - **Using Linux or macOS:** Check [Download](#download) and the [Linux Installation &amp; Usage Manual](软件本体/Linux/安装与使用手册.md), or run from source as needed.
@@ -146,7 +150,7 @@ Below are live captures of each module in action. Click any animation to view fu
 
 <a id="download" name="download"></a>
 
-## Download
+## Download <sup><a href="README.md#download">中文</a></sup>
 
 Check your operating system and processor architecture first, then select the matching release file. Refer to the release notes for exact support details.
 
@@ -169,9 +173,11 @@ Current and historical releases are available on [GitCode Releases](https://gitc
 
 <a id="quick-start" name="quick-start"></a>
 
-## Quick Start
+## Quick Start <sup><a href="README.md#quick-start">中文</a></sup>
 
-### Windows Release
+<a id="windows-release" name="windows-release"></a>
+
+### Windows Release <sup><a href="README.md#windows-release">中文</a></sup>
 
 1. Open [GitCode Releases](https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases), check the release notes, and download the build for your PC.
 2. If you downloaded an archive, extract it first. For large files, use [7-Zip](https://7-zip.org/download.html).
@@ -180,7 +186,9 @@ Current and historical releases are available on [GitCode Releases](https://gitc
 
 If you cannot find a matching installer, check the [Windows files](软件本体/Windows/) and [Linux RPM &amp; manual](软件本体/Linux/) folders in the repository. Linux setup steps are in the [Installation &amp; Usage Manual](软件本体/Linux/安装与使用手册.md).
 
-### Run from Source
+<a id="run-from-source" name="run-from-source"></a>
+
+### Run from Source <sup><a href="README.md#run-from-source">中文</a></sup>
 
 Running from source is ideal if you want to inspect or modify the code. Make sure Git, Python, and pip are installed before cloning. Different modules may require additional dependencies — see [Build from Source](#setup).
 
@@ -189,7 +197,9 @@ git clone https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intell
 cd Xiaosi-Distributed-Artificial-Intelligence-Platform
 ```
 
-### Glossary
+<a id="glossary" name="glossary"></a>
+
+### Glossary <sup><a href="README.md#glossary">中文</a></sup>
 
 | Term | Description |
 | --- | --- |
@@ -202,7 +212,7 @@ cd Xiaosi-Distributed-Artificial-Intelligence-Platform
 
 <a id="modules" name="modules"></a>
 
-## Features &amp; Modules
+## Features &amp; Modules <sup><a href="README.md#modules">中文</a></sup>
 
 In the table below, "Entry Point" indicates where to launch the module, and "Dependencies" lists required components.
 
@@ -219,15 +229,21 @@ The main desktop platform and all submodules live in this repository. Aside from
 | **Xiaosi Super Multi-Version NAS** | Multi-version NAS service (Go / 20 languages) | `小思超级服务/小思超级多版本NAS 1/`, `小思超级服务/小思超级多版本NAS 2/` | Go 1.24+ / respective language toolchains |
 | **AI Applications &amp; Vulnerability Mgmt** | AI applications and vulnerability management | `小思人工智能应用及漏洞管理/` | See subdirectory README |
 
-### Desktop Toolbox &amp; Downloader
+<a id="desktop-toolbox" name="desktop-toolbox"></a>
+
+### Desktop Toolbox &amp; Downloader <sup><a href="README.md#desktop-toolbox">中文</a></sup>
 
 The toolbox uses a categorized grid layout for instant access. The downloader supports multi-threaded chunking and resumable transfers. The sidebar also integrates AI Agent, Super Network PRO, NAS Services, Remote Management, File Manager, Backup &amp; Restore, Security Center, Developer Tools, and System Settings.
 
-### Hardware Diagnostics &amp; System Monitoring
+<a id="hardware-diagnostics" name="hardware-diagnostics"></a>
+
+### Hardware Diagnostics &amp; System Monitoring <sup><a href="README.md#hardware-diagnostics">中文</a></sup>
 
 Reads GPU architecture, VRAM, and temperature via NVML / PyCUDA. CPU / GPU probing and system monitoring run on background threads so hardware checks never freeze the UI.
 
-### Network / Vision / Service Management
+<a id="network-vision-service" name="network-vision-service"></a>
+
+### Network / Vision / Service Management <sup><a href="README.md#network-vision-service">中文</a></sup>
 
 | Module | Launch Command | Dependencies |
 | :-- | :-- | :-- |
@@ -237,7 +253,7 @@ Reads GPU architecture, VRAM, and temperature via NVML / PyCUDA. CPU / GPU probi
 
 <a id="llm" name="llm"></a>
 
-### LLM Management (OpenClaw + LM Studio)
+### LLM Management (OpenClaw + LM Studio) <sup><a href="README.md#llm">中文</a></sup>
 
 Run **gpt-oss, Qwen3, Gemma3, DeepSeek**, and other models privately on your local machine powered by OpenClaw and LM Studio.
 
@@ -280,7 +296,9 @@ WhatsApp / Telegram / Slack / Discord / Feishu / LINE / Teams / Matrix ...
 
 If PowerShell blocks script execution, run `Set-ExecutionPolicy RemoteSigned` as Administrator (confirm with `Y` or `A`).
 
-### Xiaosi Super PXE
+<a id="pxe" name="pxe"></a>
+
+### Xiaosi Super PXE <sup><a href="README.md#pxe">中文</a></sup>
 
 A pure-Python cross-platform PXE network installer (DHCP / TFTP / HTTP) with a built-in GUI, using only the Python standard library with zero external dependencies.
 
@@ -293,7 +311,9 @@ python cli.py server   # Command line (requires Administrator / root)
 
 See the [Xiaosi Super PXE documentation](./小思超级服务/小思超级PXE/README.md) for details.
 
-### Xiaosi Super Multi-Version NAS
+<a id="nas" name="nas"></a>
+
+### Xiaosi Super Multi-Version NAS <sup><a href="README.md#nas">中文</a></sup>
 
 The first generation is implemented in Go; the second generation provides isomorphic implementations in 20 languages with a unified API and interoperable configuration — each edition runs standalone.
 
@@ -304,26 +324,32 @@ go run cmd/server/main.go
 
 See the [NAS v1 documentation](./小思超级服务/小思超级多版本NAS%201/README.md) and [NAS v2 documentation](./小思超级服务/小思超级多版本NAS%202/README.md).
 
-### AI Applications &amp; Vulnerability Management
+<a id="ai-applications" name="ai-applications"></a>
+
+### AI Applications &amp; Vulnerability Management <sup><a href="README.md#ai-applications">中文</a></sup>
 
 AI applications and vulnerability management module — see `小思人工智能应用及漏洞管理/README.md`.
 
 <a id="setup" name="setup"></a>
 
-## Build from Source
+## Build from Source <sup><a href="README.md#setup">中文</a></sup>
 
 Running from source requires a development environment. Python runs the scripts, and pip installs the required packages.
 
 Python 3.14 and pip are required. The helper scripts inside `快速搭建/` install all three requirements files together.
 
-### One-Click Scripts
+<a id="one-click-scripts" name="one-click-scripts"></a>
+
+### One-Click Scripts <sup><a href="README.md#one-click-scripts">中文</a></sup>
 
 | Platform | Steps |
 | --- | --- |
 | Windows | Double-click `快速搭建\一键安装.bat` to install dependencies, then double-click `快速搭建\一键启动.bat` and choose a module by number. |
 | Linux / macOS | Run `bash 快速搭建/install.sh` to install dependencies, then `bash 快速搭建/start.sh` to open the launcher menu. |
 
-### Manual Installation
+<a id="manual-installation" name="manual-installation"></a>
+
+### Manual Installation <sup><a href="README.md#manual-installation">中文</a></sup>
 
 ```bash
 pip install -r "requirements.txt"             # Core + Network module
@@ -337,7 +363,7 @@ python 内网通服.py && python 外网通服.py       # Service management
 
 <a id="languages" name="languages"></a>
 
-## Tech Stack &amp; Languages
+## Tech Stack &amp; Languages <sup><a href="README.md#languages">中文</a></sup>
 
 Primary development uses **Python** (desktop platform, network / vision / service management, PXE, NAS) and **Go** (NAS server), with **Batch / Shell** for setup scripts (`快速搭建/`). `小思超级多版本NAS 2/` implements the same NAS service across 20 languages with a unified REST API and shared config format — **22 languages total** alongside Python and Go:
 
@@ -351,11 +377,13 @@ Primary development uses **Python** (desktop platform, network / vision / servic
 
 <a id="architecture" name="architecture"></a>
 
-## GEN Architecture
+## GEN Architecture <sup><a href="README.md#architecture">中文</a></sup>
 
 Here, GEN refers to the 5th-generation platform architecture (not a code generator). The platform uses five layers: the UI layer handles presentation only, time-consuming tasks run on a thread pool, and data handling and external interfaces are isolated so the main window stays responsive during hardware scans, large downloads, or live polling.
 
-### Core Layers
+<a id="core-layers" name="core-layers"></a>
+
+### Core Layers <sup><a href="README.md#core-layers">中文</a></sup>
 
 | Layer | Responsibility | Components |
 | :-- | :-- | :-- |
@@ -365,7 +393,9 @@ Here, GEN refers to the 5th-generation platform architecture (not a code generat
 | Data Processing | Config, logging, and models | Configuration manager, logging system, hardware info data classes |
 | External Interfaces | OS and network access | Browser hooks, subprocess execution, file operations, HTTP requests |
 
-### Key Mechanisms
+<a id="key-mechanisms" name="key-mechanisms"></a>
+
+### Key Mechanisms <sup><a href="README.md#key-mechanisms">中文</a></sup>
 
 **Rendering decoupled from compute.** Glassmorphism cards, anti-aliased rounded corners, and blur effects are offloaded to the GPU; the CPU focuses on hardware sampling, port scanning, and speed tests. GPU rendering activates when CUDA is available and falls back to pure CPU compatibility mode otherwise.
 
@@ -375,7 +405,9 @@ Here, GEN refers to the 5th-generation platform architecture (not a code generat
 
 Full layer documentation, threading model, fallback matrix, and a runnable skeleton are available in [GEN架构/README.md](GEN架构/README.md) (contracts and assembly skeleton only, without core implementation).
 
-### Performance &amp; Boundaries
+<a id="performance-boundaries" name="performance-boundaries"></a>
+
+### Performance &amp; Boundaries <sup><a href="README.md#performance-boundaries">中文</a></sup>
 
 Real-time monitoring refreshes every second, and downloads support multi-threaded chunking with resume. GPU acceleration requires a working CUDA environment; PXE requires Administrator / root privileges; NAS and network services require the corresponding ports to be available.
 
@@ -391,7 +423,7 @@ Real-time monitoring refreshes every second, and downloads support multi-threade
 
 <a id="versions" name="versions"></a>
 
-## Editions
+## Editions <sup><a href="README.md#versions">中文</a></sup>
 
 The 5th-generation GEN architecture ships in v4.26.4.24 and later; Xiaosi Super PC Manager was released in October 2026.
 
@@ -402,7 +434,9 @@ The 5th-generation GEN architecture ships in v4.26.4.24 and later; Xiaosi Super 
 | **Ultra X3D** | ULTRA Series (11 ULTRA X3D) | Flagship, full feature set | Above + iOS | Deep hardware diagnostics, resumable downloads, iOS remote access |
 | **NEXT** | NEXT Series (NEXT 1 2025) | Preview / unofficial build | Windows 11 / Windows 11 Pro | All-in-one bundled installer |
 
-### Feature Matrix
+<a id="feature-matrix" name="feature-matrix"></a>
+
+### Feature Matrix <sup><a href="README.md#feature-matrix">中文</a></sup>
 
 | Feature | Basic | Pro Max X3D | Ultra X3D | NEXT |
 | :-- | :---: | :---: | :---: | :---: |
@@ -420,7 +454,7 @@ The 5th-generation GEN architecture ships in v4.26.4.24 and later; Xiaosi Super 
 
 <a id="price" name="price"></a>
 
-## Pricing
+## Pricing <sup><a href="README.md#price">中文</a></sup>
 
 **Core features are open source and free — every edition can be downloaded and used at no cost.** Released under the [MIT License](./LICENSE), there are no subscriptions, license fees, or in-app purchases.
 
@@ -434,13 +468,17 @@ The 5th-generation GEN architecture ships in v4.26.4.24 and later; Xiaosi Super 
 
 > Note: Third-party directories such as `SecureCRT汉化版/`, `Windows 激活/`, and `Windows 更新延迟/` belong to their respective copyright holders and are excluded from commercial distribution. Please purchase genuine licenses for commercial use; any third-party licensing costs are governed solely by their official terms and unrelated to this project.
 
-## Security, Compliance &amp; Disclaimer
+<a id="disclaimer" name="disclaimer"></a>
+
+## Security, Compliance &amp; Disclaimer <sup><a href="README.md#disclaimer">中文</a></sup>
 
 - All **core platform components** (desktop toolbox, downloader, hardware diagnostics, network / vision / service / LLM / PXE / NAS modules) are original project code licensed under the **MIT License**.
 - **Third-party tools** inside `SecureCRT汉化版/`, `Windows 激活/`, and `Windows 更新延迟/` belong to their respective authors, are included strictly for learning and convenience, and are **excluded from commercial release distribution**. Please purchase genuine software for commercial use. Rights holders requesting removal may reach out via the contact details below for prompt handling.
 - Users assume all risks associated with using any activation or cracking utilities and must comply with local laws and regulations.
 
-## FAQ
+<a id="faq" name="faq"></a>
+
+## FAQ <sup><a href="README.md#faq">中文</a></sup>
 
 **Which edition should I download first?** If you just want the desktop app, check [Download](#download) and [Feature Matrix](#versions). Exact package details are listed on the release page.
 
@@ -452,7 +490,7 @@ The 5th-generation GEN architecture ships in v4.26.4.24 and later; Xiaosi Super 
 
 <a id="contact" name="contact"></a>
 
-## Community &amp; Contact
+## Community &amp; Contact <sup><a href="README.md#contact">中文</a></sup>
 
 | Channel | Contact |
 | :-- | :-- |
@@ -482,7 +520,7 @@ Welcome aboard — help bring more open-source tools into the platform:
 
 <a id="health" name="health"></a>
 
-## Project Health
+## Project Health <sup><a href="README.md#health">中文</a></sup>
 
 <details>
 <summary>Expand to view project health metrics</summary>
@@ -516,11 +554,13 @@ Welcome aboard — help bring more open-source tools into the platform:
 
 <a id="license" name="license"></a>
 
-## License
+## License <sup><a href="README.md#license">中文</a></sup>
 
 Core features of this project are open source under the [MIT License](./LICENSE).
 
-## Social Contribution &amp; Copyright Certificates
+<a id="certificates" name="certificates"></a>
+
+## Social Contribution &amp; Copyright Certificates <sup><a href="README.md#certificates">中文</a></sup>
 
 <div align="center">
   <img src="assets/docs/certificate-1.png" width="400" alt="Social contribution and copyright certificate 1" />
@@ -529,5 +569,5 @@ Core features of this project are open source under the [MIT License](./LICENSE)
   <br/><br/>
 
   <p>Xiaosi Distributed Artificial Intelligence Platform · MIT License</p>
-  <p><a href="#top">Back to top</a></p>
+  <p><a href="#top">Back to top</a> · <a href="README.md">简体中文</a></p>
 </div>

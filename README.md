@@ -53,7 +53,9 @@
   <a href="#contact">联系</a>
 </p>
 
-## 项目介绍
+<a id="overview" name="overview"></a>
+
+## 项目介绍 <sup><a href="README.en.md#overview">English</a></sup>
 
 **小思分布式人工智能平台**是一个用 Python `tkinter` 打造的一站式桌面平台：把桌面工具箱、多线程下载器、硬件检测、系统监控、本地大模型，以及网络、视觉、服务、PXE、NAS 等能力收进同一个窗口。**即下即用、界面不卡、跨平台、开源免费**，一台电脑就能搭起属于自己的「小而全」工具链。
 
@@ -80,7 +82,7 @@
 
 <a id="preview" name="preview"></a>
 
-## 界面预览
+## 界面预览 <sup><a href="README.en.md#preview">English</a></sup>
 
 以下为各功能模块的实际运行界面，点击任意动图可查看原始尺寸。
 
@@ -137,7 +139,9 @@
   </tr>
 </table>
 
-## 第一次使用
+<a id="getting-started" name="getting-started"></a>
+
+## 第一次使用 <sup><a href="README.en.md#getting-started">English</a></sup>
 
 - **只想在 Windows 上使用**：先打开[下载页面](#download)，选择发行版并按[快速开始](#quick-start)操作。
 - **使用 Linux 或 macOS**：先查看[下载说明](#download)和 [Linux 使用手册](软件本体/Linux/安装与使用手册.md)，需要时按源码步骤运行。
@@ -146,7 +150,7 @@
 
 <a id="download" name="download"></a>
 
-## 下载
+## 下载 <sup><a href="README.en.md#download">English</a></sup>
 
 先确认电脑的操作系统和处理器类型，再选择对应发行文件。具体支持范围以发行说明为准。
 
@@ -169,9 +173,11 @@
 
 <a id="quick-start" name="quick-start"></a>
 
-## 快速开始
+## 快速开始 <sup><a href="README.en.md#quick-start">English</a></sup>
 
-### Windows 发行版
+<a id="windows-release" name="windows-release"></a>
+
+### Windows 发行版 <sup><a href="README.en.md#windows-release">English</a></sup>
 
 1. 打开 [GitCode Releases](https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform/releases)，查看版本说明并下载适合电脑的发行文件。
 2. 如果下载的是压缩包，先解压。文件较大时可使用 [7-Zip](https://7-zip.org/download.html)。
@@ -180,7 +186,9 @@
 
 如果找不到适合的安装包，可以查看仓库中的 [Windows 文件](软件本体/Windows/) 和 [Linux RPM 与使用手册](软件本体/Linux/)。Linux 安装步骤见[安装与使用手册](软件本体/Linux/安装与使用手册.md)。
 
-### 从源码运行
+<a id="run-from-source" name="run-from-source"></a>
+
+### 从源码运行 <sup><a href="README.en.md#run-from-source">English</a></sup>
 
 源码适合需要查看或修改程序的用户。先准备 Git、Python 和 pip，再获取仓库。不同模块可能需要额外依赖，见[从源码构建](#setup)。
 
@@ -189,7 +197,9 @@ git clone https://gitcode.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intell
 cd Xiaosi-Distributed-Artificial-Intelligence-Platform
 ```
 
-### 常见名词
+<a id="glossary" name="glossary"></a>
+
+### 常见名词 <sup><a href="README.en.md#glossary">English</a></sup>
 
 | 名词 | 简单理解 |
 | --- | --- |
@@ -202,7 +212,7 @@ cd Xiaosi-Distributed-Artificial-Intelligence-Platform
 
 <a id="modules" name="modules"></a>
 
-## 功能
+## 功能 <sup><a href="README.en.md#modules">English</a></sup>
 
 表格中的“入口”表示从哪里打开模块，“依赖”表示运行前需要准备的组件。
 
@@ -219,15 +229,21 @@ cd Xiaosi-Distributed-Artificial-Intelligence-Platform
 | **小思超级多版本 NAS** | 多版本 NAS 服务（Go / 20 种语言） | `小思超级服务/小思超级多版本NAS 1/`、`小思超级服务/小思超级多版本NAS 2/` | Go 1.24+ / 各自语言工具链 |
 | **人工智能应用及漏洞管理** | AI 应用与漏洞管理 | `小思人工智能应用及漏洞管理/` | 见子目录 README |
 
-### 桌面工具箱与下载器
+<a id="desktop-toolbox" name="desktop-toolbox"></a>
+
+### 桌面工具箱与下载器 <sup><a href="README.en.md#desktop-toolbox">English</a></sup>
 
 工具箱以分类网格呈现，点开即用；下载器支持多线程分块与断点续传。侧栏还集成 Agent 智能体、超级网络 PRO、NAS 服务、远程管理、文件管理、备份还原、安全中心、开发工具与系统设置。
 
-### 硬件检测与系统监控
+<a id="hardware-diagnostics" name="hardware-diagnostics"></a>
+
+### 硬件检测与系统监控 <sup><a href="README.en.md#hardware-diagnostics">English</a></sup>
 
 通过 NVML / PyCUDA 读取 GPU 架构、显存与温度；CPU / GPU 检测与系统监控在后台线程运行，检测过程不阻塞界面。
 
-### 网络 / 视觉 / 服务管理
+<a id="network-vision-service" name="network-vision-service"></a>
+
+### 网络 / 视觉 / 服务管理 <sup><a href="README.en.md#network-vision-service">English</a></sup>
 
 | 模块 | 启动命令 | 依赖 |
 | :-- | :-- | :-- |
@@ -237,7 +253,7 @@ cd Xiaosi-Distributed-Artificial-Intelligence-Platform
 
 <a id="llm" name="llm"></a>
 
-### 大模型管理（OpenClaw + LM Studio）
+### 大模型管理（OpenClaw + LM Studio） <sup><a href="README.en.md#llm">English</a></sup>
 
 在本地私密运行 **gpt-oss、Qwen3、Gemma3、DeepSeek** 等模型，由 OpenClaw 联合 LM Studio 提供。
 
@@ -280,7 +296,9 @@ WhatsApp / Telegram / Slack / Discord / Feishu / LINE / Teams / Matrix ...
 
 若 PowerShell 提示「禁止运行脚本」，请以管理员身份执行 `Set-ExecutionPolicy RemoteSigned`（输入 `Y` 或 `A`）。
 
-### 小思超级 PXE
+<a id="pxe" name="pxe"></a>
+
+### 小思超级 PXE <sup><a href="README.en.md#pxe">English</a></sup>
 
 纯 Python 跨平台 PXE 网络安装系统（DHCP / TFTP / HTTP），自带 GUI，仅使用标准库，无额外依赖。
 
@@ -293,7 +311,9 @@ python cli.py server   # 命令行（需管理员 / root）
 
 详见 [小思超级 PXE 文档](./小思超级服务/小思超级PXE/README.md)。
 
-### 小思超级多版本 NAS
+<a id="nas" name="nas"></a>
+
+### 小思超级多版本 NAS <sup><a href="README.en.md#nas">English</a></sup>
 
 第一代以 Go 实现；第二代提供 20 种语言的同构实现，统一 API、配置互通，每个版本都可独立运行。
 
@@ -304,26 +324,32 @@ go run cmd/server/main.go
 
 详见 [第一代 NAS 文档](./小思超级服务/小思超级多版本NAS%201/README.md) 与 [第二代 NAS 文档](./小思超级服务/小思超级多版本NAS%202/README.md)。
 
-### 人工智能应用及漏洞管理
+<a id="ai-applications" name="ai-applications"></a>
+
+### 人工智能应用及漏洞管理 <sup><a href="README.en.md#ai-applications">English</a></sup>
 
 AI 应用与漏洞管理模块，详见 `小思人工智能应用及漏洞管理/README.md`。
 
 <a id="setup" name="setup"></a>
 
-## 从源码构建
+## 从源码构建 <sup><a href="README.en.md#setup">English</a></sup>
 
 源码运行需要先安装开发环境。Python 用于运行脚本，pip 用于安装项目所需的 Python 包。
 
 需要 Python 3.14 与 pip。`快速搭建/` 里的脚本会把三份 requirements 一起装好。
 
-### 一键脚本
+<a id="one-click-scripts" name="one-click-scripts"></a>
+
+### 一键脚本 <sup><a href="README.en.md#one-click-scripts">English</a></sup>
 
 | 平台 | 操作 |
 | --- | --- |
 | Windows | 双击 `快速搭建\一键安装.bat` 安装依赖；再双击 `快速搭建\一键启动.bat`，按编号选择模块。 |
 | Linux / macOS | `bash 快速搭建/install.sh` 安装依赖；`bash 快速搭建/start.sh` 启动选单。 |
 
-### 手动安装
+<a id="manual-installation" name="manual-installation"></a>
+
+### 手动安装 <sup><a href="README.en.md#manual-installation">English</a></sup>
 
 ```bash
 pip install -r "requirements.txt"             # 基础 + 网络模块
@@ -337,7 +363,7 @@ python 内网通服.py && python 外网通服.py       # 服务管理
 
 <a id="languages" name="languages"></a>
 
-## 技术栈与编程语言
+## 技术栈与编程语言 <sup><a href="README.en.md#languages">English</a></sup>
 
 主力开发使用 **Python**（桌面平台、网络 / 视觉 / 服务管理、PXE、NAS）与 **Go**（NAS 服务端），工程脚本使用 **Batch / Shell**（`快速搭建/` 一键安装与启动）。`小思超级多版本NAS 2/` 用 20 种语言实现了同一套 NAS 服务，统一 REST API、配置互通，加上 Python 与 Go 合计 **22 种语言**：
 
@@ -351,11 +377,13 @@ python 内网通服.py && python 外网通服.py       # 服务管理
 
 <a id="architecture" name="architecture"></a>
 
-## GEN 架构
+## GEN 架构 <sup><a href="README.en.md#architecture">English</a></sup>
 
 这里的 GEN 指第五代（Generation）平台架构，而不是代码生成器。平台分为五层：界面只负责呈现，耗时任务交给线程池，数据与外部接口各自独立，因此扫描硬件、下载大文件或轮询监控时，主窗口仍然可以操作。
 
-### 核心组成
+<a id="core-layers" name="core-layers"></a>
+
+### 核心组成 <sup><a href="README.en.md#core-layers">English</a></sup>
 
 | 层级 | 职责 | 组成 |
 | :-- | :-- | :-- |
@@ -365,7 +393,9 @@ python 内网通服.py && python 外网通服.py       # 服务管理
 | 数据处理层 | 配置、日志与数据模型 | 配置管理、日志系统、硬件信息数据类 |
 | 外部接口层 | 访问系统与网络 | 浏览器接口、子进程调用、文件操作、HTTP 请求 |
 
-### 关键机制
+<a id="key-mechanisms" name="key-mechanisms"></a>
+
+### 关键机制 <sup><a href="README.en.md#key-mechanisms">English</a></sup>
 
 **渲染与计算分离。** 卡片玻璃质感、圆角抗锯齿与模糊等像素运算交给 GPU；CPU 专注硬件采样、端口探测与网络测速。CUDA 可用时使用 GPU 绘制，没有独显或驱动不支持时回退到纯 CPU 兼容模式。
 
@@ -375,7 +405,9 @@ python 内网通服.py && python 外网通服.py       # 服务管理
 
 完整的分层说明、线程模型、降级表与可运行的代码底座见 [GEN架构/README.md](GEN架构/README.md)；底座只提供契约与装配骨架，不包含核心实现。
 
-### 性能与边界
+<a id="performance-boundaries" name="performance-boundaries"></a>
+
+### 性能与边界 <sup><a href="README.en.md#performance-boundaries">English</a></sup>
 
 实时监控每秒刷新，下载支持多线程分块与断点续传；GPU 负责像素运算，CPU 负责采样与探测。GPU 加速需要可用的 CUDA 环境；PXE 需要管理员 / root 权限，NAS 与网络服务需要对应端口可用。
 
@@ -391,7 +423,7 @@ python 内网通服.py && python 外网通服.py       # 服务管理
 
 <a id="versions" name="versions"></a>
 
-## 版本
+## 版本 <sup><a href="README.en.md#versions">English</a></sup>
 
 第五代 GEN 架构已应用在 4.26.4.24 及后续版本；小思超级电脑管家于 2026 年 10 月发布。
 
@@ -402,7 +434,9 @@ python 内网通服.py && python 外网通服.py       # 服务管理
 | **Ultra X3D** | ULTRA 系列（11 ULTRA X3D） | 旗舰版，功能最全 | 上述 + iOS | 硬件检测深度、断点续传、iOS 远程访问 |
 | **NEXT** | NEXT 系列（NEXT 1 2025） | 非正式版本 | Windows 11 / Windows 11 专业版 | 安装包一体性 |
 
-### 功能对照
+<a id="feature-matrix" name="feature-matrix"></a>
+
+### 功能对照 <sup><a href="README.en.md#feature-matrix">English</a></sup>
 
 | 功能 | 基础版 | Pro Max X3D | Ultra X3D | NEXT |
 | :-- | :---: | :---: | :---: | :---: |
@@ -420,7 +454,7 @@ python 内网通服.py && python 外网通服.py       # 服务管理
 
 <a id="price" name="price"></a>
 
-## 价格
+## 价格 <sup><a href="README.en.md#price">English</a></sup>
 
 **核心功能开源免费，所有版本均可免费下载和使用。** 项目以 [MIT 许可证](./LICENSE) 发布，没有订阅费、授权费或功能内购，下载即用全部功能。
 
@@ -434,13 +468,17 @@ python 内网通服.py && python 外网通服.py       # 服务管理
 
 > 说明：仓库中 `SecureCRT汉化版/`、`Windows 激活/`、`Windows 更新延迟/` 等第三方目录版权归原作者所有，不参与发行版商业分发；商业使用请购买正版。第三方软件如需商业授权，费用需按其官方条款另行获取，与本项目无关。
 
-## 安全、合规与免责
+<a id="disclaimer" name="disclaimer"></a>
+
+## 安全、合规与免责 <sup><a href="README.en.md#disclaimer">English</a></sup>
 
 - 本平台**核心功能**（桌面工具箱、下载器、硬件检测、网络 / 视觉 / 服务 / 大模型 / PXE / NAS 等模块）均为本项目自有代码，遵循 **MIT** 许可证。
 - 仓库内 `SecureCRT汉化版/`、`Windows 激活/`、`Windows 更新延迟/` 等目录下的**第三方工具版权归原作者所有**，仅作学习与便利性集成，**不参与发行版商业分发**；商业使用请购买正版。若你是权利方且要求移除，请通过下方联系方式告知，我们将即时处理。
 - 使用任何激活 / 破解类工具的风险由使用者自行承担，请遵守当地法律法规。
 
-## 常见问题
+<a id="faq" name="faq"></a>
+
+## 常见问题 <sup><a href="README.en.md#faq">English</a></sup>
 
 **我应该先下载哪个版本？** 只想使用桌面程序时，先看[下载说明](#download)和[版本对照](#versions)。具体安装文件以发行页说明为准。
 
@@ -452,7 +490,7 @@ python 内网通服.py && python 外网通服.py       # 服务管理
 
 <a id="contact" name="contact"></a>
 
-## 社区与联系
+## 社区与联系 <sup><a href="README.en.md#contact">English</a></sup>
 
 | 渠道 | 联系方式 |
 | :-- | :-- |
@@ -482,7 +520,7 @@ python 内网通服.py && python 外网通服.py       # 服务管理
 
 <a id="health" name="health"></a>
 
-## 项目健康度
+## 项目健康度 <sup><a href="README.en.md#health">English</a></sup>
 
 <details>
 <summary>展开查看项目健康度指标</summary>
@@ -516,11 +554,13 @@ python 内网通服.py && python 外网通服.py       # 服务管理
 
 <a id="license" name="license"></a>
 
-## 许可证
+## 许可证 <sup><a href="README.en.md#license">English</a></sup>
 
 本项目核心功能以 [MIT 许可证](./LICENSE) 开源。
 
-## 社会贡献及版权证书
+<a id="certificates" name="certificates"></a>
+
+## 社会贡献及版权证书 <sup><a href="README.en.md#certificates">English</a></sup>
 
 <div align="center">
   <img src="assets/docs/certificate-1.png" width="400" alt="社会贡献及版权证书 1" />
@@ -529,5 +569,5 @@ python 内网通服.py && python 外网通服.py       # 服务管理
   <br/><br/>
 
   <p>小思分布式人工智能平台 · MIT License</p>
-  <p><a href="#top">回到顶部</a></p>
+  <p><a href="#top">回到顶部</a> · <a href="README.en.md">English</a></p>
 </div>
