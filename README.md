@@ -32,6 +32,10 @@
   <a href="https://www.microsoft.com/zh-cn/windows/"><img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20(x64%20%C2%B7%20ARM64)-0078D4" alt="Windows 10 / 11 (x64 · ARM64)" /></a>&nbsp;
   <a href="https://www.apple.com/zh-cn/macos/"><img src="https://img.shields.io/badge/macOS-%E5%8F%AF%E8%BF%90%E8%A1%8C-6E6E73" alt="macOS 可运行" /></a>&nbsp;
   <br />
+  <a href="https://github.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform"><img src="https://img.shields.io/github/stars/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform?label=GitHub%20Stars&logo=github&logoColor=white&color=181717&style=flat" alt="GitHub Stars" /></a>&nbsp;
+  <a href="https://github.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform"><img src="https://img.shields.io/github/forks/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform?label=GitHub%20Forks&logo=github&logoColor=white&color=181717&style=flat" alt="GitHub Forks" /></a>&nbsp;
+  <a href="https://gitlab.com/xiaosi_distributed_artificial_intelligence_platform/xiaosi-distributed-artificial-intelligence-platform"><img src="https://img.shields.io/badge/GitLab-%E4%BB%93%E5%BA%93-FC6D26?logo=gitlab&logoColor=white&style=flat" alt="GitLab 仓库" /></a>&nbsp;
+  <br />
   <a href="https://fedoraproject.org/"><img src="https://img.shields.io/badge/Fedora-34547b?style=flat" alt="Fedora" /></a>&nbsp;
   <a href="https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux"><img src="https://img.shields.io/badge/RHEL-943e48?style=flat" alt="RHEL" /></a>&nbsp;
   <a href="https://rockylinux.org/"><img src="https://img.shields.io/badge/Rocky%20Linux-366557?style=flat" alt="Rocky Linux" /></a>&nbsp;
@@ -609,6 +613,10 @@ python 内网通服.py && python 外网通服.py       # 服务管理
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-2DA44E" alt="MIT License" /></a>&nbsp;
   <a href="https://www.microsoft.com/zh-cn/windows/"><img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20(x64%20%C2%B7%20ARM64)-0078D4" alt="Windows 10 / 11 (x64 · ARM64)" /></a>&nbsp;
   <a href="https://www.apple.com/zh-cn/macos/"><img src="https://img.shields.io/badge/macOS-Supported-6E6E73" alt="macOS Supported" /></a>&nbsp;
+  <br />
+  <a href="https://github.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform"><img src="https://img.shields.io/github/stars/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform?label=GitHub%20Stars&logo=github&logoColor=white&color=181717&style=flat" alt="GitHub Stars" /></a>&nbsp;
+  <a href="https://github.com/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform"><img src="https://img.shields.io/github/forks/dirde12078fb5/Xiaosi-Distributed-Artificial-Intelligence-Platform?label=GitHub%20Forks&logo=github&logoColor=white&color=181717&style=flat" alt="GitHub Forks" /></a>&nbsp;
+  <a href="https://gitlab.com/xiaosi_distributed_artificial_intelligence_platform/xiaosi-distributed-artificial-intelligence-platform"><img src="https://img.shields.io/badge/GitLab-Repo-FC6D26?logo=gitlab&logoColor=white&style=flat" alt="GitLab Repo" /></a>&nbsp;
   <br />
   <a href="https://fedoraproject.org/"><img src="https://img.shields.io/badge/Fedora-34547b?style=flat" alt="Fedora" /></a>&nbsp;
   <a href="https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux"><img src="https://img.shields.io/badge/RHEL-943e48?style=flat" alt="RHEL" /></a>&nbsp;
